@@ -1,7 +1,6 @@
 ---
 import { SITE } from '../data/site';
 import { getUiCopy, type Locale } from '../i18n/ui';
-import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
   locale?: Locale;
@@ -18,10 +17,10 @@ function isActive(href: string) {
 ---
 
 <header class="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--bg)]/92 backdrop-blur-md">
-  <div class="ts-container flex h-16 items-center justify-between gap-4 md:h-[72px]">
+  <div class="ts-container flex h-16 items-center justify-between gap-3 md:h-[72px]">
     <a
       href="/"
-      class="flex items-center gap-2.5 text-left font-display text-lg font-bold tracking-tight text-[var(--text)] no-underline"
+      class="flex min-h-[44px] items-center gap-2.5 text-left font-display text-lg font-bold tracking-tight text-[var(--text)] no-underline"
       aria-label={`${SITE.name} home`}
     >
       <img
@@ -29,7 +28,7 @@ function isActive(href: string) {
         alt={`${SITE.name} logo`}
         width="36"
         height="36"
-        class="h-9 w-9 rounded-lg object-contain"
+        class="h-9 w-9 rounded-lg object-contain shadow-sm"
         decoding="async"
       />
       <span>{SITE.name}</span>
@@ -43,7 +42,7 @@ function isActive(href: string) {
             aria-current={isActive(item.href) ? 'page' : undefined}
             class={`text-sm font-medium no-underline transition-colors ${
               isActive(item.href)
-                ? 'text-[var(--accent)]'
+                ? 'text-[var(--primary)] font-semibold'
                 : 'text-[var(--text-muted)] hover:text-[var(--text)]'
             }`}
           >
@@ -53,8 +52,7 @@ function isActive(href: string) {
       }
     </nav>
 
-    <div class="flex items-center gap-2.5">
-      <ThemeToggle label={ui.themeToggleLabel} />
+    <div class="flex items-center gap-2">
       <a
         href="/contact"
         class="ts-btn-primary hidden text-sm sm:inline-flex"
@@ -68,7 +66,7 @@ function isActive(href: string) {
         aria-label={ui.menuOpenLabel}
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
-        class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--surface)] text-[var(--text)] lg:hidden cursor-pointer"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--bg)] text-[var(--text)] lg:hidden cursor-pointer"
       >
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16" />
@@ -80,7 +78,7 @@ function isActive(href: string) {
   <!-- Mobile Navigation Drawer -->
   <div
     id="mobile-nav-drawer"
-    class="hidden border-t border-[var(--line)] bg-[var(--surface)] lg:hidden"
+    class="hidden border-t border-[var(--line)] bg-[var(--bg)] lg:hidden"
     aria-label="Mobile navigation"
   >
     <div class="ts-container flex flex-col gap-1 py-4">
@@ -89,17 +87,17 @@ function isActive(href: string) {
           <a
             href={item.href}
             aria-current={isActive(item.href) ? 'page' : undefined}
-            class={`rounded-md px-3 py-2.5 text-base font-medium no-underline ${
+            class={`flex min-h-[44px] items-center rounded-lg px-3.5 py-2.5 text-base font-medium no-underline ${
               isActive(item.href)
-                ? 'bg-[var(--primary-soft)] text-[var(--accent)]'
-                : 'text-[var(--text)] hover:bg-[var(--surface-elevated)]'
+                ? 'bg-[var(--primary-soft)] text-[var(--primary)] font-semibold'
+                : 'text-[var(--text)] hover:bg-[var(--surface)]'
             }`}
           >
             {item.label}
           </a>
         ))
       }
-      <div class="mt-3 flex flex-col gap-2 border-t border-[var(--line)] pt-4">
+      <div class="mt-3 flex flex-col gap-2.5 border-t border-[var(--line)] pt-4">
         <a href="/contact" class="ts-btn-primary w-full text-center text-sm" data-track="mobile_book_call">
           {ui.bookCallCta}
         </a>
@@ -127,6 +125,13 @@ function isActive(href: string) {
       var expanded = btn.getAttribute('aria-expanded') === 'true';
       btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
       drawer.classList.toggle('hidden', expanded);
+    });
+
+    drawer.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        btn.setAttribute('aria-expanded', 'false');
+        drawer.classList.add('hidden');
+      });
     });
 
     document.addEventListener('keydown', function (event) {

@@ -6,11 +6,12 @@
 }
 
 /*
- * TechnSyntax Design Tokens — Clean Minimal White & Blue Premium Theme (Default)
- * Visitors can optionally toggle dark mode via the header switch.
+ * TechnSyntax Design Tokens
+ * Clean Minimal White & Blue default, automatically adapting to the visitor's OS theme
+ * via prefers-color-scheme (no manual toggle button).
  */
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --bg: #FFFFFF;
   --surface: #F8FAFF;
   --surface-elevated: #EEF4FF;
@@ -28,23 +29,24 @@
   --hero-glow: radial-gradient(ellipse 80% 55% at 50% -10%, rgba(29, 111, 242, 0.11), rgba(14, 165, 233, 0.04) 45%, transparent 75%);
 }
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #040F21;
-  --surface: #081B3A;
-  --surface-elevated: #0D254D;
-  --line: #16335F;
-  --text: #F2F6FC;
-  --text-muted: #9FB3CF;
-  --primary: #1E90FF;
-  --primary-hover: #3CA0FF;
-  --primary-contrast: #FFFFFF;
-  --accent: #19D3FF;
-  --accent-soft: rgba(25, 211, 255, 0.12);
-  --primary-soft: rgba(30, 144, 255, 0.14);
-  --shadow-soft: 0 14px 40px rgba(2, 8, 20, 0.45);
-  --shadow-card: 0 18px 44px rgba(2, 8, 20, 0.55);
-  --hero-glow: radial-gradient(ellipse 80% 55% at 50% -10%, rgba(30, 144, 255, 0.16), transparent 70%);
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #040F21;
+    --surface: #081B3A;
+    --surface-elevated: #0D254D;
+    --line: #16335F;
+    --text: #F2F6FC;
+    --text-muted: #9FB3CF;
+    --primary: #1E90FF;
+    --primary-hover: #3CA0FF;
+    --primary-contrast: #FFFFFF;
+    --accent: #19D3FF;
+    --accent-soft: rgba(25, 211, 255, 0.12);
+    --primary-soft: rgba(30, 144, 255, 0.14);
+    --shadow-soft: 0 14px 40px rgba(2, 8, 20, 0.45);
+    --shadow-card: 0 18px 44px rgba(2, 8, 20, 0.55);
+    --hero-glow: radial-gradient(ellipse 80% 55% at 50% -10%, rgba(30, 144, 255, 0.16), transparent 70%);
+  }
 }
 
 @layer base {
@@ -54,6 +56,7 @@
     color: var(--text);
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
   }
 
   body {
@@ -68,12 +71,14 @@
     font-size: 1rem;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
     letter-spacing: -0.025em;
     color: var(--text);
+    overflow-wrap: break-word;
   }
 
   a {
@@ -93,10 +98,16 @@
   width: 100%;
   max-width: 1200px;
   margin-inline: auto;
-  padding-inline: 1.25rem;
+  padding-inline: 1rem;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
+  .ts-container {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
   .ts-container {
     padding-inline: 2rem;
   }
@@ -124,10 +135,11 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  min-height: 44px;
   background-color: var(--primary);
   color: var(--primary-contrast);
   font-weight: 600;
-  padding: 0.78rem 1.45rem;
+  padding: 0.72rem 1.35rem;
   border-radius: 0.625rem;
   border: 1px solid transparent;
   box-shadow: 0 4px 14px rgba(29, 111, 242, 0.24);
@@ -145,10 +157,11 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  min-height: 44px;
   background-color: var(--bg);
   color: var(--text);
   font-weight: 600;
-  padding: 0.78rem 1.45rem;
+  padding: 0.72rem 1.35rem;
   border-radius: 0.625rem;
   border: 1px solid var(--line);
   box-shadow: 0 1px 2px rgba(11, 26, 51, 0.04);

@@ -92,16 +92,6 @@ const schemas = schema
       rel="stylesheet"
     />
 
-    <!-- Apply stored theme before first paint (clean white & blue is default) -->
-    <script is:inline>
-      (function () {
-        var stored = localStorage.getItem('ts-theme');
-        if (stored === 'dark' || stored === 'light') {
-          document.documentElement.setAttribute('data-theme', stored);
-        }
-      })();
-    </script>
-
     {
       schemas.map((item) => (
         <script type="application/ld+json" set:html={JSON.stringify(item)} />
