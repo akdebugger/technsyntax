@@ -10,15 +10,15 @@ interface Props {
 
 const {
   heading = 'Ready to save hours every week?',
-  body = 'Book a free 20-minute call or message us on WhatsApp. We will tell you honestly what is worth automating first.',
+  body = 'Book a free 20-minute call or chat with our AI assistant on WhatsApp. We will show you clearly what is worth automating first.',
   primaryLabel = 'Book a free call',
   primaryHref = '/contact',
 } = Astro.props;
 ---
 
-<section class="ts-divider py-12 md:py-16">
+<section class="ts-divider py-14 md:py-20">
   <div class="ts-container">
-    <div class="flex flex-col gap-6 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
+    <div class="ts-card flex flex-col gap-6 bg-[var(--surface)] p-7 sm:p-10 md:flex-row md:items-center md:justify-between">
       <div class="max-w-2xl space-y-2">
         <h2 class="font-display text-2xl font-bold sm:text-3xl">{heading}</h2>
         <p class="text-[var(--text-muted)]">{body}</p>
@@ -34,7 +34,7 @@ const {
           class="ts-btn-secondary"
           data-track="whatsapp_click"
         >
-          Message us on WhatsApp
+          Chat on WhatsApp
         </a>
       </div>
     </div>

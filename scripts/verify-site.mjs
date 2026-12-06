@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = 'C:/Users/KHANA/.gemini/antigravity/scratch/technsyntax-website';
+const ROOT = 'C:/Users/KHANA/.gemini/antigravity/scratch/technsyntax';
 const DIST = path.join(ROOT, 'dist');
 const PUBLIC_IMAGES = path.join(ROOT, 'public/images');
 const N8N_DIR = path.join(ROOT, 'n8n');

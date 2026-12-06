@@ -11,7 +11,7 @@ const { label = 'Switch color theme' } = Astro.props;
   data-theme-toggle
   aria-label={label}
   title={label}
-  class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:border-[var(--primary)] hover:bg-[var(--primary-soft)] cursor-pointer"
+  class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--bg)] text-[var(--text)] transition-colors hover:border-[var(--primary)] hover:bg-[var(--surface-elevated)] cursor-pointer"
 >
   <svg
     data-theme-icon="sun"
@@ -29,7 +29,7 @@ const { label = 'Switch color theme' } = Astro.props;
   </svg>
   <svg
     data-theme-icon="moon"
-    class="hidden h-5 w-5"
+    class="h-5 w-5"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -46,8 +46,8 @@ const { label = 'Switch color theme' } = Astro.props;
   (function () {
     function getEffectiveTheme() {
       var stored = localStorage.getItem('ts-theme');
-      if (stored === 'light' || stored === 'dark') return stored;
-      return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      if (stored === 'dark' || stored === 'light') return stored;
+      return 'light';
     }
 
     function syncIcons(theme) {
@@ -55,13 +55,13 @@ const { label = 'Switch color theme' } = Astro.props;
         var sun = btn.querySelector('[data-theme-icon="sun"]');
         var moon = btn.querySelector('[data-theme-icon="moon"]');
         if (!sun || !moon) return;
-        if (theme === 'light') {
-          sun.classList.add('hidden');
-          moon.classList.remove('hidden');
-          btn.setAttribute('aria-pressed', 'true');
-        } else {
+        if (theme === 'dark') {
           sun.classList.remove('hidden');
           moon.classList.add('hidden');
+          btn.setAttribute('aria-pressed', 'true');
+        } else {
+          sun.classList.add('hidden');
+          moon.classList.remove('hidden');
           btn.setAttribute('aria-pressed', 'false');
         }
       });

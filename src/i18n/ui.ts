@@ -13,7 +13,7 @@ export const UI_COPY = {
       { label: 'Blog', href: '/blog' },
     ],
     bookCallCta: 'Book a free call',
-    whatsappLabel: 'Message us on WhatsApp',
+    whatsappLabel: 'Chat on WhatsApp',
     themeToggleLabel: 'Switch color theme',
     menuOpenLabel: 'Open navigation menu',
     menuCloseLabel: 'Close navigation menu',

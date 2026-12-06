@@ -19,7 +19,7 @@ const widgetId = mode === 'embedded' ? 'ts-chat-embedded' : 'ts-chat-floating';
         aria-expanded="false"
         aria-controls={`${widgetId}-panel`}
         aria-label="Open TechnSyntax AI assistant chat"
-        class="inline-flex items-center gap-2.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--text)] shadow-[var(--shadow-soft)] transition-colors hover:border-[var(--accent)] cursor-pointer"
+        class="inline-flex items-center gap-2.5 rounded-full border border-[var(--line)] bg-[var(--bg)] px-4 py-2.5 text-sm font-semibold text-[var(--text)] shadow-[var(--shadow-card)] transition-all hover:border-[var(--primary)] cursor-pointer"
       >
         <img
           src={SITE.assets.logoWithBg}
@@ -39,9 +39,9 @@ const widgetId = mode === 'embedded' ? 'ts-chat-embedded' : 'ts-chat-floating';
         role="dialog"
         aria-label="TechnSyntax AI Assistant"
         aria-modal="false"
-        class="hidden fixed inset-0 z-50 flex flex-col bg-[var(--surface)] sm:inset-auto sm:bottom-20 sm:right-6 sm:h-[540px] sm:w-[390px] sm:rounded-2xl sm:border sm:border-[var(--line)] sm:shadow-[var(--shadow-soft)]"
+        class="hidden fixed inset-0 z-50 flex flex-col bg-[var(--bg)] sm:inset-auto sm:bottom-20 sm:right-6 sm:h-[540px] sm:w-[395px] sm:rounded-2xl sm:border sm:border-[var(--line)] sm:shadow-[var(--shadow-card)]"
       >
-        <header class="flex items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--bg)] px-4 py-3 sm:rounded-t-2xl">
+        <header class="flex items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--surface)] px-4 py-3 sm:rounded-t-2xl">
           <div class="flex items-center gap-2.5">
             <img
               src={SITE.assets.logoWithBg}
@@ -52,7 +52,7 @@ const widgetId = mode === 'embedded' ? 'ts-chat-embedded' : 'ts-chat-floating';
             />
             <div>
               <p class="font-display text-sm font-semibold text-[var(--text)]">TechnSyntax AI Assistant</p>
-              <p class="text-xs text-[var(--accent)]">AI assistant · Qualifies projects</p>
+              <p class="text-xs text-[var(--primary)]">AI assistant · Qualifies projects</p>
             </div>
           </div>
           <div class="flex items-center gap-2">
@@ -60,16 +60,16 @@ const widgetId = mode === 'embedded' ? 'ts-chat-embedded' : 'ts-chat-floating';
               href={SITE.whatsapp.href}
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-md border border-[var(--line)] px-2.5 py-1 text-xs font-medium text-[var(--text-muted)] no-underline hover:border-[var(--primary)] hover:text-[var(--text)]"
+              class="rounded-md border border-[var(--line)] bg-[var(--bg)] px-2.5 py-1 text-xs font-medium text-[var(--text)] no-underline hover:border-[#25D366] hover:text-[var(--primary)]"
               data-track="whatsapp_click"
             >
-              Talk to a human
+              Chat on WhatsApp
             </a>
             <button
               type="button"
               data-chat-close
               aria-label="Close chat panel"
-              class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--line)] text-[var(--text)] hover:bg-[var(--surface-elevated)] cursor-pointer"
+              class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--line)] bg-[var(--bg)] text-[var(--text)] hover:bg-[var(--surface-elevated)] cursor-pointer"
             >
               &times;
             </button>
@@ -78,28 +78,28 @@ const widgetId = mode === 'embedded' ? 'ts-chat-embedded' : 'ts-chat-floating';
 
         <div class="border-b border-[var(--line)] bg-[var(--surface-elevated)] px-4 py-2 text-[11px] text-[var(--text-muted)]">
           You are chatting with an AI assistant. Before sharing contact details, please review our{' '}
-          <a href="/privacy" class="underline hover:text-[var(--text)]">Privacy Policy</a>.
+          <a href="/privacy" class="underline hover:text-[var(--primary)]">Privacy Policy</a>.
         </div>
 
-        <div data-chat-messages class="flex-1 space-y-3 overflow-y-auto p-4 text-sm" aria-live="polite">
-          <div class="max-w-[85%] rounded-xl rounded-tl-sm border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text)]">
+        <div data-chat-messages class="flex-1 space-y-3 overflow-y-auto bg-[var(--bg)] p-4 text-sm" aria-live="polite">
+          <div class="max-w-[85%] rounded-xl rounded-tl-sm border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2.5 text-[var(--text)]">
             Hi! I am the TechnSyntax AI assistant. Tell me what repetitive task you want off your plate, or pick a quick question below.
           </div>
         </div>
 
-        <div data-chat-quick class="flex flex-wrap gap-1.5 border-t border-[var(--line)] px-4 py-2.5">
-          <button type="button" data-quick-reply="What do you build?" class="rounded-full border border-[var(--line)] bg-[var(--bg)] px-3 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] cursor-pointer">
+        <div data-chat-quick class="flex flex-wrap gap-1.5 border-t border-[var(--line)] bg-[var(--surface)] px-4 py-2.5">
+          <button type="button" data-quick-reply="What do you build?" class="rounded-full border border-[var(--line)] bg-[var(--bg)] px-3 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer">
             What do you build?
           </button>
-          <button type="button" data-quick-reply="Get a quote" class="rounded-full border border-[var(--line)] bg-[var(--bg)] px-3 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] cursor-pointer">
+          <button type="button" data-quick-reply="Get a quote" class="rounded-full border border-[var(--line)] bg-[var(--bg)] px-3 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer">
             Get a quote
           </button>
-          <button type="button" data-quick-reply="Book a call" class="rounded-full border border-[var(--line)] bg-[var(--bg)] px-3 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] cursor-pointer">
+          <button type="button" data-quick-reply="Book a call" class="rounded-full border border-[var(--line)] bg-[var(--bg)] px-3 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer">
             Book a call
           </button>
         </div>
 
-        <form data-chat-form class="flex items-center gap-2 border-t border-[var(--line)] p-3">
+        <form data-chat-form class="flex items-center gap-2 border-t border-[var(--line)] bg-[var(--bg)] p-3 sm:rounded-b-2xl">
           <label for={`${widgetId}-input`} class="sr-only">Message TechnSyntax AI assistant</label>
           <input
             id={`${widgetId}-input`}
@@ -107,7 +107,7 @@ const widgetId = mode === 'embedded' ? 'ts-chat-embedded' : 'ts-chat-floating';
             type="text"
             maxlength="800"
             placeholder="Ask about services, timelines, or pricing..."
-            class="flex-1 rounded-lg border border-[var(--line)] bg-[var(--bg)] px-3 py-2 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)]/60"
+            class="flex-1 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)]/70"
           />
           <button type="submit" class="ts-btn-primary px-3.5 py-2 text-sm cursor-pointer">
             Send
@@ -125,9 +125,9 @@ const widgetId = mode === 'embedded' ? 'ts-chat-embedded' : 'ts-chat-floating';
       data-email={SITE.email}
       data-booking-url={SITE.bookingUrl}
       aria-label="TechnSyntax AI Assistant"
-      class="flex h-[480px] flex-col rounded-xl border border-[var(--line)] bg-[var(--surface)]"
+      class="ts-card flex h-[480px] flex-col overflow-hidden"
     >
-      <header class="flex items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--bg)] px-4 py-3 rounded-t-xl">
+      <header class="flex items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--surface)] px-4 py-3">
         <div class="flex items-center gap-2.5">
           <img
             src={SITE.assets.logoWithBg}
@@ -138,44 +138,44 @@ const widgetId = mode === 'embedded' ? 'ts-chat-embedded' : 'ts-chat-floating';
           />
           <div>
             <p class="font-display text-sm font-semibold text-[var(--text)]">TechnSyntax AI Assistant</p>
-            <p class="text-xs text-[var(--accent)]">AI assistant · Instant answers &amp; scoping</p>
+            <p class="text-xs text-[var(--primary)]">AI assistant · Instant answers &amp; scoping</p>
           </div>
         </div>
         <a
           href={SITE.whatsapp.href}
           target="_blank"
           rel="noopener noreferrer"
-          class="rounded-md border border-[var(--line)] px-2.5 py-1 text-xs font-medium text-[var(--text-muted)] no-underline hover:border-[var(--primary)] hover:text-[var(--text)]"
+          class="rounded-md border border-[var(--line)] bg-[var(--bg)] px-2.5 py-1 text-xs font-medium text-[var(--text)] no-underline hover:border-[#25D366] hover:text-[var(--primary)]"
           data-track="whatsapp_click"
         >
-          Talk to a human
+          Chat on WhatsApp
         </a>
       </header>
 
       <div class="border-b border-[var(--line)] bg-[var(--surface-elevated)] px-4 py-2 text-[11px] text-[var(--text-muted)]">
         AI assistant notice: Before entering personal contact details, review our{' '}
-        <a href="/privacy" class="underline hover:text-[var(--text)]">Privacy Policy</a>.
+        <a href="/privacy" class="underline hover:text-[var(--primary)]">Privacy Policy</a>.
       </div>
 
-      <div data-chat-messages class="flex-1 space-y-3 overflow-y-auto p-4 text-sm" aria-live="polite">
-        <div class="max-w-[85%] rounded-xl rounded-tl-sm border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text)]">
+      <div data-chat-messages class="flex-1 space-y-3 overflow-y-auto bg-[var(--bg)] p-4 text-sm" aria-live="polite">
+        <div class="max-w-[85%] rounded-xl rounded-tl-sm border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2.5 text-[var(--text)]">
           Hi! I am the TechnSyntax AI assistant. Ask what we build, get a ballpark scope, or tell me what workflow you want automated.
         </div>
       </div>
 
-      <div data-chat-quick class="flex flex-wrap gap-1.5 border-t border-[var(--line)] px-4 py-2.5">
-        <button type="button" data-quick-reply="What do you build?" class="rounded-full border border-[var(--line)] bg-[var(--bg)] px-3 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] cursor-pointer">
+      <div data-chat-quick class="flex flex-wrap gap-1.5 border-t border-[var(--line)] bg-[var(--surface)] px-4 py-2.5">
+        <button type="button" data-quick-reply="What do you build?" class="rounded-full border border-[var(--line)] bg-[var(--bg)] px-3 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer">
           What do you build?
         </button>
-        <button type="button" data-quick-reply="Get a quote" class="rounded-full border border-[var(--line)] bg-[var(--bg)] px-3 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] cursor-pointer">
+        <button type="button" data-quick-reply="Get a quote" class="rounded-full border border-[var(--line)] bg-[var(--bg)] px-3 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer">
           Get a quote
         </button>
-        <button type="button" data-quick-reply="Book a call" class="rounded-full border border-[var(--line)] bg-[var(--bg)] px-3 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] cursor-pointer">
+        <button type="button" data-quick-reply="Book a call" class="rounded-full border border-[var(--line)] bg-[var(--bg)] px-3 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer">
           Book a call
         </button>
       </div>
 
-      <form data-chat-form class="flex items-center gap-2 border-t border-[var(--line)] p-3">
+      <form data-chat-form class="flex items-center gap-2 border-t border-[var(--line)] bg-[var(--bg)] p-3">
         <label for={`${widgetId}-input`} class="sr-only">Message TechnSyntax AI assistant</label>
         <input
           id={`${widgetId}-input`}
@@ -183,7 +183,7 @@ const widgetId = mode === 'embedded' ? 'ts-chat-embedded' : 'ts-chat-floating';
           type="text"
           maxlength="800"
           placeholder="Ask about services, timelines, or pricing..."
-          class="flex-1 rounded-lg border border-[var(--line)] bg-[var(--bg)] px-3 py-2 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)]/60"
+          class="flex-1 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)]/70"
         />
         <button type="submit" class="ts-btn-primary px-3.5 py-2 text-sm cursor-pointer">
           Send
@@ -225,13 +225,13 @@ const widgetId = mode === 'embedded' ? 'ts-chat-embedded' : 'ts-chat-floating';
       if (q.includes('book') || q.includes('call') || q.includes('meeting')) {
         return {
           reply:
-            'You can book a free 20-minute call here: ' + booking + ' — or message us directly on WhatsApp (' + wa + '). What day works best for you?',
+            'You can book a free 20-minute call here: ' + booking + ' — or chat with our AI assistant on WhatsApp (' + wa + '). What day works best for you?',
           quickReplies: ['What do you build?', 'Get a quote'],
         };
       }
       return {
         reply:
-          'Got it! (Note: live AI replies connect once PUBLIC_N8N_CHAT_WEBHOOK is set in your hosting environment.) Meanwhile, tell me your name and email, or click "Talk to a human" above to reach us on WhatsApp right now.',
+          'Got it! Tell me your name and email, or click "Chat on WhatsApp" above to continue with our AI assistant on WhatsApp right now.',
         quickReplies: ['What do you build?', 'Get a quote', 'Book a call'],
       };
     }
@@ -254,8 +254,8 @@ const widgetId = mode === 'embedded' ? 'ts-chat-embedded' : 'ts-chat-floating';
         var bubble = document.createElement('div');
         bubble.className =
           role === 'user'
-            ? 'ml-auto max-w-[85%] rounded-xl rounded-tr-sm bg-[var(--primary)] px-3.5 py-2.5 text-[var(--primary-contrast)]'
-            : 'max-w-[85%] rounded-xl rounded-tl-sm border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text)]';
+            ? 'ml-auto max-w-[85%] rounded-xl rounded-tr-sm bg-[var(--primary)] px-3.5 py-2.5 text-[var(--primary-contrast)] shadow-sm'
+            : 'max-w-[85%] rounded-xl rounded-tl-sm border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2.5 text-[var(--text)]';
         bubble.textContent = text;
         messagesEl.appendChild(bubble);
         messagesEl.scrollTop = messagesEl.scrollHeight;
@@ -265,7 +265,7 @@ const widgetId = mode === 'embedded' ? 'ts-chat-embedded' : 'ts-chat-floating';
         if (!messagesEl) return null;
         var el = document.createElement('div');
         el.className =
-          'max-w-[65%] rounded-xl rounded-tl-sm border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2 text-xs text-[var(--text-muted)]';
+          'max-w-[65%] rounded-xl rounded-tl-sm border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2 text-xs text-[var(--text-muted)]';
         el.textContent = 'TechnSyntax AI is typing...';
         messagesEl.appendChild(el);
         messagesEl.scrollTop = messagesEl.scrollHeight;
@@ -280,7 +280,7 @@ const widgetId = mode === 'embedded' ? 'ts-chat-embedded' : 'ts-chat-floating';
           b.type = 'button';
           b.dataset.quickReply = label;
           b.className =
-            'rounded-full border border-[var(--line)] bg-[var(--bg)] px-3 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] cursor-pointer';
+            'rounded-full border border-[var(--line)] bg-[var(--bg)] px-3 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer';
           b.textContent = label;
           quickWrap.appendChild(b);
         });

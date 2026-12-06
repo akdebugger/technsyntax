@@ -1,2 +1,2 @@
-# Redirect www to apex domain on Cloudflare Pages / Netlify
-https://www.technsyntax.site/* https://technsyntax.site/:splat 301!
+# Relative redirects only (www -> technsyntax.site 301 is handled by Cloudflare Redirect Rule)
+/home / 301

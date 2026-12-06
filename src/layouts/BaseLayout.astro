@@ -39,6 +39,7 @@ const organizationSchema = {
   url: SITE.url,
   email: SITE.email,
   logo: new URL(SITE.assets.logoWithBg, SITE.url).toString(),
+  sameAs: SITE.socials.filter((s) => s.enabled).map((s) => s.href),
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'sales',
@@ -78,6 +79,7 @@ const schemas = schema
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@TheTechnSyntax" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
@@ -90,11 +92,11 @@ const schemas = schema
       rel="stylesheet"
     />
 
-    <!-- Apply stored theme before first paint to prevent flash -->
+    <!-- Apply stored theme before first paint (clean white & blue is default) -->
     <script is:inline>
       (function () {
         var stored = localStorage.getItem('ts-theme');
-        if (stored === 'light' || stored === 'dark') {
+        if (stored === 'dark' || stored === 'light') {
           document.documentElement.setAttribute('data-theme', stored);
         }
       })();

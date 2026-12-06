@@ -6,11 +6,29 @@
 }
 
 /*
- * TechnSyntax Design Tokens
- * Dark theme is the brand default; light theme activates automatically via
- * prefers-color-scheme: light unless the visitor overrides it with the theme toggle.
+ * TechnSyntax Design Tokens — Clean Minimal White & Blue Premium Theme (Default)
+ * Visitors can optionally toggle dark mode via the header switch.
  */
 :root {
+  color-scheme: light;
+  --bg: #FFFFFF;
+  --surface: #F8FAFF;
+  --surface-elevated: #EEF4FF;
+  --line: #E2EAF6;
+  --text: #0B1A33;
+  --text-muted: #4E627F;
+  --primary: #1D6FF2;
+  --primary-hover: #1558C9;
+  --primary-contrast: #FFFFFF;
+  --accent: #0284C7;
+  --accent-soft: rgba(29, 111, 242, 0.08);
+  --primary-soft: rgba(29, 111, 242, 0.09);
+  --shadow-soft: 0 10px 30px rgba(15, 42, 94, 0.07), 0 1px 3px rgba(15, 42, 94, 0.05);
+  --shadow-card: 0 18px 44px rgba(29, 111, 242, 0.09), 0 2px 8px rgba(11, 26, 51, 0.04);
+  --hero-glow: radial-gradient(ellipse 80% 55% at 50% -10%, rgba(29, 111, 242, 0.11), rgba(14, 165, 233, 0.04) 45%, transparent 75%);
+}
+
+:root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #040F21;
   --surface: #081B3A;
@@ -25,46 +43,8 @@
   --accent-soft: rgba(25, 211, 255, 0.12);
   --primary-soft: rgba(30, 144, 255, 0.14);
   --shadow-soft: 0 14px 40px rgba(2, 8, 20, 0.45);
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    color-scheme: light;
-    --bg: #F6F9FE;
-    --surface: #FFFFFF;
-    --surface-elevated: #ECF2FC;
-    --line: #CFDDF0;
-    --text: #061329;
-    --text-muted: #465E7E;
-    --primary: #0F72D6;
-    --primary-hover: #0B5DB3;
-    --primary-contrast: #FFFFFF;
-    --accent: #007FA6;
-    --accent-soft: rgba(0, 127, 166, 0.1);
-    --primary-soft: rgba(15, 114, 214, 0.1);
-    --shadow-soft: 0 12px 32px rgba(6, 19, 41, 0.08);
-  }
-}
-
-:root[data-theme="light"] {
-  color-scheme: light;
-  --bg: #F6F9FE;
-  --surface: #FFFFFF;
-  --surface-elevated: #ECF2FC;
-  --line: #CFDDF0;
-  --text: #061329;
-  --text-muted: #465E7E;
-  --primary: #0F72D6;
-  --primary-hover: #0B5DB3;
-  --primary-contrast: #FFFFFF;
-  --accent: #007FA6;
-  --accent-soft: rgba(0, 127, 166, 0.1);
-  --primary-soft: rgba(15, 114, 214, 0.1);
-  --shadow-soft: 0 12px 32px rgba(6, 19, 41, 0.08);
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
+  --shadow-card: 0 18px 44px rgba(2, 8, 20, 0.55);
+  --hero-glow: radial-gradient(ellipse 80% 55% at 50% -10%, rgba(30, 144, 255, 0.16), transparent 70%);
 }
 
 @layer base {
@@ -78,6 +58,8 @@
 
   body {
     background-color: var(--bg);
+    background-image: var(--hero-glow);
+    background-repeat: no-repeat;
     color: var(--text);
     min-height: 100dvh;
     display: flex;
@@ -85,11 +67,12 @@
     line-height: 1.65;
     font-size: 1rem;
     text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     color: var(--text);
   }
 
@@ -100,13 +83,12 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--primary);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
 }
 
-/* Reusable layout helpers */
 .ts-container {
   width: 100%;
   max-width: 1200px;
@@ -124,6 +106,19 @@
   border-top: 1px solid var(--line);
 }
 
+.ts-card {
+  border: 1px solid var(--line);
+  background-color: var(--bg);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-soft);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.ts-card:hover {
+  border-color: rgba(29, 111, 242, 0.35);
+  box-shadow: var(--shadow-card);
+}
+
 .ts-btn-primary {
   display: inline-flex;
   align-items: center;
@@ -132,15 +127,17 @@
   background-color: var(--primary);
   color: var(--primary-contrast);
   font-weight: 600;
-  padding: 0.75rem 1.35rem;
-  border-radius: 0.5rem;
+  padding: 0.78rem 1.45rem;
+  border-radius: 0.625rem;
   border: 1px solid transparent;
-  transition: background-color 150ms ease, transform 150ms ease;
+  box-shadow: 0 4px 14px rgba(29, 111, 242, 0.24);
+  transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
   text-decoration: none;
 }
 
 .ts-btn-primary:hover {
   background-color: var(--primary-hover);
+  box-shadow: 0 6px 20px rgba(29, 111, 242, 0.32);
 }
 
 .ts-btn-secondary {
@@ -148,22 +145,23 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: transparent;
+  background-color: var(--bg);
   color: var(--text);
   font-weight: 600;
-  padding: 0.75rem 1.35rem;
-  border-radius: 0.5rem;
+  padding: 0.78rem 1.45rem;
+  border-radius: 0.625rem;
   border: 1px solid var(--line);
-  transition: border-color 150ms ease, background-color 150ms ease;
+  box-shadow: 0 1px 2px rgba(11, 26, 51, 0.04);
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
   text-decoration: none;
 }
 
 .ts-btn-secondary:hover {
   border-color: var(--primary);
-  background-color: var(--primary-soft);
+  background-color: var(--surface-elevated);
+  color: var(--primary);
 }
 
-/* Skip link for keyboard accessibility */
 .skip-link {
   position: absolute;
   left: -9999px;
