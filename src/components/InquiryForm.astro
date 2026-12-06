@@ -1,0 +1,292 @@
+---
+import { SERVICES } from '../data/services';
+
+interface Props {
+  formId?: string;
+  compact?: boolean;
+}
+
+const { formId = 'inquiry-form', compact = false } = Astro.props;
+
+const n8nLeadWebhook = import.meta.env.PUBLIC_N8N_LEAD_WEBHOOK || '';
+const fallbackEndpoint = import.meta.env.PUBLIC_FORM_FALLBACK_ENDPOINT || '';
+const fallbackKey = import.meta.env.PUBLIC_WEB3FORMS_KEY || '';
+---
+
+<form
+  id={formId}
+  data-lead-form
+  data-n8n-webhook={n8nLeadWebhook}
+  data-fallback-endpoint={fallbackEndpoint}
+  data-web3forms-key={fallbackKey}
+  class="space-y-4 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8"
+  novalidate
+>
+  <div class="space-y-1">
+    <h2 class="font-display text-xl font-bold sm:text-2xl">Tell us what you want to automate</h2>
+    <p class="text-sm text-[var(--text-muted)]">
+      We reply within one business day—or faster if you also message us on WhatsApp.
+    </p>
+  </div>
+
+  <!-- Honeypot spam trap (hidden from real visitors) -->
+  <div class="hidden" aria-hidden="true">
+    <label for={`${formId}-company-site`}>Leave this field blank</label>
+    <input
+      id={`${formId}-company-site`}
+      name="_gotcha"
+      type="text"
+      tabindex="-1"
+      autocomplete="off"
+    />
+  </div>
+
+  <div class={`grid gap-4 ${compact ? '' : 'sm:grid-cols-2'}`}>
+    <div>
+      <label for={`${formId}-name`} class="block text-sm font-medium text-[var(--text)]">
+        Your name <span class="text-[var(--accent)]" aria-hidden="true">*</span>
+      </label>
+      <input
+        id={`${formId}-name`}
+        name="name"
+        type="text"
+        required
+        autocomplete="name"
+        placeholder="Aarav Mehta"
+        class="mt-1.5 w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)]/60"
+      />
+    </div>
+
+    <div>
+      <label for={`${formId}-email`} class="block text-sm font-medium text-[var(--text)]">
+        Work email <span class="text-[var(--accent)]" aria-hidden="true">*</span>
+      </label>
+      <input
+        id={`${formId}-email`}
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        placeholder="you@company.com"
+        class="mt-1.5 w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)]/60"
+      />
+    </div>
+  </div>
+
+  <div class={`grid gap-4 ${compact ? '' : 'sm:grid-cols-2'}`}>
+    <div>
+      <label for={`${formId}-company`} class="block text-sm font-medium text-[var(--text)]">
+        Company or agency
+      </label>
+      <input
+        id={`${formId}-company`}
+        name="company"
+        type="text"
+        autocomplete="organization"
+        placeholder="Acme Studio"
+        class="mt-1.5 w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)]/60"
+      />
+    </div>
+
+    <div>
+      <label for={`${formId}-service`} class="block text-sm font-medium text-[var(--text)]">
+        Service of interest <span class="text-[var(--accent)]" aria-hidden="true">*</span>
+      </label>
+      <select
+        id={`${formId}-service`}
+        name="service"
+        required
+        class="mt-1.5 w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text)]"
+      >
+        <option value="">Select a service...</option>
+        {SERVICES.map((s) => <option value={s.title}>{s.title}</option>)}
+        <option value="White-label agency build">White-label agency build</option>
+        <option value="Not sure yet — help me choose">Not sure yet — help me choose</option>
+      </select>
+    </div>
+  </div>
+
+  <div>
+    <label for={`${formId}-budget`} class="block text-sm font-medium text-[var(--text)]">
+      Estimated budget range
+    </label>
+    <select
+      id={`${formId}-budget`}
+      name="budget"
+      class="mt-1.5 w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text)]"
+    >
+      <option value="Under $1,000">Under $1,000 (Audit / starter automation)</option>
+      <option value="$1,000 - $3,000">$1,000 – $3,000</option>
+      <option value="$3,000 - $7,500">$3,000 – $7,500</option>
+      <option value="$7,500+">$7,500+</option>
+      <option value="Need help scoping">Not sure yet — need a quote</option>
+    </select>
+  </div>
+
+  <div>
+    <label for={`${formId}-message`} class="block text-sm font-medium text-[var(--text)]">
+      What manual task or bottleneck do you want off your plate? <span class="text-[var(--accent)]" aria-hidden="true">*</span>
+    </label>
+    <textarea
+      id={`${formId}-message`}
+      name="message"
+      rows="4"
+      required
+      placeholder="Example: We want new website leads replied to automatically, added to our CRM, and booked onto our calendar."
+      class="mt-1.5 w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)]/60"
+    ></textarea>
+  </div>
+
+  <p class="text-xs text-[var(--text-muted)]">
+    By submitting, you agree that TechnSyntax may process your inquiry details to respond and send project follow-ups. See our{' '}
+    <a href="/privacy" class="underline hover:text-[var(--text)]">Privacy Policy</a>.
+  </p>
+
+  <div class="flex flex-wrap items-center gap-3">
+    <button type="submit" class="ts-btn-primary cursor-pointer text-sm">
+      Send project inquiry
+    </button>
+    <span data-form-status role="status" aria-live="polite" class="text-sm text-[var(--text-muted)]"></span>
+  </div>
+</form>
+
+<script is:inline>
+  (function () {
+    var forms = document.querySelectorAll('[data-lead-form]');
+    var params = new URLSearchParams(window.location.search);
+    var preselectedService = params.get('service');
+
+    forms.forEach(function (form) {
+      if (preselectedService) {
+        var select = form.querySelector('select[name="service"]');
+        if (select) {
+          for (var i = 0; i < select.options.length; i++) {
+            if (select.options[i].value.toLowerCase() === preselectedService.toLowerCase()) {
+              select.value = select.options[i].value;
+              break;
+            }
+          }
+        }
+      }
+
+      if (form.dataset.bound === '1') return;
+      form.dataset.bound = '1';
+
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        var statusEl = form.querySelector('[data-form-status]');
+        var submitBtn = form.querySelector('button[type="submit"]');
+        var data = new FormData(form);
+
+        // Honeypot check
+        if ((data.get('_gotcha') || '').toString().trim() !== '') {
+          if (statusEl) statusEl.textContent = 'Thank you. Your inquiry has been received.';
+          form.reset();
+          return;
+        }
+
+        var name = (data.get('name') || '').toString().trim();
+        var email = (data.get('email') || '').toString().trim();
+        var service = (data.get('service') || '').toString().trim();
+        var message = (data.get('message') || '').toString().trim();
+
+        if (!name || !email || !email.includes('@') || !service || !message) {
+          if (statusEl) {
+            statusEl.className = 'text-sm text-[#FF7B7B]';
+            statusEl.textContent = 'Please fill in your name, a valid email, a service, and a short message.';
+          }
+          return;
+        }
+
+        var payload = {
+          source: 'inquiry_form',
+          name: name,
+          email: email,
+          company: (data.get('company') || '').toString().trim(),
+          service: service,
+          budget: (data.get('budget') || '').toString().trim(),
+          message: message,
+          pageUrl: window.location.href,
+          submittedAt: new Date().toISOString(),
+        };
+
+        var n8nUrl = form.dataset.n8nWebhook || '/api/lead';
+        var fallbackUrl = form.dataset.fallbackEndpoint || '';
+        var web3Key = form.dataset.web3formsKey || '';
+
+        if (submitBtn) submitBtn.disabled = true;
+        if (statusEl) {
+          statusEl.className = 'text-sm text-[var(--text-muted)]';
+          statusEl.textContent = 'Sending your inquiry...';
+        }
+
+        var sent = false;
+        var previewMode = false;
+        try {
+          var res = await fetch(n8nUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          if (res.ok) {
+            sent = true;
+          } else if (res.status === 503 || res.status === 404) {
+            previewMode = true;
+          }
+
+          if (!sent && fallbackUrl) {
+            var fbRes = await fetch(fallbackUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify(payload),
+            });
+            if (fbRes.ok) {
+              sent = true;
+              previewMode = false;
+            }
+          }
+
+          if (!sent && web3Key) {
+            var w3Res = await fetch('https://api.web3forms.com/submit', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify(Object.assign({ access_key: web3Key }, payload)),
+            });
+            if (w3Res.ok) {
+              sent = true;
+              previewMode = false;
+            }
+          }
+        } catch (_err) {
+          if (!form.dataset.n8nWebhook && !fallbackUrl && !web3Key) {
+            previewMode = true;
+          }
+          sent = false;
+        }
+
+        if (submitBtn) submitBtn.disabled = false;
+
+        if (sent) {
+          window.dispatchEvent(new CustomEvent('ts:track', { detail: { event: 'form_submit', service: service } }));
+          if (statusEl) {
+            statusEl.className = 'text-sm text-[var(--accent)]';
+            statusEl.textContent = 'Inquiry received! Check your inbox for a confirmation email.';
+          }
+          form.reset();
+        } else if (previewMode) {
+          window.dispatchEvent(new CustomEvent('ts:track', { detail: { event: 'form_submit_preview', service: service } }));
+          if (statusEl) {
+            statusEl.className = 'text-sm text-[var(--accent)]';
+            statusEl.textContent = 'Inquiry validated (preview mode: connect N8N_LEAD_WEBHOOK_URL or PUBLIC_N8N_LEAD_WEBHOOK in your host dashboard to deliver live).';
+          }
+          form.reset();
+        } else {
+          if (statusEl) {
+            statusEl.className = 'text-sm text-[#FF7B7B]';
+            statusEl.textContent = 'We could not reach the form endpoint. Please email info@technsyntax.site or message us on WhatsApp.';
+          }
+        }
+      });
+    });
+  })();
+</script>

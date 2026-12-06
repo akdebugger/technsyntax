@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import ChatWidget from '../components/ChatWidget.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Contact & Book a Call — TechnSyntax"
+  description="Book a free 20-minute AI automation call, send a project inquiry, chat with our AI assistant, or message TechnSyntax on WhatsApp."
+  ogImage="/images/og/home.jpg"
+  canonicalPath="/contact"
+>
+  <section class="ts-container py-12 md:py-20">
+    <div class="max-w-3xl space-y-4">
+      <p class="font-display text-sm font-semibold text-[var(--accent)]">Contact &amp; Book a Call</p>
+      <h1 class="font-display text-3xl font-bold sm:text-5xl">
+        Let’s look at what you can automate first
+      </h1>
+      <p class="text-lg text-[var(--text-muted)]">
+        Pick the option that suits you best: book a free 20-minute call, send your project details, chat with our AI assistant, or message us directly on WhatsApp.
+      </p>
+    </div>
+
+    <!-- Direct contact channels + Booking card -->
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      <div class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6 space-y-3">
+        <h2 class="font-display text-lg font-semibold">Book a free call</h2>
+        <p class="text-sm text-[var(--text-muted)]">
+          20 minutes to review your bottleneck and give honest next steps.
+        </p>
+        <a
+          href={SITE.bookingUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ts-btn-primary w-full text-center text-sm"
+          data-track="book_call_click"
+        >
+          Open booking calendar
+        </a>
+        {
+          !SITE.bookingConfigured && (
+            <p class="text-xs text-[var(--accent)]">
+              [Placeholder] Update <code>bookingUrl</code> in <code>src/data/site.ts</code> with your live Cal.com or Calendly URL.
+            </p>
+          )
+        }
+      </div>
+
+      <div class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6 space-y-3">
+        <h2 class="font-display text-lg font-semibold">WhatsApp direct</h2>
+        <p class="text-sm text-[var(--text-muted)]">
+          Quickest way to start a conversation from your phone or desktop.
+        </p>
+        <a
+          href={SITE.whatsapp.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ts-btn-secondary w-full text-center text-sm"
+          data-track="whatsapp_click"
+        >
+          Message {SITE.whatsapp.display}
+        </a>
+        <p class="text-xs text-[var(--text-muted)]">{SITE.locationAndHours.locationLabel}</p>
+      </div>
+
+      <div class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6 space-y-3">
+        <h2 class="font-display text-lg font-semibold">Email &amp; hours</h2>
+        <p class="text-sm text-[var(--text-muted)]">
+          Send briefs, RFPs, or agency white-label inquiries directly by email.
+        </p>
+        <a
+          href={`mailto:${SITE.email}`}
+          class="ts-btn-secondary w-full text-center text-sm"
+        >
+          {SITE.email}
+        </a>
+        <p class="text-xs text-[var(--text-muted)]">{SITE.locationAndHours.hoursLabel}</p>
+      </div>
+    </div>
+
+    <!-- Inquiry Form + Embedded AI Assistant -->
+    <div class="mt-12 grid gap-8 lg:grid-cols-12 lg:items-start">
+      <div class="lg:col-span-7">
+        <InquiryForm />
+      </div>
+      <div class="lg:col-span-5 space-y-3">
+        <h2 class="font-display text-xl font-bold">Prefer quick Q&amp;A first?</h2>
+        <p class="text-sm text-[var(--text-muted)]">
+          Our AI assistant answers TechnSyntax questions and can pass your brief straight to our team.
+        </p>
+        <ChatWidget mode="embedded" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

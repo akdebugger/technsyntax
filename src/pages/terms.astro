@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Terms of Service — TechnSyntax"
+  description="Terms governing website use and general engagement principles for TechnSyntax."
+  canonicalPath="/terms"
+>
+  <section class="ts-container py-12 md:py-20">
+    <div class="max-w-3xl space-y-6">
+      <div class="rounded-lg border border-dashed border-[var(--accent)] bg-[var(--accent-soft)] p-4 text-sm text-[var(--text)]">
+        <strong>Notice:</strong> This template must be reviewed by a legal professional before launch.
+      </div>
+
+      <h1 class="font-display text-3xl font-bold sm:text-4xl">Terms of Service</h1>
+      <p class="text-sm text-[var(--text-muted)]">Last updated: December 2026</p>
+
+      <div class="space-y-6 text-sm leading-relaxed text-[var(--text-muted)]">
+        <section class="space-y-2">
+          <h2 class="font-display text-xl font-semibold text-[var(--text)]">1. Website use &amp; AI assistant</h2>
+          <p>
+            Content on {SITE.domain}—including sample demo workflows marked "Sample data" and responses from our AI assistant—is for general informational purposes and does not constitute a binding quote or service guarantee until confirmed in a written proposal.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="font-display text-xl font-semibold text-[var(--text)]">2. Client engagements &amp; ownership</h2>
+          <p>
+            Every paid build is governed by a written scope, milestone schedule, and advance payment terms agreed before work starts. Upon final payment, clients retain ownership of their business data, custom prompts, and built workflows as specified in the project agreement.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="font-display text-xl font-semibold text-[var(--text)]">3. Third-party services</h2>
+          <p>
+            Automations connect to third-party APIs and tools (such as email, CRM, and AI model providers) governed by those providers' own terms and uptime. Questions can be sent to <a href={`mailto:${SITE.email}`} class="text-[var(--accent)] underline">{SITE.email}</a>.
+          </p>
+        </section>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

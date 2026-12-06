@@ -1,0 +1,76 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime()
+);
+---
+
+<BaseLayout
+  title="Blog & AI Automation Guides — TechnSyntax"
+  description="Plain-English articles and guides on workflow automation, AI agents, and picking your first AI project."
+  ogImage="/images/og/home.jpg"
+  canonicalPath="/blog"
+>
+  <section class="ts-container py-12 md:py-20">
+    <div class="max-w-3xl space-y-4">
+      <p class="font-display text-sm font-semibold text-[var(--accent)]">Blog &amp; Resources</p>
+      <h1 class="font-display text-3xl font-bold sm:text-5xl">
+        Plain-English guides for business owners
+      </h1>
+      <p class="text-lg text-[var(--text-muted)]">
+        Practical notes on what is worth automating, how AI agents work safely, and how to calculate payback before you build.
+      </p>
+    </div>
+
+    <div class="mt-12 divide-y divide-[var(--line)] border-y border-[var(--line)]">
+      {
+        posts.map((post) => (
+          <article class="grid gap-6 py-8 md:grid-cols-12 md:items-center">
+            <div class="md:col-span-4">
+              <a href={`/blog/${post.id}`} class="block overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--surface)]">
+                <img
+                  src={post.data.ogImage}
+                  alt={`Cover card for ${post.data.title}`}
+                  width="1200"
+                  height="630"
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-[1200/630] w-full object-cover"
+                />
+              </a>
+            </div>
+            <div class="md:col-span-8 space-y-2.5">
+              <div class="flex flex-wrap items-center gap-3 text-xs text-[var(--text-muted)]">
+                <span class="font-semibold text-[var(--accent)]">{post.data.category}</span>
+                <span>&middot;</span>
+                <time datetime={post.data.publishDate.toISOString()}>
+                  {post.data.publishDate.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                  })}
+                </time>
+                <span>&middot;</span>
+                <span>{post.data.readTime}</span>
+              </div>
+              <h2 class="font-display text-2xl font-bold">
+                <a href={`/blog/${post.id}`} class="no-underline hover:text-[var(--accent)]">
+                  {post.data.title}
+                </a>
+              </h2>
+              <p class="text-sm text-[var(--text-muted)]">{post.data.description}</p>
+              <a href={`/blog/${post.id}`} class="inline-block pt-1 text-sm font-semibold text-[var(--accent)] no-underline hover:underline">
+                Read article &rarr;
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

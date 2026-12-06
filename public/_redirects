@@ -1,0 +1,2 @@
+# Redirect www to apex domain on Cloudflare Pages / Netlify
+https://www.technsyntax.site/* https://technsyntax.site/:splat 301!

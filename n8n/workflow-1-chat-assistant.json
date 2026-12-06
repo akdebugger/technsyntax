@@ -1,0 +1,129 @@
+{
+  "name": "TechnSyntax - Workflow 1: AI Chat Assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "technsyntax-chat",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://technsyntax.site"
+        }
+      },
+      "id": "webhook-chat",
+      "name": "Webhook (POST /chat)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const headers = $input.item.json.headers || {};\nconst expectedSecret = $env.TECHNSYNTAX_WEBHOOK_SECRET || '';\nconst incomingSecret = headers['x-technsyntax-secret'] || headers['X-TechnSyntax-Secret'] || '';\nif (expectedSecret && incomingSecret !== expectedSecret) {\n  throw new Error('Unauthorized webhook request');\n}\nconst body = $input.item.json.body || {};\nconst sessionId = String(body.sessionId || '').trim().slice(0, 64);\nconst message = String(body.message || '').trim();\nif (!sessionId || !message || message.length > 800) {\n  throw new Error('Invalid sessionId or message length');\n}\nreturn [{ json: { sessionId, message, pageUrl: String(body.pageUrl || '') } }];"
+      },
+      "id": "validate-input",
+      "name": "Validate Secret & Length",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message }}",
+        "options": {
+          "systemMessage": "You are the TechnSyntax AI Assistant on technsyntax.site. Answer ONLY TechnSyntax topics in short, plain English. Never invent prices, clients, or promises. Ask ONE question at a time to collect: name, email or WhatsApp number, company, need, budget, and timeline. Once you have name, contact (email or WhatsApp), and need, call save_lead and offer the booking link: {{ $env.TECHNSYNTAX_BOOKING_URL || 'https://technsyntax.site/contact' }}. If unsure, offer WhatsApp (+91 93090 11037) or info@technsyntax.site."
+        }
+      },
+      "id": "ai-agent",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [710, 300]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4o-mini",
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "id": "chat-model",
+      "name": "OpenAI / Claude Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1,
+      "position": [620, 520]
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.sessionId }}",
+        "contextWindowLength": 10
+      },
+      "id": "window-memory",
+      "name": "Window Buffer Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.2,
+      "position": [780, 520]
+    },
+    {
+      "parameters": {
+        "name": "save_lead",
+        "description": "Save a qualified TechnSyntax lead once you have name, email or WhatsApp, and need.",
+        "method": "POST",
+        "url": "={{ $env.N8N_BASE_URL }}/webhook/lead",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-technsyntax-secret",
+              "value": "={{ $env.TECHNSYNTAX_WEBHOOK_SECRET }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ source: 'chatbot', name: $fromAI('name'), email: $fromAI('email'), whatsapp: $fromAI('whatsapp'), company: $fromAI('company'), service: $fromAI('service'), budget: $fromAI('budget'), message: $fromAI('need_and_timeline') }) }}"
+      },
+      "id": "tool-save-lead",
+      "name": "Tool: save_lead (HTTP)",
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [950, 520]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ reply: $json.output, quickReplies: ['What do you build?', 'Get a quote', 'Book a call'], leadCaptured: false }) }}"
+      },
+      "id": "respond-webhook",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [980, 300]
+    }
+  ],
+  "connections": {
+    "Webhook (POST /chat)": {
+      "main": [[{ "node": "Validate Secret & Length", "type": "main", "index": 0 }]]
+    },
+    "Validate Secret & Length": {
+      "main": [[{ "node": "AI Agent", "type": "main", "index": 0 }]]
+    },
+    "AI Agent": {
+      "main": [[{ "node": "Respond to Webhook", "type": "main", "index": 0 }]]
+    },
+    "OpenAI / Claude Chat Model": {
+      "ai_languageModel": [[{ "node": "AI Agent", "type": "ai_languageModel", "index": 0 }]]
+    },
+    "Window Buffer Memory": {
+      "ai_memory": [[{ "node": "AI Agent", "type": "ai_memory", "index": 0 }]]
+    },
+    "Tool: save_lead (HTTP)": {
+      "ai_tool": [[{ "node": "AI Agent", "type": "ai_tool", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "errorWorkflow": "TechnSyntax - Workflow 4: Errors & Monitoring"
+  }
+}

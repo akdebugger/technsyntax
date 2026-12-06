@@ -1,0 +1,90 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+
+const steps = [
+  { id: '01', label: 'Request', detail: 'Lead, email, or ticket arrives' },
+  { id: '02', label: 'Agents plan', detail: 'AI checks rules & context' },
+  { id: '03', label: 'Tools act', detail: 'CRM, email & sheets update' },
+  { id: '04', label: 'Done', detail: 'Sent or queued for your OK' },
+];
+---
+
+<div
+  class={`rounded-xl border border-[var(--line)] bg-[var(--surface)] ${compact ? 'p-4' : 'p-5 sm:p-6'}`}
+  aria-label="How TechnSyntax workflows run: Request, Agents plan, Tools act, Done"
+>
+  <div class="flex items-center justify-between gap-2 pb-3 border-b border-[var(--line)]">
+    <span class="font-display text-xs font-semibold text-[var(--accent)]">
+      Live Workflow Loop
+    </span>
+    <span class="text-xs text-[var(--text-muted)]">Human approval where needed</span>
+  </div>
+
+  <ol class="mt-4 grid gap-3 sm:grid-cols-4 sm:gap-2">
+    {
+      steps.map((item, idx) => (
+        <li class="relative flex flex-col gap-1 rounded-lg border border-[var(--line)] bg-[var(--bg)]/60 p-3 ts-flow-step" style={`--step-delay: ${idx * 0.9}s;`}>
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-display text-xs font-semibold text-[var(--accent)]">{item.id}</span>
+            <span class="ts-flow-dot h-2 w-2 rounded-full bg-[var(--primary)]" aria-hidden="true"></span>
+          </div>
+          <p class="font-display text-sm font-semibold text-[var(--text)]">{item.label}</p>
+          <p class="text-xs text-[var(--text-muted)]">{item.detail}</p>
+          {idx < steps.length - 1 && (
+            <span
+              class="hidden sm:block absolute -right-2.5 top-1/2 -translate-y-1/2 z-10 text-xs font-bold text-[var(--accent)]"
+              aria-hidden="true"
+            >
+              &rarr;
+            </span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  @keyframes tsPulseStep {
+    0%, 70%, 100% {
+      border-color: var(--line);
+      box-shadow: none;
+    }
+    20%, 35% {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent-soft);
+    }
+  }
+
+  @keyframes tsPulseDot {
+    0%, 70%, 100% {
+      background-color: var(--primary);
+      transform: scale(1);
+    }
+    20%, 35% {
+      background-color: var(--accent);
+      transform: scale(1.35);
+    }
+  }
+
+  .ts-flow-step {
+    animation: tsPulseStep 3.6s ease-in-out infinite;
+    animation-delay: var(--step-delay, 0s);
+  }
+
+  .ts-flow-dot {
+    animation: tsPulseDot 3.6s ease-in-out infinite;
+    animation-delay: var(--step-delay, 0s);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ts-flow-step,
+    .ts-flow-dot {
+      animation: none;
+    }
+  }
+</style>

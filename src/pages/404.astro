@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Page Not Found (404) — TechnSyntax"
+  description="The page you requested could not be found. Return to TechnSyntax home or contact us."
+  canonicalPath="/404"
+  noIndex={true}
+>
+  <section class="ts-container py-20 md:py-28">
+    <div class="max-w-xl space-y-5">
+      <p class="font-display text-sm font-semibold text-[var(--accent)]">404 Error</p>
+      <h1 class="font-display text-4xl font-bold sm:text-5xl">Page not found</h1>
+      <p class="text-lg text-[var(--text-muted)]">
+        That link may have moved or been typed incorrectly. Jump back home or reach out directly.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href="/" class="ts-btn-primary">Back to Home</a>
+        <a href="/contact" class="ts-btn-secondary">Contact &amp; Book a Call</a>
+        <a
+          href={SITE.whatsapp.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ts-btn-secondary"
+          data-track="whatsapp_click"
+        >
+          Message on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

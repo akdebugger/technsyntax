@@ -1,0 +1,26 @@
+{
+  "workflow1_chat_request": {
+    "sessionId": "ts_demo_session_001",
+    "message": "Hi, I run a 6-person marketing agency and want to automate weekly client reporting.",
+    "pageUrl": "https://technsyntax.site/contact"
+  },
+  "workflow2_lead_intake_inquiry": {
+    "source": "inquiry_form",
+    "name": "Riya Kapoor",
+    "email": "riya@example-agency.com",
+    "company": "Northstar Digital",
+    "service": "Workflow Automation",
+    "budget": "$1,000 - $3,000",
+    "message": "Need automated weekly client reporting and instant lead qualification into HubSpot.",
+    "requestedChecklist": false
+  },
+  "workflow2_lead_intake_checklist": {
+    "source": "lead_magnet_checklist",
+    "name": "Checklist Subscriber",
+    "email": "founder@example-smb.com",
+    "service": "AI Audit and Roadmap",
+    "budget": "Lead Magnet",
+    "message": "Requested AI Automation Checklist PDF",
+    "requestedChecklist": true
+  }
+}

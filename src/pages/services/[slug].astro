@@ -1,0 +1,176 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SERVICES, type ServiceItem } from '../../data/services';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return SERVICES.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: ServiceItem;
+}
+
+const { service } = Astro.props;
+const otherServices = SERVICES.filter((item) => item.slug !== service.slug);
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service.title,
+  description: service.shortSummary,
+  provider: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+  },
+  areaServed: 'Worldwide',
+};
+---
+
+<BaseLayout
+  title={`${service.title} — TechnSyntax`}
+  description={service.shortSummary}
+  ogImage="/images/og/services.jpg"
+  canonicalPath={`/services/${service.slug}`}
+  schema={serviceSchema}
+>
+  <section class="ts-container py-12 md:py-20">
+    <nav aria-label="Breadcrumb" class="mb-6 text-sm text-[var(--text-muted)]">
+      <a href="/services" class="no-underline hover:text-[var(--text)]">Services</a>
+      <span class="mx-2">/</span>
+      <span class="text-[var(--text)]">{service.title}</span>
+    </nav>
+
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-6 space-y-5">
+        {
+          service.badge && (
+            <span class="inline-block rounded-full border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)]">
+              {service.badge}
+            </span>
+          )
+        }
+        <h1 class="font-display text-3xl font-bold sm:text-5xl">{service.title}</h1>
+        <p class="text-lg text-[var(--text-muted)]">{service.shortSummary}</p>
+        <div class="flex flex-wrap gap-3">
+          <a
+            href={`/contact?service=${encodeURIComponent(service.title)}`}
+            class="ts-btn-primary"
+            data-track="service_cta_click"
+          >
+            {service.ctaLabel}
+          </a>
+          <a
+            href={SITE.whatsapp.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ts-btn-secondary"
+            data-track="whatsapp_click"
+          >
+            Message us on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <figure class="overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)]">
+          <picture>
+            <source srcset={service.image.webp} type="image/webp" />
+            <img
+              src={service.image.jpg}
+              alt={service.image.alt}
+              width={service.image.width}
+              height={service.image.height}
+              fetchpriority="high"
+              class="aspect-[4/3] w-full object-cover"
+            />
+          </picture>
+          <figcaption class="border-t border-[var(--line)] px-4 py-3 text-xs text-[var(--text-muted)]">
+            {service.image.caption}
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Structured Service Details -->
+    <div class="ts-divider mt-14 grid gap-8 pt-12 md:grid-cols-2">
+      <div class="space-y-6">
+        <section class="space-y-2">
+          <h2 class="font-display text-xl font-semibold">Who it is for</h2>
+          <p class="text-[var(--text-muted)]">{service.audience}</p>
+        </section>
+
+        <section class="border-t border-[var(--line)] pt-6 space-y-2">
+          <h2 class="font-display text-xl font-semibold">The problem it solves</h2>
+          <p class="text-[var(--text-muted)]">{service.problem}</p>
+        </section>
+
+        <section class="border-t border-[var(--line)] pt-6 space-y-2">
+          <h2 class="font-display text-xl font-semibold">How long it usually takes &amp; investment</h2>
+          <p class="text-[var(--text)]">
+            <strong>Timeline:</strong> {service.timeline}
+          </p>
+          <p class="text-[var(--accent)] font-medium">
+            <strong>Pricing:</strong>{' '}
+            {SITE.pricingMode === 'starting-from'
+              ? service.pricing.startingFrom
+              : service.pricing.quoteLabel}
+          </p>
+          <p class="text-xs text-[var(--text-muted)]">
+            You own your business data and the final system we build.
+          </p>
+        </section>
+      </div>
+
+      <section class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8 space-y-4 self-start">
+        <h2 class="font-display text-xl font-semibold">What you receive</h2>
+        <ul class="space-y-3 text-sm text-[var(--text)]">
+          {
+            service.deliverables.map((item) => (
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="pt-4 border-t border-[var(--line)]">
+          <a
+            href={`/contact?service=${encodeURIComponent(service.title)}`}
+            class="ts-btn-primary w-full text-center text-sm"
+          >
+            {service.ctaLabel}
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- Related Services -->
+    <div class="ts-divider mt-14 pt-12">
+      <h2 class="font-display text-xl font-semibold">Other TechnSyntax services</h2>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          otherServices.map((other) => (
+            <a
+              href={`/services/${other.slug}`}
+              class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4 no-underline transition-colors hover:border-[var(--primary)]"
+            >
+              <p class="font-display text-base font-semibold text-[var(--text)]">{other.title}</p>
+              <p class="mt-1 text-xs text-[var(--text-muted)]">{other.timeline}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    heading={`Want to scope ${service.title}?`}
+    body="Book a free 20-minute call or send a quick message on WhatsApp to confirm fit and timeline."
+  />
+</BaseLayout>

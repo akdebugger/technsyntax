@@ -1,0 +1,59 @@
+---
+const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN || '';
+const ga4Id = import.meta.env.PUBLIC_GA4_ID || '';
+---
+
+{
+  plausibleDomain && (
+    <script
+      defer
+      data-domain={plausibleDomain}
+      src="https://plausible.io/js/script.js"
+    />
+  )
+}
+
+{
+  ga4Id && (
+    <>
+      <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`} />
+      <script is:inline define:vars={{ ga4Id }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+        gtag('config', ga4Id, { anonymize_ip: true });
+      </script>
+    </>
+  )
+}
+
+<script is:inline>
+  (function () {
+    function sendEvent(name, props) {
+      if (typeof window.plausible === 'function') {
+        window.plausible(name, { props: props || {} });
+      }
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', name, props || {});
+      }
+    }
+
+    document.addEventListener('click', function (event) {
+      var el = event.target && event.target.closest ? event.target.closest('[data-track]') : null;
+      if (!el) return;
+      var action = el.getAttribute('data-track');
+      if (action) {
+        sendEvent(action, { path: window.location.pathname });
+      }
+    });
+
+    window.addEventListener('ts:track', function (event) {
+      var detail = event.detail || {};
+      if (detail.event) {
+        sendEvent(detail.event, detail);
+      }
+    });
+  })();
+</script>

@@ -1,0 +1,64 @@
+{
+  "name": "TechnSyntax - Workflow 3: 24h & 72h Follow-Up (Approval Draft)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "hoursInterval": 6 }]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Schedule Every 6 Hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": { "__rl": true, "mode": "id", "value": "={{ $env.GOOGLE_SHEET_LEADS_ID }}" },
+        "sheetName": { "__rl": true, "mode": "name", "value": "Leads" }
+      },
+      "id": "read-leads",
+      "name": "Read Leads Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [430, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const now = Date.now();\nconst due = [];\nfor (const item of $input.all()) {\n  const row = item.json;\n  if (row.booked === 'yes' || !row.email || !row.createdAt) continue;\n  const hours = (now - new Date(row.createdAt).getTime()) / 3600000;\n  const stage = Number(row.followUpStage || 0);\n  if (hours >= 24 && hours < 72 && stage < 1) {\n    due.push({ json: { ...row, nextStage: '1', followUpLabel: '24h Follow-Up' } });\n  } else if (hours >= 72 && stage < 2) {\n    due.push({ json: { ...row, nextStage: '2', followUpLabel: '72h Final Check-In' } });\n  }\n}\nreturn due;"
+      },
+      "id": "filter-due",
+      "name": "Check 24h & 72h Non-Booked Leads",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [670, 300]
+    },
+    {
+      "parameters": {
+        "fromEmail": "info@technsyntax.site",
+        "toEmail": "info@technsyntax.site",
+        "subject": "=[Approval Needed] {{ $json.followUpLabel }} for {{ $json.name }}",
+        "text": "=Draft follow-up ready for your approval (only send to contacts who inquired):\n\nTo: {{ $json.email }}\nSubject: Quick follow-up on {{ $json.service }}\n\nHi {{ $json.name }},\nJust checking in to see if you still want to explore {{ $json.service }}. Feel free to reply here or pick a 20-minute slot at {{ $env.TECHNSYNTAX_BOOKING_URL || 'https://technsyntax.site/contact' }}.\n\nBest,\nTechnSyntax"
+      },
+      "id": "send-approval-draft",
+      "name": "Send Draft to Founder for Approval",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [920, 300]
+    }
+  ],
+  "connections": {
+    "Schedule Every 6 Hours": {
+      "main": [[{ "node": "Read Leads Sheet", "type": "main", "index": 0 }]]
+    },
+    "Read Leads Sheet": {
+      "main": [[{ "node": "Check 24h & 72h Non-Booked Leads", "type": "main", "index": 0 }]]
+    },
+    "Check 24h & 72h Non-Booked Leads": {
+      "main": [[{ "node": "Send Draft to Founder for Approval", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false
+}

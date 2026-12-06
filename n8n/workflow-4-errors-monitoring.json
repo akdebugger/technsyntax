@@ -1,0 +1,88 @@
+{
+  "name": "TechnSyntax - Workflow 4: Errors & Monitoring",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "error-trigger",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [220, 200]
+    },
+    {
+      "parameters": {
+        "fromEmail": "info@technsyntax.site",
+        "toEmail": "info@technsyntax.site",
+        "subject": "=[n8n ERROR] {{ $json.workflow.name }} failed",
+        "text": "=Workflow: {{ $json.workflow.name }}\nNode: {{ $json.execution.lastNodeExecuted }}\nError: {{ $json.execution.error.message }}\nExecution URL: {{ $json.execution.url }}"
+      },
+      "id": "email-error-alert",
+      "name": "Email Error Alert",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [500, 200]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "days", "triggerAtHour": 8 }]
+        }
+      },
+      "id": "daily-summary-trigger",
+      "name": "Daily Summary (8:00 AM)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 440]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": { "__rl": true, "mode": "id", "value": "={{ $env.GOOGLE_SHEET_LEADS_ID }}" },
+        "sheetName": { "__rl": true, "mode": "name", "value": "Leads" }
+      },
+      "id": "read-daily-leads",
+      "name": "Read Leads for Daily Summary",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [470, 440]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cutoff = Date.now() - 24 * 3600 * 1000;\nconst recent = $input.all().map(i => i.json).filter(r => new Date(r.createdAt || 0).getTime() >= cutoff);\nreturn [{ json: { count: recent.length, lines: recent.map(r => `- ${r.name} (${r.leadScore}) — ${r.service}`).join('\\n') || 'No new leads in the past 24h.' } }];"
+      },
+      "id": "summarize-daily",
+      "name": "Build Daily Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [710, 440]
+    },
+    {
+      "parameters": {
+        "fromEmail": "info@technsyntax.site",
+        "toEmail": "info@technsyntax.site",
+        "subject": "=TechnSyntax Daily Lead Summary ({{ $json.count }} new)",
+        "text": "=New leads in the last 24 hours: {{ $json.count }}\n\n{{ $json.lines }}"
+      },
+      "id": "email-daily-digest",
+      "name": "Email Daily Summary",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [960, 440]
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [[{ "node": "Email Error Alert", "type": "main", "index": 0 }]]
+    },
+    "Daily Summary (8:00 AM)": {
+      "main": [[{ "node": "Read Leads for Daily Summary", "type": "main", "index": 0 }]]
+    },
+    "Read Leads for Daily Summary": {
+      "main": [[{ "node": "Build Daily Digest", "type": "main", "index": 0 }]]
+    },
+    "Build Daily Digest": {
+      "main": [[{ "node": "Email Daily Summary", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false
+}

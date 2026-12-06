@@ -1,0 +1,18 @@
+# TechnSyntax
+
+> TechnSyntax designs and builds practical AI automations, workflow pipelines, custom AI apps, and multi-agent systems for agencies, startups, and small businesses worldwide.
+
+## Primary Pages
+- [Home](https://technsyntax.site/): Overview of AI outcomes, workflow loop, audiences, process, and sample demos.
+- [Services](https://technsyntax.site/services): All 6 core services.
+- [AI Audit and Roadmap](https://technsyntax.site/services/ai-audit-and-roadmap): Entry offer — call plus written automation ROI roadmap.
+- [Workflow Automation](https://technsyntax.site/services/workflow-automation): Automated email, CRM, reporting, invoicing, and support flows.
+- [Custom AI Apps and Agents](https://technsyntax.site/services/custom-ai-apps-and-agents): Assistants built around company data and connected tools.
+- [Multi-Agent Systems](https://technsyntax.site/services/multi-agent-systems): Specialized agents handing off work with human approval gates.
+- [Ongoing AI Care](https://technsyntax.site/services/ongoing-ai-care): Monthly monitoring, fixes, and ongoing builds.
+- [Training and Workshops](https://technsyntax.site/services/training-and-workshops): Live team workshops and upcoming courses.
+- [Solutions](https://technsyntax.site/solutions): White-label agency delivery, startups, and small business packages.
+- [Case Studies & Demos](https://technsyntax.site/case-studies): Labeled sample demo blueprints.
+- [Pricing](https://technsyntax.site/pricing): Investment options, timelines, and client ownership rules.
+- [Blog](https://technsyntax.site/blog): Guides on picking and building AI automations.
+- [Contact](https://technsyntax.site/contact): Inquiry form, call booking, email (`info@technsyntax.site`), and WhatsApp (`+91 93090 11037`).

@@ -1,0 +1,70 @@
+---
+import { SITE, type PricingMode } from '../data/site';
+import { SERVICES } from '../data/services';
+
+interface Props {
+  mode?: PricingMode;
+}
+
+const { mode = SITE.pricingMode } = Astro.props;
+---
+
+<div class="space-y-4">
+  <div class="rounded-lg border border-dashed border-[var(--accent)]/60 bg-[var(--accent-soft)] px-4 py-3 text-xs text-[var(--text)]">
+    <strong>[DECIDE] Pricing display mode:</strong> Currently set to
+    <code class="rounded bg-[var(--bg)] px-1.5 py-0.5">{mode}</code> in
+    <code>src/data/site.ts</code>. Switch between <code>'starting-from'</code> (Option A) and
+    <code>'quote-only'</code> (Option B) at any time—the layout supports both.
+  </div>
+
+  <div class="divide-y divide-[var(--line)] border-y border-[var(--line)]">
+    {
+      SERVICES.map((service) => (
+        <article class="grid gap-4 py-6 md:grid-cols-12 md:items-center">
+          <div class="md:col-span-5 space-y-1">
+            <div class="flex items-center gap-2.5">
+              <h3 class="font-display text-lg font-semibold">
+                <a href={`/services/${service.slug}`} class="no-underline hover:text-[var(--accent)]">
+                  {service.title}
+                </a>
+              </h3>
+              {service.badge && (
+                <span class="rounded-full border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-medium text-[var(--accent)]">
+                  {service.badge}
+                </span>
+              )}
+            </div>
+            <p class="text-sm text-[var(--text-muted)]">{service.shortSummary}</p>
+          </div>
+
+          <div class="md:col-span-2 text-sm">
+            <span class="block text-xs text-[var(--text-muted)]">Typical timeline</span>
+            <span class="font-medium text-[var(--text)]">{service.timeline}</span>
+          </div>
+
+          <div class="md:col-span-3 text-sm" data-pricing-slot>
+            <span class="block text-xs text-[var(--text-muted)]">Investment</span>
+            {mode === 'starting-from' ? (
+              <span class="font-display font-semibold text-[var(--accent)]">
+                {service.pricing.startingFrom}
+              </span>
+            ) : (
+              <span class="font-display font-semibold text-[var(--text)]">
+                {service.pricing.quoteLabel}
+              </span>
+            )}
+          </div>
+
+          <div class="md:col-span-2 md:text-right">
+            <a
+              href={`/contact?service=${encodeURIComponent(service.title)}`}
+              class="ts-btn-secondary w-full md:w-auto text-sm"
+            >
+              {service.ctaLabel}
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</div>

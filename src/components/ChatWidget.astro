@@ -1,0 +1,415 @@
+---
+import { SITE } from '../data/site';
+
+interface Props {
+  mode?: 'floating' | 'embedded';
+}
+
+const { mode = 'floating' } = Astro.props;
+const chatWebhook = import.meta.env.PUBLIC_N8N_CHAT_WEBHOOK || '';
+const widgetId = mode === 'embedded' ? 'ts-chat-embedded' : 'ts-chat-floating';
+---
+
+{
+  mode === 'floating' ? (
+    <div id={widgetId} class="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6" data-chat-root data-chat-webhook={chatWebhook} data-whatsapp-href={SITE.whatsapp.href} data-email={SITE.email} data-booking-url={SITE.bookingUrl}>
+      <button
+        type="button"
+        data-chat-launcher
+        aria-expanded="false"
+        aria-controls={`${widgetId}-panel`}
+        aria-label="Open TechnSyntax AI assistant chat"
+        class="inline-flex items-center gap-2.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--text)] shadow-[var(--shadow-soft)] transition-colors hover:border-[var(--accent)] cursor-pointer"
+      >
+        <img
+          src={SITE.assets.logoWithBg}
+          alt=""
+          width="24"
+          height="24"
+          class="h-6 w-6 rounded-md object-contain"
+          loading="lazy"
+          decoding="async"
+        />
+        <span>Ask AI Assistant</span>
+      </button>
+
+      <section
+        id={`${widgetId}-panel`}
+        data-chat-panel
+        role="dialog"
+        aria-label="TechnSyntax AI Assistant"
+        aria-modal="false"
+        class="hidden fixed inset-0 z-50 flex flex-col bg-[var(--surface)] sm:inset-auto sm:bottom-20 sm:right-6 sm:h-[540px] sm:w-[390px] sm:rounded-2xl sm:border sm:border-[var(--line)] sm:shadow-[var(--shadow-soft)]"
+      >
+        <header class="flex items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--bg)] px-4 py-3 sm:rounded-t-2xl">
+          <div class="flex items-center gap-2.5">
+            <img
+              src={SITE.assets.logoWithBg}
+              alt="TechnSyntax AI assistant avatar"
+              width="32"
+              height="32"
+              class="h-8 w-8 rounded-lg object-contain"
+            />
+            <div>
+              <p class="font-display text-sm font-semibold text-[var(--text)]">TechnSyntax AI Assistant</p>
+              <p class="text-xs text-[var(--accent)]">AI assistant · Qualifies projects</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <a
+              href={SITE.whatsapp.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-md border border-[var(--line)] px-2.5 py-1 text-xs font-medium text-[var(--text-muted)] no-underline hover:border-[var(--primary)] hover:text-[var(--text)]"
+              data-track="whatsapp_click"
+            >
+              Talk to a human
+            </a>
+            <button
+              type="button"
+              data-chat-close
+              aria-label="Close chat panel"
+              class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--line)] text-[var(--text)] hover:bg-[var(--surface-elevated)] cursor-pointer"
+            >
+              &times;
+            </button>
+          </div>
+        </header>
+
+        <div class="border-b border-[var(--line)] bg-[var(--surface-elevated)] px-4 py-2 text-[11px] text-[var(--text-muted)]">
+          You are chatting with an AI assistant. Before sharing contact details, please review our{' '}
+          <a href="/privacy" class="underline hover:text-[var(--text)]">Privacy Policy</a>.
+        </div>
+
+        <div data-chat-messages class="flex-1 space-y-3 overflow-y-auto p-4 text-sm" aria-live="polite">
+          <div class="max-w-[85%] rounded-xl rounded-tl-sm border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text)]">
+            Hi! I am the TechnSyntax AI assistant. Tell me what repetitive task you want off your plate, or pick a quick question below.
+          </div>
+        </div>
+
+        <div data-chat-quick class="flex flex-wrap gap-1.5 border-t border-[var(--line)] px-4 py-2.5">
+          <button type="button" data-quick-reply="What do you build?" class="rounded-full border border-[var(--line)] bg-[var(--bg)] px-3 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] cursor-pointer">
+            What do you build?
+          </button>
+          <button type="button" data-quick-reply="Get a quote" class="rounded-full border border-[var(--line)] bg-[var(--bg)] px-3 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] cursor-pointer">
+            Get a quote
+          </button>
+          <button type="button" data-quick-reply="Book a call" class="rounded-full border border-[var(--line)] bg-[var(--bg)] px-3 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] cursor-pointer">
+            Book a call
+          </button>
+        </div>
+
+        <form data-chat-form class="flex items-center gap-2 border-t border-[var(--line)] p-3">
+          <label for={`${widgetId}-input`} class="sr-only">Message TechnSyntax AI assistant</label>
+          <input
+            id={`${widgetId}-input`}
+            data-chat-input
+            type="text"
+            maxlength="800"
+            placeholder="Ask about services, timelines, or pricing..."
+            class="flex-1 rounded-lg border border-[var(--line)] bg-[var(--bg)] px-3 py-2 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)]/60"
+          />
+          <button type="submit" class="ts-btn-primary px-3.5 py-2 text-sm cursor-pointer">
+            Send
+          </button>
+        </form>
+      </section>
+    </div>
+  ) : (
+    <section
+      id={widgetId}
+      data-chat-root
+      data-chat-embedded="true"
+      data-chat-webhook={chatWebhook}
+      data-whatsapp-href={SITE.whatsapp.href}
+      data-email={SITE.email}
+      data-booking-url={SITE.bookingUrl}
+      aria-label="TechnSyntax AI Assistant"
+      class="flex h-[480px] flex-col rounded-xl border border-[var(--line)] bg-[var(--surface)]"
+    >
+      <header class="flex items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--bg)] px-4 py-3 rounded-t-xl">
+        <div class="flex items-center gap-2.5">
+          <img
+            src={SITE.assets.logoWithBg}
+            alt="TechnSyntax AI assistant avatar"
+            width="32"
+            height="32"
+            class="h-8 w-8 rounded-lg object-contain"
+          />
+          <div>
+            <p class="font-display text-sm font-semibold text-[var(--text)]">TechnSyntax AI Assistant</p>
+            <p class="text-xs text-[var(--accent)]">AI assistant · Instant answers &amp; scoping</p>
+          </div>
+        </div>
+        <a
+          href={SITE.whatsapp.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-md border border-[var(--line)] px-2.5 py-1 text-xs font-medium text-[var(--text-muted)] no-underline hover:border-[var(--primary)] hover:text-[var(--text)]"
+          data-track="whatsapp_click"
+        >
+          Talk to a human
+        </a>
+      </header>
+
+      <div class="border-b border-[var(--line)] bg-[var(--surface-elevated)] px-4 py-2 text-[11px] text-[var(--text-muted)]">
+        AI assistant notice: Before entering personal contact details, review our{' '}
+        <a href="/privacy" class="underline hover:text-[var(--text)]">Privacy Policy</a>.
+      </div>
+
+      <div data-chat-messages class="flex-1 space-y-3 overflow-y-auto p-4 text-sm" aria-live="polite">
+        <div class="max-w-[85%] rounded-xl rounded-tl-sm border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text)]">
+          Hi! I am the TechnSyntax AI assistant. Ask what we build, get a ballpark scope, or tell me what workflow you want automated.
+        </div>
+      </div>
+
+      <div data-chat-quick class="flex flex-wrap gap-1.5 border-t border-[var(--line)] px-4 py-2.5">
+        <button type="button" data-quick-reply="What do you build?" class="rounded-full border border-[var(--line)] bg-[var(--bg)] px-3 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] cursor-pointer">
+          What do you build?
+        </button>
+        <button type="button" data-quick-reply="Get a quote" class="rounded-full border border-[var(--line)] bg-[var(--bg)] px-3 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] cursor-pointer">
+          Get a quote
+        </button>
+        <button type="button" data-quick-reply="Book a call" class="rounded-full border border-[var(--line)] bg-[var(--bg)] px-3 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] cursor-pointer">
+          Book a call
+        </button>
+      </div>
+
+      <form data-chat-form class="flex items-center gap-2 border-t border-[var(--line)] p-3">
+        <label for={`${widgetId}-input`} class="sr-only">Message TechnSyntax AI assistant</label>
+        <input
+          id={`${widgetId}-input`}
+          data-chat-input
+          type="text"
+          maxlength="800"
+          placeholder="Ask about services, timelines, or pricing..."
+          class="flex-1 rounded-lg border border-[var(--line)] bg-[var(--bg)] px-3 py-2 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)]/60"
+        />
+        <button type="submit" class="ts-btn-primary px-3.5 py-2 text-sm cursor-pointer">
+          Send
+        </button>
+      </form>
+    </section>
+  )
+}
+
+<script is:inline>
+  (function () {
+    function getSessionId() {
+      var key = 'ts-chat-session-id';
+      var existing = sessionStorage.getItem(key);
+      if (existing) return existing;
+      var generated = 'ts_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+      sessionStorage.setItem(key, generated);
+      return generated;
+    }
+
+    function localPreviewReply(text, root) {
+      var q = text.toLowerCase();
+      var wa = root.dataset.whatsappHref || '#';
+      var booking = root.dataset.bookingUrl || '/contact';
+      if (q.includes('what do you build') || q.includes('service')) {
+        return {
+          reply:
+            'We build 6 core solutions: AI Audit & Roadmap, Workflow Automation (email, CRM, reporting, invoicing), Custom AI Apps & Agents, Multi-Agent Systems with approval steps, Ongoing AI Care retainers, and Team Training. Which area fits your team best?',
+          quickReplies: ['Get a quote', 'Book a call'],
+        };
+      }
+      if (q.includes('quote') || q.includes('price') || q.includes('cost')) {
+        return {
+          reply:
+            'To prepare an accurate quote without guessing prices, tell me: (1) what task you want automated, and (2) your name + email or WhatsApp number. You can also share details in the Contact form.',
+          quickReplies: ['Book a call', 'AI Audit and Roadmap'],
+        };
+      }
+      if (q.includes('book') || q.includes('call') || q.includes('meeting')) {
+        return {
+          reply:
+            'You can book a free 20-minute call here: ' + booking + ' — or message us directly on WhatsApp (' + wa + '). What day works best for you?',
+          quickReplies: ['What do you build?', 'Get a quote'],
+        };
+      }
+      return {
+        reply:
+          'Got it! (Note: live AI replies connect once PUBLIC_N8N_CHAT_WEBHOOK is set in your hosting environment.) Meanwhile, tell me your name and email, or click "Talk to a human" above to reach us on WhatsApp right now.',
+        quickReplies: ['What do you build?', 'Get a quote', 'Book a call'],
+      };
+    }
+
+    document.querySelectorAll('[data-chat-root]').forEach(function (root) {
+      if (root.dataset.bound === '1') return;
+      root.dataset.bound = '1';
+
+      var launcher = root.querySelector('[data-chat-launcher]');
+      var panel = root.querySelector('[data-chat-panel]');
+      var closeBtn = root.querySelector('[data-chat-close]');
+      var messagesEl = root.querySelector('[data-chat-messages]');
+      var form = root.querySelector('[data-chat-form]');
+      var input = root.querySelector('[data-chat-input]');
+      var quickWrap = root.querySelector('[data-chat-quick]');
+      var startedTracked = false;
+
+      function appendMessage(role, text) {
+        if (!messagesEl) return;
+        var bubble = document.createElement('div');
+        bubble.className =
+          role === 'user'
+            ? 'ml-auto max-w-[85%] rounded-xl rounded-tr-sm bg-[var(--primary)] px-3.5 py-2.5 text-[var(--primary-contrast)]'
+            : 'max-w-[85%] rounded-xl rounded-tl-sm border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text)]';
+        bubble.textContent = text;
+        messagesEl.appendChild(bubble);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      }
+
+      function showTyping() {
+        if (!messagesEl) return null;
+        var el = document.createElement('div');
+        el.className =
+          'max-w-[65%] rounded-xl rounded-tl-sm border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2 text-xs text-[var(--text-muted)]';
+        el.textContent = 'TechnSyntax AI is typing...';
+        messagesEl.appendChild(el);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+        return el;
+      }
+
+      function setQuickReplies(items) {
+        if (!quickWrap || !Array.isArray(items) || items.length === 0) return;
+        quickWrap.innerHTML = '';
+        items.slice(0, 3).forEach(function (label) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.dataset.quickReply = label;
+          b.className =
+            'rounded-full border border-[var(--line)] bg-[var(--bg)] px-3 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] cursor-pointer';
+          b.textContent = label;
+          quickWrap.appendChild(b);
+        });
+      }
+
+      function extractReply(data) {
+        if (typeof data === 'string') return data.trim();
+        if (Array.isArray(data) && data.length > 0) return extractReply(data[0]);
+        if (data && typeof data === 'object') {
+          if (typeof data.reply === 'string') return data.reply.trim();
+          if (typeof data.output === 'string') return data.output.trim();
+          if (typeof data.text === 'string') return data.text.trim();
+          if (typeof data.message === 'string') return data.message.trim();
+          if (typeof data.answer === 'string') return data.answer.trim();
+          if (typeof data.response === 'string') return data.response.trim();
+          if (data.data && typeof data.data.output === 'string') return data.data.output.trim();
+        }
+        return '';
+      }
+
+      async function sendMessage(text) {
+        var trimmed = (text || '').trim();
+        if (!trimmed) return;
+
+        if (!startedTracked) {
+          startedTracked = true;
+          window.dispatchEvent(new CustomEvent('ts:track', { detail: { event: 'chat_started' } }));
+        }
+
+        appendMessage('user', trimmed);
+        if (input) input.value = '';
+        var typingEl = showTyping();
+
+        var webhook = root.dataset.chatWebhook || '/api/chat';
+        var result = null;
+        try {
+          var res = await fetch(webhook, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              sessionId: getSessionId(),
+              message: trimmed,
+              page: window.location.pathname,
+              pageUrl: window.location.href,
+              source: 'technsyntax.site',
+              timestamp: new Date().toISOString(),
+            }),
+          });
+          if (res.ok) {
+            var rawText = await res.text();
+            try {
+              var parsed = JSON.parse(rawText);
+              var replyText = extractReply(parsed);
+              if (replyText) {
+                result = {
+                  reply: replyText,
+                  quickReplies: Array.isArray(parsed && parsed.quickReplies) ? parsed.quickReplies : null,
+                  leadCaptured: Boolean(parsed && parsed.leadCaptured),
+                };
+              }
+            } catch (_parseErr) {
+              if (rawText && rawText.trim()) {
+                result = { reply: rawText.trim() };
+              }
+            }
+          }
+        } catch (_e) {
+          result = null;
+        }
+
+        if (typingEl && typingEl.parentNode) {
+          typingEl.parentNode.removeChild(typingEl);
+        }
+
+        if (!result || !result.reply) {
+          result = localPreviewReply(trimmed, root);
+        }
+
+        appendMessage('assistant', result.reply);
+        if (result.leadCaptured) {
+          window.dispatchEvent(new CustomEvent('ts:track', { detail: { event: 'chat_lead_captured' } }));
+        }
+        if (result.quickReplies) {
+          setQuickReplies(result.quickReplies);
+        }
+      }
+
+      if (launcher && panel) {
+        launcher.addEventListener('click', function () {
+          var isHidden = panel.classList.contains('hidden');
+          panel.classList.toggle('hidden', !isHidden);
+          launcher.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+          if (isHidden && input) input.focus();
+        });
+      }
+
+      if (closeBtn && panel && launcher) {
+        closeBtn.addEventListener('click', function () {
+          panel.classList.add('hidden');
+          launcher.setAttribute('aria-expanded', 'false');
+          launcher.focus();
+        });
+      }
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && panel && !panel.classList.contains('hidden')) {
+          panel.classList.add('hidden');
+          if (launcher) {
+            launcher.setAttribute('aria-expanded', 'false');
+            launcher.focus();
+          }
+        }
+      });
+
+      if (quickWrap) {
+        quickWrap.addEventListener('click', function (event) {
+          var target = event.target;
+          if (target && target.dataset && target.dataset.quickReply) {
+            sendMessage(target.dataset.quickReply);
+          }
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          if (input) sendMessage(input.value);
+        });
+      }
+    });
+  })();
+</script>

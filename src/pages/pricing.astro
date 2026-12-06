@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingCardList from '../components/PricingCardList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { FAQ_ITEMS } from '../data/faq';
+
+const pricingFaqs = FAQ_ITEMS.filter((f) => f.category === 'Pricing & Ownership');
+---
+
+<BaseLayout
+  title="Pricing & Ownership — TechnSyntax"
+  description="Transparent AI automation pricing options, typical build timelines, milestone payments, and full client ownership of data and systems."
+  ogImage="/images/og/pricing.jpg"
+  canonicalPath="/pricing"
+>
+  <section class="ts-container py-12 md:py-20">
+    <div class="max-w-3xl space-y-4">
+      <p class="font-display text-sm font-semibold text-[var(--accent)]">Pricing</p>
+      <h1 class="font-display text-3xl font-bold sm:text-5xl">
+        Clear scopes, milestone payments, full ownership
+      </h1>
+      <p class="text-lg text-[var(--text-muted)]">
+        Start small with an AI Audit and Roadmap, or scope a fixed-price workflow build. Every project gives you full ownership of your data, prompts, and workflows.
+      </p>
+    </div>
+
+    <div class="mt-10">
+      <PricingCardList />
+    </div>
+
+    <!-- Short FAQ about payments, timelines & ownership -->
+    <div class="ts-divider mt-14 pt-12 space-y-6">
+      <h2 class="font-display text-2xl font-bold">Payments, timelines &amp; ownership</h2>
+      <div class="grid gap-6 md:grid-cols-3">
+        {
+          pricingFaqs.map((item) => (
+            <div class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6 space-y-2">
+              <h3 class="font-display text-base font-semibold">{item.question}</h3>
+              <p class="text-sm text-[var(--text-muted)]">{item.answer}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand heading="Want a fixed quote for your workflow?" body="Share what you want automated on a free 20-minute call or send a brief through our Contact page." />
+</BaseLayout>

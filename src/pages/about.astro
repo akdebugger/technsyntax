@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const skills = [
+  'Workflow Automation (n8n, APIs, webhooks, CRM & billing sync)',
+  'Agentic Orchestration (tool-calling assistants with guardrails)',
+  'Multi-Agent Systems (specialized agent handoffs with human approvals)',
+  'Custom AI Applications (internal tools grounded in company data)',
+  'Team Enablement & Workshops (plain-English training and SOPs)',
+];
+
+const principles = [
+  {
+    title: 'Outcomes over hype',
+    body: 'We measure every project in hours saved, faster lead replies, or lower cost—never in buzzwords.',
+  },
+  {
+    title: 'Human checks where risk matters',
+    body: 'AI drafts, sorts, and prepares; sensitive approvals stay with your team.',
+  },
+  {
+    title: 'No vendor lock-in',
+    body: 'You keep full ownership of your data, accounts, prompts, and workflow blueprints.',
+  },
+];
+---
+
+<BaseLayout
+  title="About TechnSyntax — AI Automation Studio"
+  description="Meet TechnSyntax: our remote-first AI solutions practice, core skills in automation and multi-agent systems, and our working principles."
+  ogImage="/images/og/home.jpg"
+  canonicalPath="/about"
+>
+  <section class="ts-container py-12 md:py-20">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+      <div class="lg:col-span-7 space-y-5">
+        <p class="font-display text-sm font-semibold text-[var(--accent)]">About TechnSyntax</p>
+        <h1 class="font-display text-3xl font-bold sm:text-5xl">
+          Practical AI engineering built for busy owners and operators
+        </h1>
+        <p class="text-lg text-[var(--text-muted)]">
+          TechnSyntax builds AI automations, connected workflows, custom AI tools, and multi-agent systems for agencies, startups, and small businesses around the world.
+        </p>
+        <div class="rounded-xl border border-dashed border-[var(--line)] bg-[var(--surface)] p-5 text-sm text-[var(--text-muted)] space-y-2">
+          <p class="font-display font-semibold text-[var(--text)]">Founder Story [Add founder bio]</p>
+          <p>
+            [Placeholder for founder story: share why you started TechnSyntax, your background building practical software and automations, and how you work remotely with global clients.]
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="flex aspect-[4/3] flex-col items-center justify-center rounded-xl border border-dashed border-[var(--line)] bg-[var(--surface)] p-6 text-center">
+          <img
+            src="/brand/technsyntax-logo.png"
+            alt="TechnSyntax brand emblem placeholder for founder photo"
+            width="96"
+            height="96"
+            class="h-20 w-20 rounded-xl object-contain opacity-90"
+          />
+          <p class="mt-4 font-display text-sm font-semibold text-[var(--text)]">
+            [Add founder photo]
+          </p>
+          <p class="mt-1 text-xs text-[var(--text-muted)]">
+            Replace this placeholder with your real portrait before launch.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ts-divider mt-14 grid gap-10 pt-12 md:grid-cols-2">
+      <section class="space-y-4">
+        <h2 class="font-display text-2xl font-bold">Core capabilities</h2>
+        <ul class="space-y-3 text-sm text-[var(--text)]">
+          {
+            skills.map((skill) => (
+              <li class="flex items-start gap-2.5 border-b border-[var(--line)] pb-3">
+                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+                <span>{skill}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="font-display text-2xl font-bold">How we work</h2>
+        <div class="space-y-4">
+          {
+            principles.map((p) => (
+              <div class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 space-y-1.5">
+                <h3 class="font-display text-base font-semibold">{p.title}</h3>
+                <p class="text-sm text-[var(--text-muted)]">{p.body}</p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

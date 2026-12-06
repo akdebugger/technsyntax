@@ -1,0 +1,431 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WorkflowLine from '../components/WorkflowLine.astro';
+import LeadMagnetSection from '../components/LeadMagnetSection.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE } from '../data/site';
+import { SERVICES, PROCESS_STEPS } from '../data/services';
+import { CASE_STUDY_DEMOS } from '../data/case-studies';
+
+const audiences = [
+  {
+    title: 'Agencies and Freelancers',
+    summary:
+      'Deliver AI automations and custom agents for your clients under your own brand—without hiring full-time AI engineers.',
+    href: '/solutions#agencies',
+    image: '/images/audiences/audience-agencies.webp',
+    fallback: '/images/audiences/audience-agencies.jpg',
+    alt: 'Central automation engine branching into multiple modular white-label client workspaces',
+    caption: 'White-label delivery so you keep the client relationship.',
+  },
+  {
+    title: 'Startups and Founders',
+    summary:
+      'Automate lead intake, onboarding, support triage, and ops early so a small founding team operates at twice the output.',
+    href: '/solutions#startups',
+    image: '/images/audiences/audience-startups.webp',
+    fallback: '/images/audiences/audience-startups.jpg',
+    alt: 'Upward geometric spire propelled by electric blue and cyan automated streams',
+    caption: 'Stay lean while handling more customers cleanly.',
+  },
+  {
+    title: 'Small Businesses',
+    summary:
+      'Simple, clear packages for support bots, instant lead follow-up, invoicing reminders, and weekly owner reports.',
+    href: '/solutions#small-businesses',
+    image: '/images/audiences/audience-smb.webp',
+    fallback: '/images/audiences/audience-smb.jpg',
+    alt: 'Modern storefront cube connected to automated inbox, calendar, and invoice streams',
+    caption: 'Replies to new leads in under a minute.',
+  },
+];
+---
+
+<BaseLayout
+  title="TechnSyntax — AI Automations, Agents & Workflows That Save Time"
+  description="We design and build AI automations, workflows, custom AI apps, and multi-agent systems that save hours, capture more leads, and lower costs."
+  ogImage="/images/og/home.jpg"
+  canonicalPath="/"
+>
+  <!-- Hero Section -->
+  <section class="ts-container pt-10 pb-14 md:pt-16 md:pb-20">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-6 space-y-6">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="font-display text-sm font-semibold text-[var(--accent)]">
+            AI Automations &amp; Custom Agents
+          </span>
+          <!-- A/B Headline Test Switcher (also supports ?headline=b) -->
+          <div
+            class="inline-flex items-center rounded-full border border-[var(--line)] bg-[var(--surface)] p-0.5 text-xs"
+            role="group"
+            aria-label="Preview hero headline A/B test variants"
+          >
+            <button
+              type="button"
+              data-ab-btn="a"
+              aria-pressed="true"
+              class="rounded-full bg-[var(--primary)] px-2.5 py-0.5 font-medium text-[var(--primary-contrast)] cursor-pointer"
+            >
+              Variant A
+            </button>
+            <button
+              type="button"
+              data-ab-btn="b"
+              aria-pressed="false"
+              class="rounded-full px-2.5 py-0.5 font-medium text-[var(--text-muted)] cursor-pointer"
+            >
+              Variant B
+            </button>
+          </div>
+        </div>
+
+        <h1 class="font-display text-3xl font-bold leading-[1.15] sm:text-5xl">
+          <span data-ab-headline="a">
+            Automate busywork, reply to leads faster, and cut operating costs.
+          </span>
+          <span data-ab-headline="b" class="hidden">
+            Practical AI agents and workflows built around the tools you already use.
+          </span>
+        </h1>
+
+        <p class="max-w-xl text-lg text-[var(--text-muted)]">
+          We build reliable AI workflows, custom assistants, and multi-agent systems for busy owners, startups, and agencies—with human approval steps and full ownership of your data.
+        </p>
+
+        <div class="flex flex-wrap gap-3">
+          <a href="/contact" class="ts-btn-primary" data-track="hero_book_call">
+            Book a free call
+          </a>
+          <a href="#services" class="ts-btn-secondary">
+            See what we build
+          </a>
+        </div>
+
+        <WorkflowLine compact={true} />
+      </div>
+
+      <div class="lg:col-span-6">
+        <figure class="overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)]">
+          <picture>
+            <source media="(max-width: 639px)" srcset="/images/hero/hero-mobile.webp" type="image/webp" />
+            <source media="(max-width: 639px)" srcset="/images/hero/hero-mobile.jpg" type="image/jpeg" />
+            <source srcset="/images/hero/hero-desktop.webp" type="image/webp" />
+            <img
+              src="/images/hero/hero-desktop.jpg"
+              alt="Abstract network of AI agents and glowing blue workflow streams turning requests into completed actions"
+              width="1280"
+              height="720"
+              fetchpriority="high"
+              decoding="sync"
+              class="aspect-[4/5] w-full object-cover sm:aspect-video"
+            />
+          </picture>
+          <figcaption class="border-t border-[var(--line)] px-4 py-3 text-xs text-[var(--text-muted)]">
+            Replies to new leads in under a minute and keeps every follow-up tracked.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Summary -->
+  <section id="services" class="ts-divider py-14 md:py-20">
+    <div class="ts-container space-y-10">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div class="max-w-2xl space-y-2">
+          <h2 class="font-display text-2xl font-bold sm:text-4xl">What we build</h2>
+          <p class="text-[var(--text-muted)]">
+            Start with a focused AI Audit and Roadmap, or automate a specific bottleneck right away.
+          </p>
+        </div>
+        <a href="/services" class="ts-btn-secondary self-start text-sm">
+          Compare all 6 services
+        </a>
+      </div>
+
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {
+          SERVICES.map((service) => (
+            <article class="flex flex-col justify-between border-t border-[var(--line)] pt-6">
+              <div class="space-y-4">
+                <a href={`/services/${service.slug}`} class="block overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--surface)]">
+                  <picture>
+                    <source srcset={service.image.webp} type="image/webp" />
+                    <img
+                      src={service.image.jpg}
+                      alt={service.image.alt}
+                      width={service.image.width}
+                      height={service.image.height}
+                      loading="lazy"
+                      decoding="async"
+                      class="aspect-[4/3] w-full object-cover"
+                    />
+                  </picture>
+                </a>
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-display text-xl font-semibold">
+                      <a href={`/services/${service.slug}`} class="no-underline hover:text-[var(--accent)]">
+                        {service.title}
+                      </a>
+                    </h3>
+                    {service.badge && (
+                      <span class="shrink-0 rounded-full border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-medium text-[var(--accent)]">
+                        {service.badge}
+                      </span>
+                    )}
+                  </div>
+                  <p class="text-sm text-[var(--text-muted)]">{service.shortSummary}</p>
+                </div>
+              </div>
+              <div class="mt-5 flex items-center justify-between text-sm">
+                <span class="text-xs text-[var(--text-muted)]">{service.timeline}</span>
+                <a
+                  href={`/services/${service.slug}`}
+                  class="font-semibold text-[var(--accent)] no-underline hover:underline"
+                >
+                  View details &rarr;
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Before & After Comparison -->
+  <section class="ts-divider py-14 md:py-20">
+    <div class="ts-container grid gap-10 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-6">
+        <figure class="overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)]">
+          <picture>
+            <source srcset="/images/before-after.webp" type="image/webp" />
+            <img
+              src="/images/before-after.jpg"
+              alt="Comparison showing scattered manual emails and spreadsheets on the left turning into one unified automated flow on the right"
+              width="960"
+              height="720"
+              loading="lazy"
+              decoding="async"
+              class="aspect-[4/3] w-full object-cover"
+            />
+          </picture>
+          <figcaption class="border-t border-[var(--line)] px-4 py-3 text-xs text-[var(--text-muted)]">
+            Turn scattered emails, spreadsheets, and missed follow-ups into one reliable flow.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="lg:col-span-6 space-y-6">
+        <h2 class="font-display text-2xl font-bold sm:text-4xl">
+          From scattered manual work to one steady flow
+        </h2>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4 space-y-2">
+            <h3 class="font-display text-sm font-semibold text-[var(--text-muted)]">Before TechnSyntax</h3>
+            <ul class="space-y-1.5 text-sm text-[var(--text-muted)]">
+              <li>&bull; Leads wait hours for a manual reply</li>
+              <li>&bull; Staff copy-paste between email and sheets</li>
+              <li>&bull; Follow-ups slip when weeks get busy</li>
+            </ul>
+          </div>
+          <div class="rounded-lg border border-[var(--accent)]/40 bg-[var(--surface)] p-4 space-y-2">
+            <h3 class="font-display text-sm font-semibold text-[var(--accent)]">After TechnSyntax</h3>
+            <ul class="space-y-1.5 text-sm text-[var(--text)]">
+              <li>&bull; Instant, accurate replies and lead logging</li>
+              <li>&bull; CRM, invoicing, and reports update themselves</li>
+              <li>&bull; Clear human sign-off before key actions</li>
+            </ul>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="/contact" class="ts-btn-primary" data-track="before_after_book_call">
+            Book a free call
+          </a>
+          <a
+            href={SITE.whatsapp.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ts-btn-secondary"
+            data-track="whatsapp_click"
+          >
+            Message us on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who We Help -->
+  <section class="ts-divider py-14 md:py-20">
+    <div class="ts-container space-y-10">
+      <div class="max-w-2xl space-y-2">
+        <h2 class="font-display text-2xl font-bold sm:text-4xl">Who we help</h2>
+        <p class="text-[var(--text-muted)]">
+          Everything is delivered remotely for clients worldwide—written and built for owners and operators, not engineers.
+        </p>
+      </div>
+
+      <div class="grid gap-8 md:grid-cols-3">
+        {
+          audiences.map((item) => (
+            <article class="flex flex-col justify-between border-t border-[var(--line)] pt-6 space-y-4">
+              <div class="space-y-4">
+                <figure class="overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--surface)]">
+                  <picture>
+                    <source srcset={item.image} type="image/webp" />
+                    <img
+                      src={item.fallback}
+                      alt={item.alt}
+                      width="800"
+                      height="600"
+                      loading="lazy"
+                      decoding="async"
+                      class="aspect-[4/3] w-full object-cover"
+                    />
+                  </picture>
+                  <figcaption class="border-t border-[var(--line)] px-3 py-2 text-xs text-[var(--text-muted)]">
+                    {item.caption}
+                  </figcaption>
+                </figure>
+                <h3 class="font-display text-xl font-semibold">{item.title}</h3>
+                <p class="text-sm text-[var(--text-muted)]">{item.summary}</p>
+              </div>
+              <a href={item.href} class="text-sm font-semibold text-[var(--accent)] no-underline hover:underline">
+                See how we help &rarr;
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- How a Project Runs -->
+  <section class="ts-divider py-14 md:py-20">
+    <div class="ts-container space-y-10">
+      <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div class="max-w-2xl space-y-2">
+          <h2 class="font-display text-2xl font-bold sm:text-4xl">How a project runs</h2>
+          <p class="text-[var(--text-muted)]">
+            Clear milestones from first call to launch—with weekly live demos and zero black boxes.
+          </p>
+        </div>
+        <p class="text-sm font-semibold text-[var(--accent)]">
+          You own your data and the final system.
+        </p>
+      </div>
+
+      <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          PROCESS_STEPS.map((item) => (
+            <li class="border-t border-[var(--line)] pt-5 space-y-2">
+              <span class="font-display text-xs font-semibold text-[var(--accent)]">Step {item.step}</span>
+              <h3 class="font-display text-lg font-semibold">{item.title}</h3>
+              <p class="text-sm text-[var(--text-muted)]">{item.summary}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Proof / Demo Section -->
+  <section class="ts-divider py-14 md:py-20">
+    <div class="ts-container space-y-10">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div class="max-w-2xl space-y-2">
+          <h2 class="font-display text-2xl font-bold sm:text-4xl">Sample workflows &amp; demos</h2>
+          <p class="text-[var(--text-muted)]">
+            Below are working blueprint demos labeled with <strong>Sample data</strong> until live client case studies are published.
+          </p>
+        </div>
+        <a href="/case-studies" class="ts-btn-secondary self-start text-sm">
+          Explore all demos
+        </a>
+      </div>
+
+      <figure class="overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)]">
+        <picture>
+          <source srcset="/images/proof-dashboard.webp" type="image/webp" />
+          <img
+            src="/images/proof-dashboard.jpg"
+            alt="Sample data automation monitoring mockup showing workflow runs and lead response status"
+            width="1200"
+            height="675"
+            loading="lazy"
+            decoding="async"
+            class="aspect-video w-full object-cover"
+          />
+        </picture>
+        <figcaption class="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line)] px-4 py-3 text-xs text-[var(--text-muted)]">
+          <span><strong>Sample data:</strong> Example automation health &amp; lead-intake overview.</span>
+          <span>[Add real client screenshot]</span>
+        </figcaption>
+      </figure>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        {
+          CASE_STUDY_DEMOS.map((demo) => (
+            <article class="flex flex-col justify-between rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 space-y-4">
+              <div class="space-y-2.5">
+                <span class="inline-block rounded-full border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-medium text-[var(--accent)]">
+                  {demo.audienceTag}
+                </span>
+                <h3 class="font-display text-lg font-semibold">{demo.title}</h3>
+                <p class="text-sm text-[var(--text-muted)]">{demo.solution}</p>
+              </div>
+              <p class="border-t border-[var(--line)] pt-3 text-xs font-medium text-[var(--text)]">
+                {demo.sampleResult}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Lead Magnet -->
+  <LeadMagnetSection />
+
+  <!-- Final CTA -->
+  <CtaBand
+    heading="Start with a free 20-minute workflow call"
+    body="Tell us what slows your team down. You will get clear options and honest payback estimates—or message us on WhatsApp right now."
+  />
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    var btns = document.querySelectorAll('[data-ab-btn]');
+    var hA = document.querySelector('[data-ab-headline="a"]');
+    var hB = document.querySelector('[data-ab-headline="b"]');
+    if (!hA || !hB || btns.length === 0) return;
+
+    function setVariant(v) {
+      var isB = v === 'b';
+      hA.classList.toggle('hidden', isB);
+      hB.classList.toggle('hidden', !isB);
+      btns.forEach(function (btn) {
+        var active = btn.dataset.abBtn === v;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.className = active
+          ? 'rounded-full bg-[var(--primary)] px-2.5 py-0.5 font-medium text-[var(--primary-contrast)] cursor-pointer'
+          : 'rounded-full px-2.5 py-0.5 font-medium text-[var(--text-muted)] cursor-pointer';
+      });
+    }
+
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('headline') === 'b') {
+      setVariant('b');
+    }
+
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setVariant(btn.dataset.abBtn || 'a');
+      });
+    });
+  })();
+</script>

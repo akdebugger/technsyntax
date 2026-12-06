@@ -1,0 +1,140 @@
+---
+import { SITE } from '../data/site';
+import { getUiCopy, type Locale } from '../i18n/ui';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  locale?: Locale;
+  currentPath?: string;
+}
+
+const { locale = 'en', currentPath = '/' } = Astro.props;
+const ui = getUiCopy(locale);
+
+function isActive(href: string) {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+}
+---
+
+<header class="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--bg)]/92 backdrop-blur-md">
+  <div class="ts-container flex h-16 items-center justify-between gap-4 md:h-[72px]">
+    <a
+      href="/"
+      class="flex items-center gap-2.5 text-left font-display text-lg font-bold tracking-tight text-[var(--text)] no-underline"
+      aria-label={`${SITE.name} home`}
+    >
+      <img
+        src={SITE.assets.logoWithBg}
+        alt={`${SITE.name} logo`}
+        width="36"
+        height="36"
+        class="h-9 w-9 rounded-lg object-contain"
+        decoding="async"
+      />
+      <span>{SITE.name}</span>
+    </a>
+
+    <nav aria-label="Main navigation" class="hidden items-center gap-6 lg:flex">
+      {
+        ui.nav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class={`text-sm font-medium no-underline transition-colors ${
+              isActive(item.href)
+                ? 'text-[var(--accent)]'
+                : 'text-[var(--text-muted)] hover:text-[var(--text)]'
+            }`}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2.5">
+      <ThemeToggle label={ui.themeToggleLabel} />
+      <a
+        href="/contact"
+        class="ts-btn-primary hidden text-sm sm:inline-flex"
+        data-track="header_book_call"
+      >
+        {ui.bookCallCta}
+      </a>
+      <button
+        type="button"
+        id="mobile-menu-open"
+        aria-label={ui.menuOpenLabel}
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--surface)] text-[var(--text)] lg:hidden cursor-pointer"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    class="hidden border-t border-[var(--line)] bg-[var(--surface)] lg:hidden"
+    aria-label="Mobile navigation"
+  >
+    <div class="ts-container flex flex-col gap-1 py-4">
+      {
+        ui.nav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class={`rounded-md px-3 py-2.5 text-base font-medium no-underline ${
+              isActive(item.href)
+                ? 'bg-[var(--primary-soft)] text-[var(--accent)]'
+                : 'text-[var(--text)] hover:bg-[var(--surface-elevated)]'
+            }`}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <div class="mt-3 flex flex-col gap-2 border-t border-[var(--line)] pt-4">
+        <a href="/contact" class="ts-btn-primary w-full text-center text-sm" data-track="mobile_book_call">
+          {ui.bookCallCta}
+        </a>
+        <a
+          href={SITE.whatsapp.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ts-btn-secondary w-full text-center text-sm"
+          data-track="whatsapp_click"
+        >
+          {ui.whatsappLabel}
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    var btn = document.getElementById('mobile-menu-open');
+    var drawer = document.getElementById('mobile-nav-drawer');
+    if (!btn || !drawer) return;
+
+    btn.addEventListener('click', function () {
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      drawer.classList.toggle('hidden', expanded);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+        btn.setAttribute('aria-expanded', 'false');
+        drawer.classList.add('hidden');
+        btn.focus();
+      }
+    });
+  })();
+</script>

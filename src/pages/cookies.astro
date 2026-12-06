@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Cookie Notice — TechnSyntax"
+  description="How TechnSyntax uses browser storage and privacy-friendly analytics."
+  canonicalPath="/cookies"
+>
+  <section class="ts-container py-12 md:py-20">
+    <div class="max-w-3xl space-y-6">
+      <div class="rounded-lg border border-dashed border-[var(--accent)] bg-[var(--accent-soft)] p-4 text-sm text-[var(--text)]">
+        <strong>Notice:</strong> This template must be reviewed by a legal professional before launch.
+      </div>
+
+      <h1 class="font-display text-3xl font-bold sm:text-4xl">Cookie Notice</h1>
+      <p class="text-sm text-[var(--text-muted)]">Last updated: December 2026</p>
+
+      <div class="space-y-6 text-sm leading-relaxed text-[var(--text-muted)]">
+        <section class="space-y-2">
+          <h2 class="font-display text-xl font-semibold text-[var(--text)]">1. Essential browser storage</h2>
+          <p>
+            TechnSyntax stores your light/dark theme choice in <code>localStorage</code> and a temporary AI chat session ID in <code>sessionStorage</code> so the site works smoothly without tracking you across other websites.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="font-display text-xl font-semibold text-[var(--text)]">2. Privacy-friendly analytics</h2>
+          <p>
+            When analytics is enabled, we measure aggregate page visits and key conversion actions (WhatsApp clicks, form submissions, call bookings, and chat usage) to improve the site. Contact <a href={`mailto:${SITE.email}`} class="text-[var(--accent)] underline">{SITE.email}</a> with any questions.
+          </p>
+        </section>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

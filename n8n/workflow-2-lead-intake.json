@@ -1,0 +1,136 @@
+{
+  "name": "TechnSyntax - Workflow 2: Lead Intake",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://technsyntax.site"
+        }
+      },
+      "id": "webhook-lead",
+      "name": "Webhook (POST /lead)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $input.item.json.body || {};\nif (b._gotcha && String(b._gotcha).trim() !== '') {\n  throw new Error('Spam honeypot triggered');\n}\nconst email = String(b.email || '').trim().toLowerCase();\nconst name = String(b.name || 'Website Visitor').trim();\nconst budget = String(b.budget || 'Not specified');\nconst service = String(b.service || 'General Inquiry');\nconst msg = String(b.message || '').trim();\n\nlet score = 'warm';\nif (budget.includes('3,000') || budget.includes('7,500') || service.includes('Multi-Agent') || /urgent|asap|this week/i.test(msg)) {\n  score = 'hot';\n} else if (budget.includes('Lead Magnet') || budget.includes('Course Updates')) {\n  score = 'cold';\n}\n\nreturn [{\n  json: {\n    leadId: 'lead_' + Date.now(),\n    name,\n    email,\n    whatsapp: String(b.whatsapp || ''),\n    company: String(b.company || ''),\n    service,\n    budget,\n    message: msg,\n    source: String(b.source || 'inquiry_form'),\n    requestedChecklist: Boolean(b.requestedChecklist),\n    leadScore: score,\n    booked: 'no',\n    followUpStage: '0',\n    createdAt: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "normalize-score",
+      "name": "Normalize & Score Lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [430, 300]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": { "__rl": true, "mode": "id", "value": "={{ $env.GOOGLE_SHEET_LEADS_ID }}" },
+        "sheetName": { "__rl": true, "mode": "name", "value": "Leads" },
+        "columns": {
+          "mappingMode": "autoMapInputData"
+        },
+        "matchingColumns": ["email"]
+      },
+      "id": "sheets-upsert",
+      "name": "Upsert Lead (Deduplicate by Email)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [670, 300]
+    },
+    {
+      "parameters": {
+        "fromEmail": "info@technsyntax.site",
+        "toEmail": "info@technsyntax.site",
+        "subject": "=[{{ $json.leadScore.toUpperCase() }} Lead] {{ $json.name }} — {{ $json.service }}",
+        "text": "=Name: {{ $json.name }}\nEmail: {{ $json.email }}\nWhatsApp: {{ $json.whatsapp }}\nCompany: {{ $json.company }}\nService: {{ $json.service }}\nBudget: {{ $json.budget }}\nScore: {{ $json.leadScore }}\nSource: {{ $json.source }}\n\nMessage:\n{{ $json.message }}"
+      },
+      "id": "email-founder",
+      "name": "Email Summary to info@technsyntax.site",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [920, 180]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [{ "value1": "={{ $json.leadScore }}", "value2": "hot" }]
+        }
+      },
+      "id": "if-hot-lead",
+      "name": "IF Hot Lead",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [920, 340]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.WHATSAPP_ALERT_WEBHOOK_OR_CLOUD_API }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: 'HOT TechnSyntax Lead: ' + $json.name + ' (' + $json.email + ') — ' + $json.service + ' | ' + $json.budget }) }}"
+      },
+      "id": "hot-lead-alert",
+      "name": "Send Hot Lead WhatsApp/Telegram Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1160, 300]
+    },
+    {
+      "parameters": {
+        "fromEmail": "info@technsyntax.site",
+        "toEmail": "={{ $json.email }}",
+        "subject": "Thanks for contacting TechnSyntax — next steps",
+        "text": "=Hi {{ $json.name }},\n\nThanks for reaching out about {{ $json.service }}. We received your note and will reply within one business day.\n\nIf you would like to pick a time right now for a free 20-minute call, use our booking link:\n{{ $env.TECHNSYNTAX_BOOKING_URL || 'https://technsyntax.site/contact' }}\n\n{{ $json.requestedChecklist ? 'Here is your AI Automation Checklist PDF: https://technsyntax.site/downloads/ai-automation-checklist.pdf\\n\\n' : '' }}Best,\nTechnSyntax\nhttps://technsyntax.site"
+      },
+      "id": "email-lead-confirm",
+      "name": "Send Confirmation Email to Lead",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [920, 500]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, leadId: $json.leadId, leadScore: $json.leadScore }) }}"
+      },
+      "id": "respond-lead",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1160, 500]
+    }
+  ],
+  "connections": {
+    "Webhook (POST /lead)": {
+      "main": [[{ "node": "Normalize & Score Lead", "type": "main", "index": 0 }]]
+    },
+    "Normalize & Score Lead": {
+      "main": [[{ "node": "Upsert Lead (Deduplicate by Email)", "type": "main", "index": 0 }]]
+    },
+    "Upsert Lead (Deduplicate by Email)": {
+      "main": [
+        [
+          { "node": "Email Summary to info@technsyntax.site", "type": "main", "index": 0 },
+          { "node": "IF Hot Lead", "type": "main", "index": 0 },
+          { "node": "Send Confirmation Email to Lead", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "IF Hot Lead": {
+      "main": [[{ "node": "Send Hot Lead WhatsApp/Telegram Alert", "type": "main", "index": 0 }], []]
+    },
+    "Send Confirmation Email to Lead": {
+      "main": [[{ "node": "Respond to Webhook", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "errorWorkflow": "TechnSyntax - Workflow 4: Errors & Monitoring"
+  }
+}

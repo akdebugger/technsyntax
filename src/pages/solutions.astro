@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE } from '../data/site';
+
+const solutions = [
+  {
+    id: 'agencies',
+    priority: 'Priority 1 · White-Label Partner',
+    title: 'Agencies and Freelancers',
+    headline: 'Sell AI automations to your clients without hiring an AI team',
+    description:
+      'Your clients are asking for AI chatbots, CRM automation, and automated reporting. We design, build, and document the systems behind the scenes—white-labeled under your brand or alongside your account team.',
+    outcomes: [
+      'White-label delivery under NDA so you keep the client relationship',
+      'Fast scoping calls and clear fixed quotes you can mark up cleanly',
+      'Clean handoff docs and Loom walkthroughs for your account managers',
+    ],
+    recommendedService: 'AI Audit and Roadmap / Workflow Automation',
+    image: '/images/audiences/audience-agencies.webp',
+    fallback: '/images/audiences/audience-agencies.jpg',
+    alt: 'Central automation engine branching into modular white-label client workspaces',
+  },
+  {
+    id: 'startups',
+    priority: 'Priority 2 · Stay Lean',
+    title: 'Startups and Founders',
+    headline: 'Automate ops early so a small team moves twice as fast',
+    description:
+      'Early teams lose product focus to repetitive onboarding, support triage, lead qualification, and investor or KPI reporting. We wire practical AI workflows directly into your existing stack.',
+    outcomes: [
+      'Sub-minute lead intake, enrichment, and calendar routing',
+      'Support triage grounded in your help docs with human escalation',
+      'Modular builds you own outright—no vendor lock-in as you scale',
+    ],
+    recommendedService: 'Custom AI Apps and Agents',
+    image: '/images/audiences/audience-startups.webp',
+    fallback: '/images/audiences/audience-startups.jpg',
+    alt: 'Upward geometric spire propelled by automated blue and cyan streams',
+  },
+  {
+    id: 'small-businesses',
+    priority: 'Priority 3 · Practical Packages',
+    title: 'Small Businesses',
+    headline: 'Simple, reliable automations for leads, support, and weekly reports',
+    description:
+      'No technical jargon and no bloated software overhauls. Pick one clear bottleneck—missed after-hours leads, slow invoicing follow-ups, or repetitive customer questions—and get it running cleanly.',
+    outcomes: [
+      '24/7 website or WhatsApp lead responder connected to your sheet or CRM',
+      'Automated appointment reminders and overdue invoice follow-up drafts',
+      'Plain-English training so your staff feels comfortable using it',
+    ],
+    recommendedService: 'Workflow Automation',
+    image: '/images/audiences/audience-smb.webp',
+    fallback: '/images/audiences/audience-smb.jpg',
+    alt: 'Modern storefront cube connected to automated inbox, calendar, and invoice streams',
+  },
+];
+---
+
+<BaseLayout
+  title="AI Solutions by Business Type — TechnSyntax"
+  description="Practical AI automation solutions for agencies and freelancers (white-label), startups, small businesses, and growing mid-size teams."
+  ogImage="/images/og/services.jpg"
+  canonicalPath="/solutions"
+>
+  <section class="ts-container py-12 md:py-20">
+    <div class="max-w-3xl space-y-4">
+      <p class="font-display text-sm font-semibold text-[var(--accent)]">Solutions</p>
+      <h1 class="font-display text-3xl font-bold sm:text-5xl">
+        Built around how your business actually works
+      </h1>
+      <p class="text-lg text-[var(--text-muted)]">
+        Whether you deliver AI projects for clients, run a lean startup, or want reliable daily time-savers for a small business, we match the build to your stage.
+      </p>
+    </div>
+
+    <div class="mt-12 space-y-14">
+      {
+        solutions.map((item) => (
+          <section id={item.id} class="ts-divider pt-12 grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div class="lg:col-span-5">
+              <figure class="overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)]">
+                <picture>
+                  <source srcset={item.image} type="image/webp" />
+                  <img
+                    src={item.fallback}
+                    alt={item.alt}
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                    class="aspect-[4/3] w-full object-cover"
+                  />
+                </picture>
+              </figure>
+            </div>
+            <div class="lg:col-span-7 space-y-4">
+              <p class="font-display text-xs font-semibold text-[var(--accent)]">{item.priority}</p>
+              <h2 class="font-display text-2xl font-bold sm:text-3xl">{item.title}</h2>
+              <p class="font-display text-lg font-medium text-[var(--text)]">{item.headline}</p>
+              <p class="text-[var(--text-muted)]">{item.description}</p>
+              <ul class="space-y-2 text-sm text-[var(--text)]">
+                {item.outcomes.map((o) => (
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+                    <span>{o}</span>
+                  </li>
+                ))}
+              </ul>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <a
+                  href={`/contact?service=${encodeURIComponent(item.recommendedService)}`}
+                  class="ts-btn-primary text-sm"
+                >
+                  Book a free call
+                </a>
+                <a
+                  href={SITE.whatsapp.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="ts-btn-secondary text-sm"
+                  data-track="whatsapp_click"
+                >
+                  Message us on WhatsApp
+                </a>
+              </div>
+            </div>
+          </section>
+        ))
+      }
+
+      <!-- Growing mid-size companies -->
+      <section id="mid-size" class="ts-divider pt-12">
+        <div class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8 space-y-3">
+          <p class="font-display text-xs font-semibold text-[var(--accent)]">Multi-Team Systems</p>
+          <h2 class="font-display text-2xl font-bold">Growing Mid-Size Companies</h2>
+          <p class="max-w-3xl text-[var(--text-muted)]">
+            Need connected multi-agent workflows across sales, finance, and support with role-based approval gates and audit logs? We scope multi-system builds starting with an{' '}
+            <a href="/services/ai-audit-and-roadmap" class="text-[var(--accent)] underline">AI Audit and Roadmap</a>{' '}
+            so security, approvals, and payback are clear before engineering starts.
+          </p>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
