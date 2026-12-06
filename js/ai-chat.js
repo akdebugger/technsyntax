@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  const N8N_WEBHOOK_URL = "https://n8n.technsyntax.site/webhook-test/technsyntax-chat";
+  const N8N_WEBHOOK_URL = "/api/chat";
   const SESSION_STORAGE_KEY = "technsyntax_chat_session";
   const HISTORY_STORAGE_KEY = "technsyntax_chat_history";
   const MAX_HISTORY = 50;
@@ -293,7 +293,7 @@
       } else {
         appendMessage(
           "bot",
-          "I couldn't reach the assistant just now. Please check your connection and try again, or email info@technsyntax.site.",
+          "I couldn't reach the assistant just now. Please check your connection and try again, or email support@technsyntax.site.",
           { isRetryable: true, retryText: trimmed }
         );
       }
@@ -311,7 +311,7 @@
         // Network / CORS error
         appendMessage(
           "bot",
-          "I couldn't reach the assistant just now. Please check your connection and try again, or email info@technsyntax.site.",
+          "I couldn't reach the assistant just now. Please check your connection and try again, or email support@technsyntax.site.",
           { isRetryable: true, retryText: trimmed }
         );
       }
@@ -400,7 +400,7 @@
       }
     } else {
       // Render initial greeting
-      appendMessage("bot", "Hi! I'm your AI assistant. Ask me anything.");
+      appendMessage("bot", "Hi! I’m the Tech'nSyntax AI assistant. I can help you explore AI automation for a repetitive business process, or answer questions about our secondary offerings. What would you like to automate?");
     }
   }
 
