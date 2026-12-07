@@ -2,6 +2,7 @@
 import { SITE } from '../data/site';
 
 interface Props {
+  eyebrow?: string;
   heading?: string;
   body?: string;
   primaryLabel?: string;
@@ -9,6 +10,7 @@ interface Props {
 }
 
 const {
+  eyebrow = 'START WITH A CONVERSATION',
   heading = 'Have a project to discuss?',
   body = 'Tell us about the process, tools, and outcome you have in mind. We will review the details and discuss a sensible next step.',
   primaryLabel = 'Discuss your project',
@@ -16,25 +18,56 @@ const {
 } = Astro.props;
 ---
 
-<section class="ts-divider py-14 md:py-20">
-  <div class="ts-container">
-    <div class="ts-card flex flex-col gap-6 bg-[var(--surface)] p-7 sm:p-10 md:flex-row md:items-center md:justify-between">
-      <div class="max-w-2xl space-y-2">
-        <h2 class="font-display text-2xl font-bold sm:text-3xl">{heading}</h2>
-        <p class="text-[var(--text-muted)]">{body}</p>
+<section
+  class="relative overflow-hidden py-16 md:py-24 text-white"
+  style="background: linear-gradient(135deg, #4E4FE0 0%, #6854EB 50%, #7B54EE 100%);"
+>
+  <svg
+    class="pointer-events-none absolute inset-0 h-full w-full opacity-25"
+    viewBox="0 0 1200 500"
+    fill="none"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true"
+  >
+    <circle cx="960" cy="60" r="240" stroke="white" stroke-opacity="0.22" stroke-width="1.5" />
+    <circle cx="960" cy="60" r="340" stroke="white" stroke-opacity="0.14" stroke-width="1.5" />
+    <circle cx="240" cy="460" r="260" stroke="white" stroke-opacity="0.18" stroke-width="1.5" />
+    <circle cx="240" cy="460" r="360" stroke="white" stroke-opacity="0.1" stroke-width="1.5" />
+  </svg>
+
+  <div class="ts-container relative z-10">
+    <div class="mx-auto max-w-2xl text-center md:text-left md:mx-0 md:max-w-none md:flex md:items-center md:justify-between md:gap-10">
+      <div class="max-w-2xl space-y-4">
+        <p class="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.14em] text-[#D8D7FF]">
+          <span class="h-2 w-2 rounded-full bg-[#A5A6FF]" aria-hidden="true"></span>
+          <span>{eyebrow}</span>
+        </p>
+        <h2 class="font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">
+          {heading}
+        </h2>
+        <p class="text-base leading-relaxed text-white/88 sm:text-lg">
+          {body}
+        </p>
       </div>
-      <div class="flex flex-wrap gap-3 shrink-0">
-        <a href={primaryHref} class="ts-btn-primary" data-track="cta_book_call">
-          {primaryLabel}
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row md:mt-0 md:flex-col lg:flex-row shrink-0">
+        <a
+          href={primaryHref}
+          class="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-[#182036] shadow-lg transition-transform hover:-translate-y-0.5 hover:bg-white/95 no-underline"
+          data-track="cta_book_call"
+        >
+          <span>{primaryLabel}</span>
+          <span aria-hidden="true">&#8599;</span>
         </a>
         <a
           href={SITE.whatsapp.href}
           target="_blank"
           rel="noopener noreferrer"
-          class="ts-btn-secondary"
+          class="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl border border-white/35 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 no-underline"
           data-track="whatsapp_click"
         >
-          Chat on WhatsApp
+          <span>Chat on WhatsApp</span>
+          <span aria-hidden="true">&#8599;</span>
         </a>
       </div>
     </div>

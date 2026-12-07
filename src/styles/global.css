@@ -1,51 +1,73 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: 'Sora', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-sans: 'Instrument Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 /*
  * TechnSyntax Design Tokens
- * Clean Minimal White & Blue default, automatically adapting to the visitor's OS theme
- * via prefers-color-scheme (no manual toggle button).
+ * Warm Cream & Indigo-Violet theme with midnight navy contrast sections.
+ * Automatically adapts to prefers-color-scheme.
  */
 :root {
   color-scheme: light dark;
-  --bg: #FFFFFF;
-  --surface: #F8FAFF;
-  --surface-elevated: #EEF4FF;
-  --line: #E2EAF6;
-  --text: #0B1A33;
-  --text-muted: #4E627F;
-  --primary: #1D6FF2;
-  --primary-hover: #1558C9;
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --surface-elevated: #F3EFE8;
+  --line: #E8E2D8;
+  --text: #121826;
+  --text-muted: #586375;
+  --primary: #5B4CE6;
+  --primary-hover: #4A3AD4;
+  --primary-end: #7A5AF8;
   --primary-contrast: #FFFFFF;
-  --accent: #0284C7;
-  --accent-soft: rgba(29, 111, 242, 0.08);
-  --primary-soft: rgba(29, 111, 242, 0.09);
-  --shadow-soft: 0 10px 30px rgba(15, 42, 94, 0.07), 0 1px 3px rgba(15, 42, 94, 0.05);
-  --shadow-card: 0 18px 44px rgba(29, 111, 242, 0.09), 0 2px 8px rgba(11, 26, 51, 0.04);
-  --hero-glow: radial-gradient(ellipse 80% 55% at 50% -10%, rgba(29, 111, 242, 0.11), rgba(14, 165, 233, 0.04) 45%, transparent 75%);
+  --accent: #5B4CE6;
+  --accent-soft: rgba(91, 76, 230, 0.09);
+  --primary-soft: rgba(91, 76, 230, 0.09);
+  --mint: #2AB39A;
+  --mint-soft: #E7F7F2;
+  --coral: #E96D5E;
+  --coral-soft: #FFF0EC;
+  --lavender-soft: #F1EDFF;
+  --sky-soft: #EAF4FF;
+  --amber-soft: #FFF6E5;
+  --navy-section: #1A2238;
+  --navy-card: rgba(255, 255, 255, 0.05);
+  --navy-line: rgba(255, 255, 255, 0.12);
+  --shadow-soft: 0 8px 26px rgba(18, 24, 38, 0.045), 0 1px 3px rgba(18, 24, 38, 0.035);
+  --shadow-card: 0 16px 38px rgba(91, 76, 230, 0.09), 0 2px 10px rgba(18, 24, 38, 0.04);
+  --hero-glow: radial-gradient(ellipse 85% 55% at 50% -10%, rgba(122, 90, 248, 0.08), rgba(42, 179, 154, 0.035) 45%, transparent 75%);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #040F21;
-    --surface: #081B3A;
-    --surface-elevated: #0D254D;
-    --line: #16335F;
-    --text: #F2F6FC;
-    --text-muted: #9FB3CF;
-    --primary: #1E90FF;
-    --primary-hover: #3CA0FF;
+    --bg: #0F1424;
+    --surface: #171E34;
+    --surface-elevated: #1E2742;
+    --line: #293354;
+    --text: #F4F5F9;
+    --text-muted: #A6B1C6;
+    --primary: #7B6CFF;
+    --primary-hover: #8D80FF;
+    --primary-end: #9370FF;
     --primary-contrast: #FFFFFF;
-    --accent: #19D3FF;
-    --accent-soft: rgba(25, 211, 255, 0.12);
-    --primary-soft: rgba(30, 144, 255, 0.14);
-    --shadow-soft: 0 14px 40px rgba(2, 8, 20, 0.45);
-    --shadow-card: 0 18px 44px rgba(2, 8, 20, 0.55);
-    --hero-glow: radial-gradient(ellipse 80% 55% at 50% -10%, rgba(30, 144, 255, 0.16), transparent 70%);
+    --accent: #A599FF;
+    --accent-soft: rgba(123, 108, 255, 0.15);
+    --primary-soft: rgba(123, 108, 255, 0.15);
+    --mint: #38D2B4;
+    --mint-soft: rgba(56, 210, 180, 0.14);
+    --coral: #FF8A7A;
+    --coral-soft: rgba(255, 138, 122, 0.14);
+    --lavender-soft: rgba(123, 108, 255, 0.16);
+    --sky-soft: rgba(56, 189, 248, 0.14);
+    --amber-soft: rgba(251, 191, 36, 0.14);
+    --navy-section: #0B101D;
+    --navy-card: rgba(255, 255, 255, 0.045);
+    --navy-line: rgba(255, 255, 255, 0.1);
+    --shadow-soft: 0 12px 32px rgba(4, 7, 16, 0.42);
+    --shadow-card: 0 18px 42px rgba(4, 7, 16, 0.55);
+    --hero-glow: radial-gradient(ellipse 80% 55% at 50% -10%, rgba(123, 108, 255, 0.16), transparent 70%);
   }
 }
 
@@ -76,7 +98,7 @@
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.025em;
+    letter-spacing: -0.028em;
     color: var(--text);
     overflow-wrap: break-word;
   }
@@ -90,16 +112,16 @@
   :focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 8px;
   }
 }
 
 @layer components {
   .ts-container {
     width: 100%;
-    max-width: 1200px;
+    max-width: 1180px;
     margin-inline: auto;
-    padding-inline: 1rem;
+    padding-inline: 1.125rem;
   }
 
   @media (min-width: 640px) {
@@ -120,14 +142,14 @@
 
   .ts-card {
     border: 1px solid var(--line);
-    background-color: var(--bg);
-    border-radius: 1rem;
+    background-color: var(--surface);
+    border-radius: 1.125rem;
     box-shadow: var(--shadow-soft);
-    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
   }
 
   .ts-card:hover {
-    border-color: rgba(29, 111, 242, 0.35);
+    border-color: rgba(91, 76, 230, 0.28);
     box-shadow: var(--shadow-card);
   }
 
@@ -136,21 +158,22 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 44px;
-    background-color: var(--primary);
+    min-height: 46px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-end) 100%);
     color: var(--primary-contrast);
     font-weight: 600;
-    padding: 0.72rem 1.35rem;
-    border-radius: 0.625rem;
+    padding: 0.75rem 1.4rem;
+    border-radius: 0.875rem;
     border: 1px solid transparent;
-    box-shadow: 0 4px 14px rgba(29, 111, 242, 0.24);
-    transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    box-shadow: 0 8px 22px rgba(91, 76, 230, 0.28);
+    transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
     text-decoration: none;
   }
 
   .ts-btn-primary:hover {
-    background-color: var(--primary-hover);
-    box-shadow: 0 6px 20px rgba(29, 111, 242, 0.32);
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 26px rgba(91, 76, 230, 0.34);
   }
 
   .ts-btn-secondary {
@@ -158,21 +181,42 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 44px;
-    background-color: var(--bg);
+    min-height: 46px;
+    background-color: var(--surface);
     color: var(--text);
     font-weight: 600;
-    padding: 0.72rem 1.35rem;
-    border-radius: 0.625rem;
+    padding: 0.75rem 1.4rem;
+    border-radius: 0.875rem;
     border: 1px solid var(--line);
-    box-shadow: 0 1px 2px rgba(11, 26, 51, 0.04);
-    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+    box-shadow: 0 2px 6px rgba(18, 24, 38, 0.04);
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease, transform 150ms ease;
     text-decoration: none;
   }
 
   .ts-btn-secondary:hover {
     border-color: var(--primary);
     background-color: var(--surface-elevated);
+    color: var(--primary);
+  }
+
+  .ts-text-gradient {
+    background: linear-gradient(95deg, #4F46E5 0%, #8B5CF6 52%, #D96B70 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .ts-eyebrow-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(91, 76, 230, 0.14);
+    background-color: var(--lavender-soft);
+    padding: 0.4rem 0.9rem;
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 600;
     color: var(--primary);
   }
 }
@@ -203,55 +247,4 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-.ts-chat-message {
-  max-width: 85%;
-  width: fit-content;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-  border: 1px solid var(--line);
-  border-radius: 1rem 1rem 1rem 0.25rem;
-  background: var(--surface);
-  color: var(--text);
-  padding: 0.7rem 0.875rem;
-  line-height: 1.55;
-}
-
-.ts-chat-message--user {
-  margin-left: auto;
-  border-color: transparent;
-  border-radius: 1rem 1rem 0.25rem 1rem;
-  background: var(--primary);
-  color: var(--primary-contrast);
-}
-
-.ts-chat-message--typing {
-  color: var(--text-muted);
-  font-size: 0.75rem;
-}
-
-.ts-chat-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  padding: 0 0.25rem;
-}
-
-.ts-chat-links a {
-  display: inline-flex;
-  min-height: 40px;
-  align-items: center;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--primary);
-  padding: 0.35rem 0.75rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.ts-chat-links a:hover {
-  border-color: var(--primary);
 }

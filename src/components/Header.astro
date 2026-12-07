@@ -17,18 +17,18 @@ function isActive(href: string) {
 ---
 
 <header class="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--bg)]/92 backdrop-blur-md">
-  <div class="ts-container flex h-16 items-center justify-between gap-3 md:h-[72px]">
+  <div class="ts-container flex h-16 items-center justify-between gap-3 md:h-[74px]">
     <a
       href="/"
-      class="flex min-h-[44px] items-center gap-2.5 text-left font-display text-lg font-bold tracking-tight text-[var(--text)] no-underline"
+      class="flex min-h-[44px] items-center gap-2.5 text-left font-display text-[17px] font-bold tracking-tight text-[var(--text)] no-underline"
       aria-label={`${SITE.name} home`}
     >
       <img
         src={SITE.assets.logoWithBg}
         alt={`${SITE.name} logo`}
-        width="36"
-        height="36"
-        class="h-9 w-9 rounded-lg object-contain shadow-sm"
+        width="38"
+        height="38"
+        class="h-9 w-9 rounded-xl object-contain shadow-sm ring-1 ring-black/5"
         decoding="async"
       />
       <span>{SITE.name}</span>
@@ -54,11 +54,12 @@ function isActive(href: string) {
 
     <div class="flex items-center gap-2">
       <a
-        href="/contact#inquiry-form"
+        href="/contact"
         class="ts-btn-primary hidden text-sm sm:inline-flex"
-        data-track="header_contact"
+        data-track="header_book_call"
       >
-        {ui.bookCallCta}
+        <span>{ui.bookCallCta}</span>
+        <span aria-hidden="true">&#8599;</span>
       </a>
       <button
         type="button"
@@ -66,7 +67,7 @@ function isActive(href: string) {
         aria-label={ui.menuOpenLabel}
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
-        class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--bg)] text-[var(--text)] lg:hidden cursor-pointer"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--surface)] text-[var(--text)] shadow-xs transition-colors hover:border-[var(--primary)]/40 lg:hidden cursor-pointer"
       >
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16" />
@@ -78,7 +79,7 @@ function isActive(href: string) {
   <!-- Mobile Navigation Drawer -->
   <div
     id="mobile-nav-drawer"
-    class="hidden border-t border-[var(--line)] bg-[var(--bg)] lg:hidden"
+    class="hidden border-t border-[var(--line)] bg-[var(--surface)] lg:hidden"
     aria-label="Mobile navigation"
   >
     <div class="ts-container flex flex-col gap-1 py-4">
@@ -87,10 +88,10 @@ function isActive(href: string) {
           <a
             href={item.href}
             aria-current={isActive(item.href) ? 'page' : undefined}
-            class={`flex min-h-[44px] items-center rounded-lg px-3.5 py-2.5 text-base font-medium no-underline ${
+            class={`flex min-h-[44px] items-center rounded-xl px-3.5 py-2.5 text-base font-medium no-underline ${
               isActive(item.href)
                 ? 'bg-[var(--primary-soft)] text-[var(--primary)] font-semibold'
-                : 'text-[var(--text)] hover:bg-[var(--surface)]'
+                : 'text-[var(--text)] hover:bg-[var(--surface-elevated)]'
             }`}
           >
             {item.label}
@@ -98,8 +99,9 @@ function isActive(href: string) {
         ))
       }
       <div class="mt-3 flex flex-col gap-2.5 border-t border-[var(--line)] pt-4">
-        <a href="/contact#inquiry-form" class="ts-btn-primary w-full text-center text-sm" data-track="mobile_contact">
-          {ui.bookCallCta}
+        <a href="/contact" class="ts-btn-primary w-full text-center text-sm" data-track="mobile_book_call">
+          <span>{ui.bookCallCta}</span>
+          <span aria-hidden="true">&#8599;</span>
         </a>
         <a
           href={SITE.whatsapp.href}
@@ -108,7 +110,8 @@ function isActive(href: string) {
           class="ts-btn-secondary w-full text-center text-sm"
           data-track="whatsapp_click"
         >
-          {ui.whatsappLabel}
+          <span>{ui.whatsappLabel}</span>
+          <span aria-hidden="true">&#8599;</span>
         </a>
       </div>
     </div>

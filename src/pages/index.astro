@@ -1,273 +1,445 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import WorkflowLine from '../components/WorkflowLine.astro';
+import HeroFlowCard from '../components/HeroFlowCard.astro';
 import LeadMagnetSection from '../components/LeadMagnetSection.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { SITE } from '../data/site';
 import { SERVICES, PROCESS_STEPS } from '../data/services';
 import { CASE_STUDY_DEMOS } from '../data/case-studies';
 
+const serviceVisualMeta: Record<
+  string,
+  { tag: string; iconBg: string; iconColor: string; iconType: string }
+> = {
+  'ai-audit-and-roadmap': {
+    tag: 'Recommended first step',
+    iconBg: 'bg-[#F1EDFF] dark:bg-[#5B4CE6]/20',
+    iconColor: 'text-[#5B4CE6] dark:text-[#A599FF]',
+    iconType: 'compass',
+  },
+  'workflow-automation': {
+    tag: 'Built around your tools',
+    iconBg: 'bg-[#E7F7F2] dark:bg-[#2AB39A]/20',
+    iconColor: 'text-[#219A83] dark:text-[#38D2B4]',
+    iconType: 'pulse',
+  },
+  'custom-ai-apps-and-agents': {
+    tag: 'Made for your workflow',
+    iconBg: 'bg-[#FFF0EC] dark:bg-[#E96D5E]/20',
+    iconColor: 'text-[#E16657] dark:text-[#FF8A7A]',
+    iconType: 'doc',
+  },
+  'multi-agent-systems': {
+    tag: 'Human sign-off',
+    iconBg: 'bg-[#F1EDFF] dark:bg-[#5B4CE6]/20',
+    iconColor: 'text-[#5B4CE6] dark:text-[#A599FF]',
+    iconType: 'nodes',
+  },
+  'ongoing-ai-care': {
+    tag: 'Ongoing support',
+    iconBg: 'bg-[#EAF4FF] dark:bg-[#38BDF8]/20',
+    iconColor: 'text-[#2563EB] dark:text-[#60A5FA]',
+    iconType: 'shield',
+  },
+  'training-and-workshops': {
+    tag: 'Team workshops',
+    iconBg: 'bg-[#FFF6E5] dark:bg-[#F59E0B]/20',
+    iconColor: 'text-[#D97706] dark:text-[#FBBF24]',
+    iconType: 'spark',
+  },
+  'web-development': {
+    tag: 'Websites & web apps',
+    iconBg: 'bg-[#E7F7F2] dark:bg-[#2AB39A]/20',
+    iconColor: 'text-[#219A83] dark:text-[#38D2B4]',
+    iconType: 'code',
+  },
+  'data-analytics-and-reporting': {
+    tag: 'Clear reporting',
+    iconBg: 'bg-[#EAF4FF] dark:bg-[#38BDF8]/20',
+    iconColor: 'text-[#2563EB] dark:text-[#60A5FA]',
+    iconType: 'chart',
+  },
+  'ui-ux-and-graphic-design': {
+    tag: 'Design systems',
+    iconBg: 'bg-[#FFF0EC] dark:bg-[#E96D5E]/20',
+    iconColor: 'text-[#E16657] dark:text-[#FF8A7A]',
+    iconType: 'palette',
+  },
+};
+
 const audiences = [
   {
-    title: 'Agencies and Freelancers',
+    id: 'agencies',
+    title: 'Agencies & freelancers',
     summary:
-      'Explore AI automation and digital delivery support for client work, with roles and handoffs agreed up front.',
+      'Deliver practical AI workflows, websites, and reporting tools for client accounts with structured documentation.',
+    cta: 'Explore agency support',
     href: '/solutions#agencies',
-    image: '/images/audiences/audience-agencies.webp',
-    fallback: '/images/audiences/audience-agencies.jpg',
-    alt: 'Central automation engine branching into multiple modular white-label client workspaces',
-    caption: 'Delivery options shaped around your client relationship.',
+    headerStyle: 'background: linear-gradient(155deg, #EFEAFF 0%, #E7DFFF 100%);',
   },
   {
-    title: 'Startups and Founders',
+    id: 'startups',
+    title: 'Startups & founders',
     summary:
-      'Map repeatable work in onboarding, support, reporting, or operations and explore where automation may fit.',
+      'Keep lead intake, support triage, and internal dashboards structured early so a lean team stays focused.',
+    cta: 'Explore startup ops',
     href: '/solutions#startups',
-    image: '/images/audiences/audience-startups.webp',
-    fallback: '/images/audiences/audience-startups.jpg',
-    alt: 'Upward geometric spire propelled by electric blue and cyan automated streams',
-    caption: 'Build a clearer process as your team grows.',
+    headerStyle: 'background: linear-gradient(155deg, #E2F7F3 0%, #E7F0FF 100%);',
   },
   {
-    title: 'Small Businesses',
+    id: 'smb',
+    title: 'Small businesses',
     summary:
-      'Review recurring customer questions, admin tasks, and reports with a practical, scope-first approach.',
+      'Clear, practical improvements for customer enquiries, recurring updates, websites, and team workflows.',
+    cta: 'Explore small business',
     href: '/solutions#small-businesses',
-    image: '/images/audiences/audience-smb.webp',
-    fallback: '/images/audiences/audience-smb.jpg',
-    alt: 'Modern storefront cube connected to automated inbox, calendar, and invoice streams',
-    caption: 'A thoughtful way to organize incoming enquiries.',
+    headerStyle: 'background: linear-gradient(155deg, #FFF1EA 0%, #F7EBFF 100%);',
   },
 ];
 ---
 
 <BaseLayout
-  title="TechnSyntax — AI Automation, Web, Data & Digital Services"
-  description="Explore AI automation, custom assistants, web development, data analytics, UI/UX and graphic design, digital services, and practical team training from TechnSyntax."
+  title="TechnSyntax — Thoughtful AI Automations, Data & Digital Workflows"
+  description="We design and build AI automations, web experiences, data workflows, and custom agents—so routine work moves forward and people stay in control."
   ogImage="/images/og/home.jpg"
   canonicalPath="/"
 >
   <!-- Hero Section -->
-  <section class="ts-container pt-10 pb-14 md:pt-16 md:pb-20">
-    <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
-      <div class="lg:col-span-6 space-y-6">
-        <div class="flex flex-wrap items-center gap-3">
-          <span class="font-display text-sm font-semibold text-[var(--accent)]">
-            AI automation &amp; digital services
-          </span>
+  <section class="pt-10 pb-14 md:pt-16 md:pb-20">
+    <div class="ts-container">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="ts-eyebrow-pill">
+            <span class="h-2.5 w-2.5 rounded-full bg-[var(--mint)]" aria-hidden="true"></span>
+            <span>AI automations, made practical</span>
+          </div>
+
+          <h1 class="font-display text-[2.45rem] font-extrabold leading-[1.06] tracking-[-0.03em] sm:text-5xl lg:text-[3.5rem]">
+            Give your team time back with{' '}
+            <span class="ts-text-gradient">thoughtful AI.</span>
+          </h1>
+
+          <p class="max-w-xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
+            We connect the tools you already use with reliable automations, custom agents, and clean web &amp; data systems—so routine work moves forward and people stay in control.
+          </p>
+
+          <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">
+            <a
+              href="/contact#inquiry-form"
+              class="ts-btn-primary w-full sm:w-auto"
+              data-track="hero_book_call"
+            >
+              <span>Discuss a project</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+            <a href="#services" class="ts-btn-secondary w-full sm:w-auto">
+              <span>Explore what we build</span>
+              <span aria-hidden="true">&darr;</span>
+            </a>
+          </div>
+
+          <div class="flex items-start gap-2.5 pt-1 text-sm text-[var(--text-muted)]">
+            <svg
+              class="mt-0.5 h-4 w-4 shrink-0 text-[var(--mint)]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+            <span>Human approval where it matters. Scope agreed before we build.</span>
+          </div>
         </div>
 
-        <h1 class="font-display text-3xl font-bold leading-[1.15] sm:text-5xl">
-          Practical AI and digital systems, built around your work.
-        </h1>
-
-        <p class="max-w-xl text-lg text-[var(--text-muted)]">
-          We help teams explore AI automation, connect tools, and improve digital experiences—with clear scope and human review where it matters.
-        </p>
-
-        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <a href="/contact#inquiry-form" class="ts-btn-primary w-full sm:w-auto" data-track="hero_contact">
-            Discuss your project
-          </a>
-          <a href="/services" class="ts-btn-secondary w-full sm:w-auto">
-            Explore services
-          </a>
+        <div class="lg:col-span-6">
+          <HeroFlowCard />
         </div>
-
-        <WorkflowLine compact={true} />
-      </div>
-
-      <div class="lg:col-span-6">
-        <figure class="overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)]">
-          <picture>
-            <source media="(max-width: 639px)" srcset="/images/hero/hero-mobile.webp" type="image/webp" />
-            <source media="(max-width: 639px)" srcset="/images/hero/hero-mobile.jpg" type="image/jpeg" />
-            <source srcset="/images/hero/hero-desktop.webp" type="image/webp" />
-            <img
-              src="/images/hero/hero-desktop.jpg"
-              alt="Abstract network of AI agents and glowing blue workflow streams turning requests into completed actions"
-              width="1280"
-              height="720"
-              fetchpriority="high"
-              decoding="sync"
-              class="aspect-[4/5] w-full object-cover sm:aspect-video"
-            />
-          </picture>
-          <figcaption class="border-t border-[var(--line)] px-4 py-3 text-xs text-[var(--text-muted)]">
-            Illustrative workflow: from an enquiry to a clear, human-reviewed next step.
-          </figcaption>
-        </figure>
       </div>
     </div>
   </section>
 
-  <!-- Services Summary -->
-  <section id="services" class="ts-divider py-14 md:py-20">
+  <!-- Services Summary ("What we build") -->
+  <section id="services" class="ts-divider py-16 md:py-22">
     <div class="ts-container space-y-10">
       <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <div class="max-w-2xl space-y-2">
-          <h2 class="font-display text-2xl font-bold sm:text-4xl">What we build</h2>
+        <div class="max-w-2xl space-y-2.5">
+          <p class="font-display text-xs font-bold uppercase tracking-[0.14em] text-[var(--primary)]">
+            What we build
+          </p>
+          <h2 class="font-display text-3xl font-extrabold sm:text-4xl">
+            Practical AI, web &amp; data services
+          </h2>
           <p class="text-[var(--text-muted)]">
-            Explore AI automation, web development, data analytics, digital design, and team training.
+            Start with a focused AI Audit and Roadmap, or explore automation, web development, analytics, and design support.
           </p>
         </div>
         <a href="/services" class="ts-btn-secondary self-start text-sm">
-          Explore all services
+          <span>Compare all {SERVICES.length} services</span>
+          <span aria-hidden="true">&rarr;</span>
         </a>
       </div>
 
-      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {
-          SERVICES.map((service) => (
-            <article class="flex flex-col justify-between border-t border-[var(--line)] pt-6">
-              <div class="space-y-4">
-                <a href={`/services/${service.slug}`} class="block overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--surface)]">
-                  <picture>
-                    <source srcset={service.image.webp} type="image/webp" />
-                    <img
-                      src={service.image.jpg}
-                      alt={service.image.alt}
-                      width={service.image.width}
-                      height={service.image.height}
-                      loading="lazy"
-                      decoding="async"
-                      class="aspect-[4/3] w-full object-cover"
-                    />
-                  </picture>
-                </a>
-                <div class="space-y-2">
-                  <div class="flex items-center justify-between gap-2">
-                    <h3 class="font-display text-xl font-semibold">
-                      <a href={`/services/${service.slug}`} class="no-underline hover:text-[var(--accent)]">
+          SERVICES.map((service) => {
+            const meta = serviceVisualMeta[service.slug] ?? serviceVisualMeta['workflow-automation'];
+            return (
+              <article class="ts-card flex flex-col justify-between p-6 sm:p-7">
+                <div class="space-y-4">
+                  <div class="flex items-center justify-between gap-3">
+                    <div
+                      class={`flex h-12 w-12 items-center justify-center rounded-2xl ${meta.iconBg} ${meta.iconColor}`}
+                      aria-hidden="true"
+                    >
+                      {meta.iconType === 'compass' && (
+                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="12" r="10" />
+                          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                        </svg>
+                      )}
+                      {meta.iconType === 'pulse' && (
+                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                        </svg>
+                      )}
+                      {meta.iconType === 'doc' && (
+                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="4" y="3" width="16" height="18" rx="3" />
+                          <path d="M8 8h8M8 12h8M8 16h5" />
+                        </svg>
+                      )}
+                      {meta.iconType === 'nodes' && (
+                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="5" r="2.5" />
+                          <circle cx="5.5" cy="18" r="2.5" />
+                          <circle cx="18.5" cy="18" r="2.5" />
+                          <path d="M10.8 7.2 6.8 15.8M13.2 7.2l4 8.6M8 18h8" />
+                        </svg>
+                      )}
+                      {meta.iconType === 'shield' && (
+                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                          <path d="m9 12 2 2 4-4" />
+                        </svg>
+                      )}
+                      {meta.iconType === 'spark' && (
+                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z" />
+                        </svg>
+                      )}
+                      {meta.iconType === 'code' && (
+                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="16 18 22 12 16 6" />
+                          <polyline points="8 6 2 12 8 18" />
+                        </svg>
+                      )}
+                      {meta.iconType === 'chart' && (
+                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M3 3v18h18" />
+                          <path d="m19 9-5 5-4-4-3 3" />
+                        </svg>
+                      )}
+                      {meta.iconType === 'palette' && (
+                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="3" y="3" width="18" height="18" rx="4" />
+                          <circle cx="8.5" cy="8.5" r="1.5" />
+                          <path d="m21 15-5-5L5 21" />
+                        </svg>
+                      )}
+                    </div>
+                    <span class="text-xs font-medium text-[var(--text-muted)]">{service.timeline}</span>
+                  </div>
+
+                  <div class="space-y-2">
+                    <h3 class="font-display text-xl font-bold leading-snug">
+                      <a href={`/services/${service.slug}`} class="no-underline hover:text-[var(--primary)]">
                         {service.title}
                       </a>
                     </h3>
-                    {service.badge && (
-                      <span class="shrink-0 rounded-full border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-medium text-[var(--accent)]">
-                        {service.badge}
-                      </span>
-                    )}
+                    <p class="text-sm leading-relaxed text-[var(--text-muted)]">{service.shortSummary}</p>
                   </div>
-                  <p class="text-sm text-[var(--text-muted)]">{service.shortSummary}</p>
                 </div>
-              </div>
-              <div class="mt-5 flex items-center justify-between text-sm">
-                <span class="text-xs text-[var(--text-muted)]">{service.timeline}</span>
-                <a
-                  href={`/services/${service.slug}`}
-                  class="font-semibold text-[var(--accent)] no-underline hover:underline"
-                >
-                  View details &rarr;
-                </a>
-              </div>
-            </article>
-          ))
+
+                <div class="mt-6 flex items-center justify-between gap-3 pt-2">
+                  <span class="inline-flex items-center rounded-full bg-[var(--surface-elevated)] px-3 py-1 text-xs font-medium text-[var(--text-muted)]">
+                    {meta.tag}
+                  </span>
+                  <a
+                    href={`/services/${service.slug}`}
+                    class="inline-flex items-center gap-1 text-sm font-semibold text-[var(--primary)] no-underline hover:underline"
+                  >
+                    <span>Explore</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })
         }
       </div>
     </div>
   </section>
 
-  <!-- Before & After Comparison -->
-  <section class="ts-divider py-14 md:py-20">
-    <div class="ts-container grid gap-10 lg:grid-cols-12 lg:items-center">
-      <div class="lg:col-span-6">
-        <figure class="overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)]">
-          <picture>
-            <source srcset="/images/before-after.webp" type="image/webp" />
-            <img
-              src="/images/before-after.jpg"
-              alt="Comparison showing scattered manual emails and spreadsheets on the left turning into one unified automated flow on the right"
-              width="960"
-              height="720"
-              loading="lazy"
-              decoding="async"
-              class="aspect-[4/3] w-full object-cover"
-            />
-          </picture>
-          <figcaption class="border-t border-[var(--line)] px-4 py-3 text-xs text-[var(--text-muted)]">
-            Turn scattered emails, spreadsheets, and missed follow-ups into one reliable flow.
-          </figcaption>
-        </figure>
-      </div>
+  <!-- Dark Navy Before & After Section ("A CALMER WAY TO WORK") -->
+  <section class="bg-[var(--navy-section)] py-16 md:py-24 text-white">
+    <div class="ts-container">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+        <div class="lg:col-span-5 space-y-5">
+          <p class="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.14em] text-[#5EEAD4]">
+            <span class="h-2 w-2 rounded-full bg-[#5B4CE6] ring-2 ring-[#5EEAD4]/40" aria-hidden="true"></span>
+            <span>A calmer way to work</span>
+          </p>
 
-      <div class="lg:col-span-6 space-y-6">
-        <h2 class="font-display text-2xl font-bold sm:text-4xl">
-          Make repeatable work easier to follow
-        </h2>
-        <div class="grid gap-4 sm:grid-cols-2">
-          <div class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4 space-y-2">
-            <h3 class="font-display text-sm font-semibold text-[var(--text-muted)]">Common friction</h3>
-            <ul class="space-y-1.5 text-sm text-[var(--text-muted)]">
-              <li>&bull; Repeated handoffs between tools</li>
-              <li>&bull; Manual updates across reports and records</li>
-              <li>&bull; Unclear paths for review and follow-up</li>
-            </ul>
-          </div>
-          <div class="rounded-lg border border-[var(--accent)]/40 bg-[var(--surface)] p-4 space-y-2">
-            <h3 class="font-display text-sm font-semibold text-[var(--accent)]">A considered approach</h3>
-            <ul class="space-y-1.5 text-sm text-[var(--text)]">
-              <li>&bull; Map how the process works today</li>
-              <li>&bull; Connect tools where it adds clear value</li>
-              <li>&bull; Keep people involved in important decisions</li>
-            </ul>
+          <h2 class="font-display text-3xl font-extrabold leading-[1.1] text-white sm:text-4xl lg:text-[2.65rem]">
+            From scattered tasks to one steady flow.
+          </h2>
+
+          <p class="text-base leading-relaxed text-[#C2CCE0]">
+            We bring the busywork into a clear, connected process. Your team can see what happened, what happens next, and where a person needs to step in.
+          </p>
+
+          <div class="pt-2">
+            <a
+              href="/contact#inquiry-form"
+              class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-[#182036] shadow-lg transition-transform hover:-translate-y-0.5 hover:bg-white/95 no-underline"
+              data-track="before_after_book_call"
+            >
+              <span>Talk through a workflow</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
           </div>
         </div>
-        <div class="flex flex-wrap gap-3">
-          <a href="/contact#inquiry-form" class="ts-btn-primary" data-track="before_after_contact">
-            Share your workflow
-          </a>
-          <a
-            href={SITE.whatsapp.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="ts-btn-secondary"
-            data-track="whatsapp_click"
-          >
-            Chat on WhatsApp
-          </a>
+
+        <div class="lg:col-span-7 grid gap-5 sm:grid-cols-2">
+          <div class="rounded-2xl border border-white/12 bg-white/[0.05] p-6 space-y-4">
+            <div class="flex items-center gap-2.5">
+              <span class="h-2.5 w-2.5 rounded-full bg-[#F27D6B]" aria-hidden="true"></span>
+              <h3 class="font-display text-sm font-bold text-white">Before</h3>
+            </div>
+            <ul class="space-y-3.5 text-sm text-[#D5DDF0]">
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 text-xs font-bold text-[#F27D6B]" aria-hidden="true">&#10005;</span>
+                <span>Enquiries wait for manual replies</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 text-xs font-bold text-[#F27D6B]" aria-hidden="true">&#10005;</span>
+                <span>Details get copied between tools</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 text-xs font-bold text-[#F27D6B]" aria-hidden="true">&#10005;</span>
+                <span>Follow-ups slip during busy weeks</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-[#5EEAD4]/35 bg-[#5EEAD4]/[0.07] p-6 space-y-4">
+            <div class="flex items-center gap-2.5">
+              <span class="h-2.5 w-2.5 rounded-full bg-[#38D2B4]" aria-hidden="true"></span>
+              <h3 class="font-display text-sm font-bold text-white">After</h3>
+            </div>
+            <ul class="space-y-3.5 text-sm text-white">
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 text-xs font-bold text-[#38D2B4]" aria-hidden="true">&#10003;</span>
+                <span>Structured intake &amp; clean logging</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 text-xs font-bold text-[#38D2B4]" aria-hidden="true">&#10003;</span>
+                <span>Reporting &amp; updates stay organized</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 text-xs font-bold text-[#38D2B4]" aria-hidden="true">&#10003;</span>
+                <span>Human sign-off before key actions</span>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Who We Help -->
-  <section class="ts-divider py-14 md:py-20">
+  <!-- Who We Help (Audiences with Pastel Illustration Headers) -->
+  <section class="py-16 md:py-22">
     <div class="ts-container space-y-10">
-      <div class="max-w-2xl space-y-2">
-        <h2 class="font-display text-2xl font-bold sm:text-4xl">Who we help</h2>
+      <div class="max-w-2xl space-y-2.5">
+        <p class="font-display text-xs font-bold uppercase tracking-[0.14em] text-[var(--primary)]">
+          Who we help
+        </p>
+        <h2 class="font-display text-3xl font-extrabold sm:text-4xl">
+          Built for teams who value clarity
+        </h2>
         <p class="text-[var(--text-muted)]">
-          Everything is delivered remotely for clients worldwide—written and built for owners and operators, not engineers.
+          Remote-first delivery for agencies, founders, and small businesses who want practical improvements without a complicated rollout.
         </p>
       </div>
 
-      <div class="grid gap-8 md:grid-cols-3">
+      <div class="grid gap-7 md:grid-cols-3">
         {
           audiences.map((item) => (
-            <article class="flex flex-col justify-between border-t border-[var(--line)] pt-6 space-y-4">
-              <div class="space-y-4">
-                <figure class="overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--surface)]">
-                  <picture>
-                    <source srcset={item.image} type="image/webp" />
-                    <img
-                      src={item.fallback}
-                      alt={item.alt}
-                      width="800"
-                      height="600"
-                      loading="lazy"
-                      decoding="async"
-                      class="aspect-[4/3] w-full object-cover"
-                    />
-                  </picture>
-                  <figcaption class="border-t border-[var(--line)] px-3 py-2 text-xs text-[var(--text-muted)]">
-                    {item.caption}
-                  </figcaption>
-                </figure>
-                <h3 class="font-display text-xl font-semibold">{item.title}</h3>
-                <p class="text-sm text-[var(--text-muted)]">{item.summary}</p>
+            <article class="ts-card flex flex-col justify-between overflow-hidden">
+              <div>
+                <div class="flex h-48 items-center justify-center p-6" style={item.headerStyle}>
+                  {item.id === 'agencies' && (
+                    <svg viewBox="0 0 260 150" class="h-full w-full max-w-[230px]" aria-hidden="true">
+                      <path d="M130 56 L72 92 M130 56 L188 92" stroke="#8C7FE8" stroke-width="2.5" stroke-linecap="round" />
+                      <rect x="98" y="16" width="64" height="44" rx="14" fill="#FFFFFF" />
+                      <circle cx="130" cy="38" r="11" fill="#6352E6" />
+                      <path d="M130 33 v10 M125 38 h10" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+                      <rect x="26" y="88" width="90" height="44" rx="12" fill="#FFFFFF" />
+                      <rect x="38" y="102" width="38" height="6" rx="3" fill="#7D6EE7" />
+                      <circle cx="96" cy="105" r="4.5" fill="#2AB39A" />
+                      <rect x="38" y="114" width="54" height="5" rx="2.5" fill="#DDD6FE" />
+                      <rect x="144" y="88" width="90" height="44" rx="12" fill="#FFFFFF" />
+                      <rect x="156" y="102" width="38" height="6" rx="3" fill="#7D6EE7" />
+                      <circle cx="214" cy="105" r="4.5" fill="#F08A6B" />
+                      <rect x="156" y="114" width="54" height="5" rx="2.5" fill="#DDD6FE" />
+                    </svg>
+                  )}
+
+                  {item.id === 'startups' && (
+                    <svg viewBox="0 0 260 150" class="h-full w-full max-w-[230px]" aria-hidden="true">
+                      <path d="M62 128 L106 86 L132 102 L182 54 L214 64" fill="none" stroke="#5B6CE6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                      <circle cx="106" cy="86" r="8" fill="#FFFFFF" stroke="#5B6CE6" stroke-width="3" />
+                      <circle cx="132" cy="102" r="7" fill="#FFFFFF" stroke="#2AB39A" stroke-width="3" />
+                      <circle cx="182" cy="54" r="8" fill="#FFFFFF" stroke="#7A5AF8" stroke-width="3" />
+                      <path d="M44 126 V88 M44 88 l-10 10 M44 88 l10 10" fill="none" stroke="#F08A6B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+                      <rect x="176" y="96" width="50" height="36" rx="10" fill="#FFFFFF" />
+                      <path d="M201 107 v14 M194 114 h14" stroke="#2AB39A" stroke-width="2.6" stroke-linecap="round" />
+                    </svg>
+                  )}
+
+                  {item.id === 'smb' && (
+                    <svg viewBox="0 0 260 150" class="h-full w-full max-w-[230px]" aria-hidden="true">
+                      <rect x="34" y="34" width="108" height="82" rx="14" fill="#FFFFFF" />
+                      <rect x="48" y="48" width="44" height="6" rx="3" fill="#5B4CE6" opacity="0.6" />
+                      <rect x="48" y="62" width="76" height="14" rx="6" fill="#F3EFE8" />
+                      <rect x="48" y="84" width="60" height="14" rx="6" fill="#E7F7F2" />
+                      <rect x="128" y="54" width="98" height="68" rx="14" fill="#FFFFFF" stroke="#F0E6FA" stroke-width="2" />
+                      <circle cx="152" cy="88" r="12" fill="#E7F7F2" />
+                      <path d="M147 88 l3.5 3.5 6.5-6.5" fill="none" stroke="#2AB39A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                      <rect x="172" y="80" width="40" height="6" rx="3" fill="#CBD5E1" />
+                      <rect x="172" y="92" width="28" height="5" rx="2.5" fill="#E2E8F0" />
+                    </svg>
+                  )}
+                </div>
+
+                <div class="p-6 pb-4 space-y-2.5">
+                  <h3 class="font-display text-xl font-bold">{item.title}</h3>
+                  <p class="text-sm leading-relaxed text-[var(--text-muted)]">{item.summary}</p>
+                </div>
               </div>
-              <a href={item.href} class="text-sm font-semibold text-[var(--accent)] no-underline hover:underline">
-                See how we help &rarr;
-              </a>
+
+              <div class="px-6 pb-6 pt-1">
+                <a
+                  href={item.href}
+                  class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--primary)] no-underline hover:underline"
+                >
+                  <span>{item.cta}</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
             </article>
           ))
         }
@@ -276,25 +448,35 @@ const audiences = [
   </section>
 
   <!-- How a Project Runs -->
-  <section class="ts-divider py-14 md:py-20">
+  <section class="ts-divider py-16 md:py-22 bg-[var(--surface-elevated)]/55">
     <div class="ts-container space-y-10">
-      <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-        <div class="max-w-2xl space-y-2">
-          <h2 class="font-display text-2xl font-bold sm:text-4xl">How a project runs</h2>
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div class="max-w-2xl space-y-2.5">
+          <p class="font-display text-xs font-bold uppercase tracking-[0.14em] text-[var(--primary)]">
+            How a project runs
+          </p>
+          <h2 class="font-display text-3xl font-extrabold sm:text-4xl">
+            Clear milestones, zero black boxes
+          </h2>
           <p class="text-[var(--text-muted)]">
-          A clear path from the first conversation through review, build, and handover.
+            A calm, structured process from scoping to handover—with clear review points agreed upfront.
           </p>
         </div>
-        <p class="text-sm font-semibold text-[var(--accent)]">Scope, delivery, and ownership are agreed before work begins.</p>
+        <span class="inline-flex items-center gap-2 self-start rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-2 text-xs font-semibold text-[var(--text)] shadow-xs">
+          <span class="h-2 w-2 rounded-full bg-[var(--mint)]" aria-hidden="true"></span>
+          <span>Scope agreed before work begins</span>
+        </span>
       </div>
 
-      <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ol class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {
           PROCESS_STEPS.map((item) => (
-            <li class="border-t border-[var(--line)] pt-5 space-y-2">
-            <span class="font-display text-xs font-semibold text-[var(--accent)]">Step {item.step}</span>
-              <h3 class="font-display text-lg font-semibold">{item.title}</h3>
-              <p class="text-sm text-[var(--text-muted)]">{item.summary}</p>
+            <li class="ts-card p-6 space-y-3">
+              <span class="inline-flex items-center rounded-lg bg-[var(--lavender-soft)] px-2.5 py-1 font-display text-xs font-bold text-[var(--primary)]">
+                Step {item.step}
+              </span>
+              <h3 class="font-display text-lg font-bold">{item.title}</h3>
+              <p class="text-sm leading-relaxed text-[var(--text-muted)]">{item.summary}</p>
             </li>
           ))
         }
@@ -302,53 +484,49 @@ const audiences = [
     </div>
   </section>
 
-  <!-- Proof / Demo Section -->
-  <section class="ts-divider py-14 md:py-20">
+  <!-- Illustrative Workflow Examples -->
+  <section class="ts-divider py-16 md:py-22">
     <div class="ts-container space-y-10">
       <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <div class="max-w-2xl space-y-2">
-          <h2 class="font-display text-2xl font-bold sm:text-4xl">Sample workflows &amp; demos</h2>
+        <div class="max-w-2xl space-y-2.5">
+          <p class="font-display text-xs font-bold uppercase tracking-[0.14em] text-[var(--primary)]">
+            Workflow examples
+          </p>
+          <h2 class="font-display text-3xl font-extrabold sm:text-4xl">
+            Illustrative workflows in practice
+          </h2>
           <p class="text-[var(--text-muted)]">
-            These illustrative workflow patterns explain possible designs. They are not client case studies or measured project results.
+            Example patterns showing how enquiries, reporting, and support triage can connect with human review gates.
           </p>
         </div>
         <a href="/case-studies" class="ts-btn-secondary self-start text-sm">
-          Explore all demos
+          <span>Explore all examples</span>
+          <span aria-hidden="true">&rarr;</span>
         </a>
       </div>
-
-      <figure class="overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)]">
-        <picture>
-          <source srcset="/images/proof-dashboard.webp" type="image/webp" />
-          <img
-            src="/images/proof-dashboard.jpg"
-            alt="Sample data automation monitoring mockup showing workflow runs and lead response status"
-            width="1200"
-            height="675"
-            loading="lazy"
-            decoding="async"
-            class="aspect-video w-full object-cover"
-          />
-        </picture>
-        <figcaption class="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line)] px-4 py-3 text-xs text-[var(--text-muted)]">
-            <span><strong>Illustrative concept:</strong> Example workflow monitoring and enquiry overview.</span>
-        </figcaption>
-      </figure>
 
       <div class="grid gap-6 md:grid-cols-3">
         {
           CASE_STUDY_DEMOS.map((demo) => (
-            <article class="flex flex-col justify-between rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 space-y-4">
-              <div class="space-y-2.5">
-                <span class="inline-block rounded-full border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-medium text-[var(--accent)]">
-                {demo.audienceTag}
+            <article class="ts-card flex flex-col justify-between p-6 space-y-5">
+              <div class="space-y-3">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--lavender-soft)] px-3 py-1 text-xs font-semibold text-[var(--primary)]">
+                  <span class="h-1.5 w-1.5 rounded-full bg-[var(--mint)]" aria-hidden="true"></span>
+                  <span>{demo.audienceTag}</span>
                 </span>
-                <h3 class="font-display text-lg font-semibold">{demo.title}</h3>
-                <p class="text-sm text-[var(--text-muted)]">{demo.workflow}</p>
+                <h3 class="font-display text-lg font-bold leading-snug">{demo.title}</h3>
+                <p class="text-sm leading-relaxed text-[var(--text-muted)]">{demo.workflow}</p>
               </div>
-              <p class="border-t border-[var(--line)] pt-3 text-xs font-medium text-[var(--text)]">
-                Design goal: {demo.designGoal}
-              </p>
+              <div class="border-t border-[var(--line)] pt-4 space-y-2.5">
+                <p class="text-xs font-semibold text-[var(--text)]">{demo.designGoal}</p>
+                <div class="flex flex-wrap gap-1.5">
+                  {demo.integrations.map((tool) => (
+                    <span class="rounded-md bg-[var(--surface-elevated)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-muted)]">
+                      {tool}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </article>
           ))
         }
@@ -360,10 +538,5 @@ const audiences = [
   <LeadMagnetSection />
 
   <!-- Final CTA -->
-  <CtaBand
-    heading="Have a workflow or digital project in mind?"
-    body="Tell us what you are working on and the outcome you want. We will review the details and discuss a sensible next step."
-    primaryLabel="Contact TechnSyntax"
-    primaryHref="/contact#inquiry-form"
-  />
+  <CtaBand />
 </BaseLayout>

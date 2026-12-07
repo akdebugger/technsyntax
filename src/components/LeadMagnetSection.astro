@@ -1,38 +1,60 @@
 ---
 ---
 
-<section id="lead-magnet" class="ts-divider py-14 md:py-20">
+<section id="lead-magnet" class="py-16 md:py-22">
   <div class="ts-container">
-    <div class="grid gap-8 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
+    <div class="ts-card grid gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
       <div class="lg:col-span-4">
-        <div class="relative mx-auto max-w-[260px] overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--bg)]">
-          <picture>
-            <source srcset="/images/lead-magnet-cover.webp" type="image/webp" />
-            <img
-              src="/images/lead-magnet-cover.jpg"
-              alt="Cover illustration for the one-page AI Automation Checklist for Small Businesses"
-              width="600"
-              height="800"
-              loading="lazy"
-              decoding="async"
-              class="aspect-[3/4] w-full object-cover"
-            />
-          </picture>
-          <div class="absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-[#0B1A33]/90 via-transparent to-transparent p-5 text-[#FFFFFF]">
-            <span class="self-start rounded-full bg-[#1D6FF2] px-2.5 py-0.5 font-display text-[11px] font-semibold text-white shadow-sm">Free 1-Page PDF</span>
+        <div
+          class="relative mx-auto max-w-[270px] overflow-hidden rounded-2xl border border-[var(--line)] p-6 shadow-sm"
+          style="background: linear-gradient(155deg, var(--lavender-soft) 0%, var(--mint-soft) 100%);"
+        >
+          <div class="flex flex-col justify-between gap-6">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3 py-1 font-display text-[11px] font-bold text-[var(--primary)] shadow-xs">
+                <span class="h-1.5 w-1.5 rounded-full bg-[var(--mint)]" aria-hidden="true"></span>
+                Free 1-Page PDF
+              </span>
+              <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--surface)] text-[var(--primary)] shadow-xs" aria-hidden="true">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <path d="M14 2v6h6" />
+                  <path d="M9 15l2 2 4-4" />
+                </svg>
+              </span>
+            </div>
+
+            <div class="space-y-2 rounded-xl border border-black/5 bg-white/85 p-4 backdrop-blur-xs dark:bg-[#161D33]/90">
+              <div class="flex items-center gap-2 text-xs text-[#121826] dark:text-white">
+                <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#E6F8F3] text-[#10B981]">✓</span>
+                <span>Spot repeatable tasks</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs text-[#121826] dark:text-white">
+                <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#E6F8F3] text-[#10B981]">✓</span>
+                <span>Check risks &amp; ownership</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs text-[#121826] dark:text-white">
+                <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#E6F8F3] text-[#10B981]">✓</span>
+                <span>Add human review gates</span>
+              </div>
+            </div>
+
             <div>
-              <p class="font-display text-lg font-bold leading-snug">
+              <p class="font-display text-base font-bold leading-snug text-[#121826] dark:text-white">
                 AI Automation Checklist for Small Businesses
               </p>
-              <p class="mt-1 text-xs text-[#DBEAFE]">TechnSyntax Guide</p>
+              <p class="mt-1 text-xs font-medium text-[#586375] dark:text-[#A6B1C6]">TechnSyntax Practical Guide</p>
             </div>
           </div>
         </div>
       </div>
 
       <div class="lg:col-span-8 space-y-5">
-        <div class="space-y-2">
-          <p class="font-display text-sm font-semibold text-[var(--accent)]">Free Checklist</p>
+        <div class="space-y-2.5">
+          <span class="ts-eyebrow-pill">
+            <span class="h-2 w-2 rounded-full bg-[var(--mint)]" aria-hidden="true"></span>
+            Free Checklist
+          </span>
           <h2 class="font-display text-2xl font-bold sm:text-3xl">
             AI Automation Checklist for Small Businesses
           </h2>
@@ -41,14 +63,15 @@
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3.5">
           <a
             href="/downloads/ai-automation-checklist.pdf"
             download
             class="ts-btn-primary text-sm"
             data-track="checklist_download"
           >
-            Download the checklist
+            <span>Download the checklist</span>
+            <span aria-hidden="true">&darr;</span>
           </a>
           <p class="text-xs text-[var(--text-muted)]">No email address is required.</p>
         </div>
