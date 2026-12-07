@@ -6,7 +6,7 @@
 export async function onRequestPost(context) {
   const { request, env } = context;
 
-  const target = env.TECHNSYNTAX_N8N_CHAT_URL || 'https://n8n.technsyntax.site/webhook/technsyntax-chat';
+  const target = env.TECHNSYNTAX_N8N_CHAT_URL || env.N8N_CHAT_WEBHOOK_URL || 'https://n8n.technsyntax.site/webhook/technsyntax-chat';
 
   let body;
   try {
@@ -36,9 +36,12 @@ export async function onRequestPost(context) {
     });
 
     const data = await upstream.text();
+    const contentType = upstream.headers.get('Content-Type') || 'application/json; charset=utf-8';
     return new Response(data, {
       status: upstream.status,
-      headers: { 'Content-Type': upstream.headers.get('Content-Type') || 'application/json' },
+      headers: {
+        'Content-Type': contentType.includes('charset') ? contentType : `${contentType}; charset=utf-8`,
+      },
     });
   } catch {
     return new Response(JSON.stringify({ error: 'The chat service is unavailable.' }), {

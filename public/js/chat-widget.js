@@ -126,7 +126,13 @@
           signal: controller.signal,
         });
         if (!response.ok) throw new Error(`Chat returned ${response.status}`);
-        const data = await response.json();
+        const rawText = await response.text();
+        let data = rawText;
+        try {
+          data = JSON.parse(rawText);
+        } catch {
+          // Keep plain-text reply fallback when upstream returns text
+        }
         const reply = extractReply(data);
         if (!reply) throw new Error('Chat reply was empty');
         saveSessionId(data?.sessionId ?? (Array.isArray(data) ? data[0]?.sessionId : undefined));
