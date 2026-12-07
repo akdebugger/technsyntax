@@ -5,7 +5,7 @@ import { SITE } from '../data/site';
 
 <BaseLayout
   title="Privacy Policy — TechnSyntax"
-  description="How TechnSyntax collects, uses, and protects inquiry, chatbot, and email checklist data."
+  description="How TechnSyntax handles website chat messages, project enquiries, and browser session storage."
   canonicalPath="/privacy"
 >
   <section class="ts-container py-12 md:py-20">
@@ -28,21 +28,28 @@ import { SITE } from '../data/site';
         <section class="space-y-2">
           <h2 class="font-display text-xl font-semibold text-[var(--text)]">2. Information you provide</h2>
           <p>
-            When you submit our inquiry form, request the AI Automation Checklist PDF, join the training waitlist, or share your contact details inside our AI assistant chat, we collect only the fields you enter—such as your name, email address, WhatsApp number, company name, service interest, budget range, and project notes.
+            When you send an enquiry, the information you choose to provide may include your name, email address, company, service interest, budget or constraints, and project notes. The downloadable checklist does not require an email address. Do not include passwords or other highly sensitive information in the website chat.
           </p>
         </section>
 
         <section class="space-y-2">
           <h2 class="font-display text-xl font-semibold text-[var(--text)]">3. AI assistant &amp; n8n workflow processing</h2>
           <p>
-            Chat messages and form submissions are processed through our secured n8n automation workflows to answer your questions, score project fit, notify our team, and send your confirmation email. Your browser stores only a temporary session ID in <code>sessionStorage</code> while your chat tab stays open. We do not sell your data or share it with unrelated marketers.
+            Website chat messages are sent through the n8n assistant hosted at <code>n8n.technsyntax.site</code> so it can respond. The assistant is instructed to ask for your clear permission before sharing contact details and your enquiry with the TechnSyntax team through its CRM tools. Your browser stores a chat session ID in <code>sessionStorage</code> to continue the conversation in that tab. The n8n service may retain execution information according to its own configuration; this site does not publish a retention period. We do not sell your information.
           </p>
         </section>
 
         <section class="space-y-2">
-          <h2 class="font-display text-xl font-semibold text-[var(--text)]">4. Data retention &amp; your rights</h2>
+          <h2 class="font-display text-xl font-semibold text-[var(--text)]">4. Project enquiry form</h2>
           <p>
-            We keep inquiry and lead records only as long as needed to respond, follow up on active inquiries, or meet legal/accounting rules (typically up to 12 months for non-converting inquiries). You may request access, correction, or deletion of your details at any time by emailing <a href={`mailto:${SITE.email}`} class="text-[var(--accent)] underline">{SITE.email}</a>.
+            The contact form submits through an online endpoint only when one is configured. If online delivery is unavailable, the page offers an email draft so you can send the enquiry using your own email service. The checklist download does not collect contact details.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="font-display text-xl font-semibold text-[var(--text)]">5. Data retention &amp; your rights</h2>
+          <p>
+            Inquiry records may be kept by the services used to handle a request. A specific retention period is not published here. You may request access, correction, or deletion of your details by emailing <a href={`mailto:${SITE.email}`} class="text-[var(--accent)] underline">{SITE.email}</a>.
           </p>
         </section>
       </div>

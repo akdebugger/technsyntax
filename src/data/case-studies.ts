@@ -3,51 +3,50 @@ export interface CaseStudyDemo {
   isSampleDemo: true;
   title: string;
   audienceTag: string;
-  problem: string;
-  solution: string;
-  sampleResult: string;
-  toolsUsed: string[];
-  timeline: string;
+  context: string;
+  workflow: string;
+  designGoal: string;
+  integrations: string[];
 }
 
 export const CASE_STUDY_DEMOS: CaseStudyDemo[] = [
   {
     slug: 'instant-lead-qualification-and-booking',
     isSampleDemo: true,
-    title: '24/7 Website & WhatsApp Lead Qualifier',
-    audienceTag: 'Small Business Demo · Sample data',
-    problem:
-      'Inbound inquiries after business hours waited 12+ hours for a reply, causing warm prospects to book with faster competitors.',
-    solution:
-      'Built an AI chat and inquiry workflow that answers service questions from approved company docs, captures budget and timeline, logs the lead in Google Sheets/CRM, emails the founder, and offers an instant calendar slot.',
-    sampleResult: '[Sample data] Sub-60-second first response and automatic duplicate-free CRM logging. [Add real result]',
-    toolsUsed: ['n8n', 'OpenAI / Claude API', 'Google Sheets', 'Cal.com', 'WhatsApp Alerts'],
-    timeline: '2 weeks (demo blueprint)',
+    title: 'Website enquiry assistant',
+    audienceTag: 'Small business · Illustrative workflow',
+    context:
+      'A team receives recurring questions about its services and wants a clearer way to route project enquiries.',
+    workflow:
+      'A website assistant answers from approved business information, asks focused scoping questions, and offers a human handoff when needed. Contact details are shared only after the visitor agrees.',
+    designGoal:
+      'Make it easier to understand an enquiry and pass it to the right person with context.',
+    integrations: ['Website chat', 'n8n', 'CRM or spreadsheet'],
   },
   {
     slug: 'agency-white-label-reporting-pipeline',
     isSampleDemo: true,
-    title: 'Weekly Client Reporting & Inbox Triage',
-    audienceTag: 'Agency White-Label Demo · Sample data',
-    problem:
-      'Account managers spent every Monday morning pulling numbers from 4 platforms into spreadsheets and writing manual update emails.',
-    solution:
-      'Connected reporting exports into an automated n8n pipeline that summarizes wins and anomalies, drafts client-ready update emails, and pauses for a one-click account manager approval before sending.',
-    sampleResult: '[Sample data] Cuts weekly Monday prep from hours of manual copy-paste to a 5-minute review. [Add real result]',
-    toolsUsed: ['n8n', 'CRM & Sheet APIs', 'AI Summarizer', 'Slack Approval Gate', 'Gmail / SMTP'],
-    timeline: '2–3 weeks (demo blueprint)',
+    title: 'Reporting and inbox triage',
+    audienceTag: 'Agency operations · Illustrative workflow',
+    context:
+      'An agency brings together recurring updates from several systems and needs a consistent review step before sharing them.',
+    workflow:
+      'A workflow collects approved data, prepares a draft summary, and routes it to a team member for review before it is sent.',
+    designGoal:
+      'Give the team a repeatable reporting process while keeping people in control of client-facing updates.',
+    integrations: ['Reporting sources', 'Email', 'Human review'],
   },
   {
     slug: 'startup-support-and-sop-multi-agent',
     isSampleDemo: true,
-    title: 'Multi-Agent Support Triage & Escalation',
-    audienceTag: 'Startup Ops Demo · Sample data',
-    problem:
-      'A lean founding team was pulled out of product work by repetitive "how-to" tickets, billing questions, and onboarding checks.',
-    solution:
-      'Deployed a two-stage agent setup: an intake agent drafts grounded answers from help docs with source links, while a review rule routes billing, refunds, or low-confidence cases straight to a human with full context.',
-    sampleResult: '[Sample data] Keeps founders focused on complex requests while routine tickets get instant drafted replies. [Add real result]',
-    toolsUsed: ['Multi-Agent Router', 'Knowledge Base Search', 'Helpdesk Webhook', 'Slack Escalation'],
-    timeline: '3–4 weeks (demo blueprint)',
+    title: 'Support triage with human escalation',
+    audienceTag: 'Startup operations · Illustrative workflow',
+    context:
+      'A growing support queue may include routine questions alongside requests that need a person to make a decision.',
+    workflow:
+      'An assistant uses approved help content to draft a response and routes uncertain or sensitive cases to a team member.',
+    designGoal:
+      'Create a clear first pass for routine requests and a visible path for human review.',
+    integrations: ['Help content', 'Support inbox', 'Human review'],
   },
 ];

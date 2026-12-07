@@ -10,11 +10,8 @@ const { mode = SITE.pricingMode } = Astro.props;
 ---
 
 <div class="space-y-4">
-  <div class="rounded-lg border border-dashed border-[var(--accent)]/60 bg-[var(--accent-soft)] px-4 py-3 text-xs text-[var(--text)]">
-    <strong>[DECIDE] Pricing display mode:</strong> Currently set to
-    <code class="rounded bg-[var(--bg)] px-1.5 py-0.5">{mode}</code> in
-    <code>src/data/site.ts</code>. Switch between <code>'starting-from'</code> (Option A) and
-    <code>'quote-only'</code> (Option B) at any time—the layout supports both.
+  <div class="rounded-xl border border-[var(--line)] bg-[var(--surface)] px-5 py-4 text-sm text-[var(--text-muted)]">
+    Project fees depend on the requirements and systems involved. We review the scope before confirming an investment or delivery plan.
   </div>
 
   <div class="divide-y divide-[var(--line)] border-y border-[var(--line)]">
@@ -38,7 +35,7 @@ const { mode = SITE.pricingMode } = Astro.props;
           </div>
 
           <div class="md:col-span-2 text-sm">
-            <span class="block text-xs text-[var(--text-muted)]">Typical timeline</span>
+            <span class="block text-xs text-[var(--text-muted)]">Delivery plan</span>
             <span class="font-medium text-[var(--text)]">{service.timeline}</span>
           </div>
 

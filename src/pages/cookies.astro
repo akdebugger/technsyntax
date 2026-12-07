@@ -5,7 +5,7 @@ import { SITE } from '../data/site';
 
 <BaseLayout
   title="Cookie Notice — TechnSyntax"
-  description="How TechnSyntax uses browser storage and privacy-friendly analytics."
+  description="Browser storage and analytics information for the TechnSyntax website."
   canonicalPath="/cookies"
 >
   <section class="ts-container py-12 md:py-20">
@@ -21,14 +21,14 @@ import { SITE } from '../data/site';
         <section class="space-y-2">
           <h2 class="font-display text-xl font-semibold text-[var(--text)]">1. Essential browser storage</h2>
           <p>
-            TechnSyntax follows your device color theme automatically and stores only a temporary AI chat session ID in <code>sessionStorage</code> so the chat stays continuous while your tab is open, without tracking you across other websites.
+            The website assistant stores a session ID in your browser’s <code>sessionStorage</code> to continue a chat while the current browser tab is open. The site theme follows your device preference. This session storage is not a browser cookie.
           </p>
         </section>
 
         <section class="space-y-2">
           <h2 class="font-display text-xl font-semibold text-[var(--text)]">2. Privacy-friendly analytics</h2>
           <p>
-            When analytics is enabled, we measure aggregate page visits and key conversion actions (WhatsApp clicks, form submissions, call bookings, and chat usage) to improve the site. Contact <a href={`mailto:${SITE.email}`} class="text-[var(--accent)] underline">{SITE.email}</a> with any questions.
+            No third-party analytics service is configured on the website at this time. If this changes, this notice should be updated. Contact <a href={`mailto:${SITE.email}`} class="text-[var(--accent)] underline">{SITE.email}</a> with any questions.
           </p>
         </section>
       </div>

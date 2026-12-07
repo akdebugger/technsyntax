@@ -8,7 +8,7 @@ export interface ServiceItem {
   deliverables: string[];
   timeline: string;
   pricing: {
-    startingFrom: string; // [DECIDE] Confirm pricing if using option (a)
+    startingFrom: string;
     quoteLabel: string;
   };
   image: {
@@ -28,26 +28,26 @@ export const SERVICES: ServiceItem[] = [
     title: 'AI Audit and Roadmap',
     badge: 'Entry Offer',
     shortSummary:
-      'A focused discovery call and written action plan showing what to automate first, with estimated hours saved and payback.',
-    audience: 'Founders, agency owners, and small business operators unsure where AI saves real money first.',
+      'A focused review of your workflows, tools, and goals, followed by a practical roadmap of options to explore.',
+    audience: 'Founders, agency owners, and business operators deciding where AI may fit.',
     problem:
-      'Teams waste months trying random AI tools without knowing which manual bottlenecks actually drain staff hours or lose leads.',
+      'Teams often face a crowded field of AI tools without a clear way to decide which recurring tasks are worth reviewing first.',
     deliverables: [
-      '45-minute workflow and bottleneck review call',
-      'Written roadmap ranking your top 3–5 automation opportunities by ROI',
-      'Estimated hours saved, tool stack options, and fixed build quote',
-      'Data privacy and human-approval checklist for each workflow',
+      'A review of your process, current tools, and desired outcome',
+      'A written roadmap of possible automation opportunities',
+      'Options and scope for any next step, subject to technical review',
+      'Privacy, approval, and human-review considerations',
     ],
-    timeline: '5–7 business days',
+    timeline: 'Agreed after scope review',
     pricing: {
-      startingFrom: 'Starting from $490 [DECIDE]',
+      startingFrom: 'Discuss after scope review',
       quoteLabel: 'Request a quote',
     },
     image: {
       webp: '/images/services/service-audit.webp',
       jpg: '/images/services/service-audit.jpg',
       alt: 'Abstract dark navy blueprint prism scanning connected workflow nodes to highlight automation priorities',
-      caption: 'Pinpoints the highest-payback workflows before you write a line of code.',
+      caption: 'A structured way to explore automation opportunities before building.',
       width: 960,
       height: 720,
     },
@@ -58,25 +58,25 @@ export const SERVICES: ServiceItem[] = [
     title: 'Workflow Automation',
     shortSummary:
       'Email, CRM, reporting, invoicing, and support tasks that run automatically with human approval steps where needed.',
-    audience: 'Small businesses, startups, and agencies losing hours to copy-paste admin work and slow lead follow-up.',
+    audience: 'Teams looking to connect repeatable work across their existing tools.',
     problem:
-      'Leads go cold waiting for manual replies, invoices slip through cracks, and weekly reports take hours of spreadsheet cleanup.',
+      'Repeated handoffs between email, CRM, reporting, and other tools can create avoidable admin and missed steps.',
     deliverables: [
-      'End-to-end automated workflows connecting your email, CRM, forms, sheets, and billing tools',
-      'Human-in-the-loop approval alerts for sensitive actions or high-value quotes',
-      'Error handling, retry alerts, and clear run logs',
-      'Walkthrough video and handoff documentation so your team stays in control',
+      'Workflow design around the systems you already use',
+      'Human review for sensitive or high-impact actions',
+      'Error handling and clear run visibility',
+      'Handover notes so your team can understand the flow',
     ],
-    timeline: '1–3 weeks',
+    timeline: 'Agreed after scope review',
     pricing: {
-      startingFrom: 'Starting from $1,200 [DECIDE]',
+      startingFrom: 'Discuss after scope review',
       quoteLabel: 'Request a quote',
     },
     image: {
       webp: '/images/services/service-workflow.webp',
       jpg: '/images/services/service-workflow.jpg',
       alt: 'Abstract synchronized geometric gears and glowing blue data packets moving cleanly through a checkpoint gate',
-      caption: 'Replies to new leads in under a minute and keeps your CRM up to date.',
+      caption: 'Connect recurring tasks across your tools with clear review points.',
       width: 960,
       height: 720,
     },
@@ -89,16 +89,16 @@ export const SERVICES: ServiceItem[] = [
       'Purpose-built AI assistants and internal apps grounded in your own documents and connected to the software you already use.',
     audience: 'Startups, agencies, and growing service businesses that need tools tailored to their own SOPs and client data.',
     problem:
-      'Generic chat tools do not know your pricing, policies, or customer history—and cannot update your database or booking calendar.',
+      'Generic chat tools may not reflect your internal guidance or fit the way your team works.',
     deliverables: [
-      'Custom AI agent or web app connected securely to your documents, knowledge base, and APIs',
-      'Role-based access, source citations, and guardrails against made-up answers',
-      'Live integration with your CRM, helpdesk, Slack/Teams, or WhatsApp',
-      'Full source code, prompt library, and ownership transfer',
+      'An assistant or web app shaped around an approved knowledge source',
+      'Clear boundaries for answers and escalation to a person',
+      'Integration options reviewed against your existing systems',
+      'Documentation and handover aligned to the agreed scope',
     ],
-    timeline: '2–5 weeks',
+    timeline: 'Agreed after scope review',
     pricing: {
-      startingFrom: 'Starting from $2,500 [DECIDE]',
+      startingFrom: 'Discuss after scope review',
       quoteLabel: 'Request a quote',
     },
     image: {
@@ -120,14 +120,14 @@ export const SERVICES: ServiceItem[] = [
     problem:
       'One overloaded prompt breaks on multi-step work like vendor checks, proposal drafting, onboarding, and compliance review.',
     deliverables: [
-      'Role-split agent architecture (intake, planner, tool executor, reviewer)',
-      'Structured handoffs, audit trails, and Slack/email/UI approval gates',
-      'Fallback rules and cost caps so runs stay predictable',
-      'Live demo milestones every week until production launch',
+      'Role-based agent design for a multi-step process',
+      'Structured handoffs and review gates where required',
+      'Fallback and escalation paths considered during design',
+      'Review checkpoints agreed before delivery begins',
     ],
-    timeline: '4–8 weeks',
+    timeline: 'Agreed after scope review',
     pricing: {
-      startingFrom: 'Starting from $4,500 [DECIDE]',
+      startingFrom: 'Discuss after scope review',
       quoteLabel: 'Request a quote',
     },
     image: {
@@ -145,26 +145,26 @@ export const SERVICES: ServiceItem[] = [
     title: 'Ongoing AI Care',
     badge: 'Monthly Retainer',
     shortSummary:
-      'Proactive monitoring, fast bug fixes, prompt tuning, and steady monthly workflow additions as your business grows.',
+      'Ongoing help reviewing and maintaining AI workflows as your needs change.',
     audience: 'Teams running live AI automations who want reliability without hiring a full-time AI engineer.',
     problem:
       'APIs change, models update, and new team needs pop up every month—without maintenance, yesterday’s automation quietly breaks.',
     deliverables: [
-      '24/7 error alerts and workflow health monitoring',
-      'Priority fixes when connected apps or AI models update',
-      'Monthly bucket of build hours for new automations and improvements',
-      'Monthly summary report of runs, time saved, and token costs',
+      'Agreed workflow checks and support boundaries',
+      'Review of changes to connected tools or AI services',
+      'Scoped refinements and new workflow requests',
+      'Clear notes on changes and open issues',
     ],
-    timeline: 'Monthly rolling retainer',
+    timeline: 'Support scope agreed together',
     pricing: {
-      startingFrom: 'Starting from $850 / month [DECIDE]',
+      startingFrom: 'Discuss after scope review',
       quoteLabel: 'Request a quote',
     },
     image: {
       webp: '/images/services/service-care.webp',
       jpg: '/images/services/service-care.jpg',
       alt: 'Protective translucent shield and steady cyan pulse wave monitoring an active automation core',
-      caption: 'Keeps your live workflows healthy, accurate, and improving every month.',
+      caption: 'Ongoing review for teams with workflows already in use.',
       width: 960,
       height: 720,
     },
@@ -174,62 +174,140 @@ export const SERVICES: ServiceItem[] = [
     slug: 'training-and-workshops',
     title: 'Training and Workshops',
     shortSummary:
-      'Practical live sessions for your team—plus upcoming self-paced recorded courses—focused on everyday business wins.',
+      'Practical sessions to help teams understand AI tools and apply them thoughtfully to everyday work.',
     audience: 'Small business teams, startup operators, and agency staff who want practical AI habits without tech jargon.',
     problem:
       'Buying AI seats does nothing if half the team is unsure how to use them safely or consistently in daily work.',
     deliverables: [
-      'Live remote workshop tailored to your team’s real workflows',
-      'Prompt playbooks, SOP templates, and safety rules your staff can reuse immediately',
-      'Q&A clinic on team-specific tasks (sales, ops, reporting, support)',
-      'Session recording and checklist for onboarding future hires',
+      'A live remote session shaped around your team and its questions',
+      'Practical guidance on prompts, workflows, and review practices',
+      'Examples related to the tasks your team describes',
+      'Follow-up material defined as part of the workshop scope',
     ],
-    timeline: 'Half-day to 2-week team sprint',
+    timeline: 'Format agreed for your team',
     pricing: {
-      startingFrom: 'Starting from $750 / session [DECIDE]',
+      startingFrom: 'Discuss after scope review',
       quoteLabel: 'Request a quote',
     },
     image: {
       webp: '/images/services/service-training.webp',
       jpg: '/images/services/service-training.jpg',
       alt: 'Glowing layered holographic knowledge cards radiating cyan light beams from a presentation stage',
-      caption: 'Equips your whole team to use AI safely and save hours every week.',
+      caption: 'Practical guidance for teams exploring how to use AI at work.',
       width: 960,
       height: 720,
     },
     ctaLabel: 'Book a team workshop',
+  },
+  {
+    slug: 'web-development',
+    title: 'Web Development',
+    shortSummary:
+      'Responsive websites and web experiences planned around your audience, content, and business goals.',
+    audience: 'Teams that need a clear, accessible web presence or a focused digital experience.',
+    problem:
+      'A website should make the next step clear, explain the offer well, and work smoothly across devices.',
+    deliverables: [
+      'Responsive page structure and visual direction',
+      'Accessible, mobile-friendly components',
+      'Search-friendly page titles, descriptions, and metadata',
+      'A handover aligned to the agreed scope',
+    ],
+    timeline: 'Agreed after scope review',
+    pricing: { startingFrom: 'Discuss after scope review', quoteLabel: 'Discuss scope' },
+    image: {
+      webp: '/images/services/service-custom-apps.webp',
+      jpg: '/images/services/service-custom-apps.jpg',
+      alt: 'Connected digital components arranged around a central web experience',
+      caption: 'A responsive web experience shaped around your goals.',
+      width: 960,
+      height: 720,
+    },
+    ctaLabel: 'Discuss a website',
+  },
+  {
+    slug: 'data-analytics-and-reporting',
+    title: 'Data Analytics and Reporting',
+    shortSummary:
+      'Data preparation, ETL, dashboards, and reporting designed to make information easier to use.',
+    audience: 'Teams that work across spreadsheets, databases, or reporting systems.',
+    problem:
+      'Disconnected data and repeated manual preparation can make everyday reporting harder to maintain.',
+    deliverables: [
+      'Review of data sources and reporting needs',
+      'ETL and data preparation options',
+      'Dashboard and reporting layouts for the intended audience',
+      'Clear definitions for metrics and data refresh expectations',
+    ],
+    timeline: 'Agreed after scope review',
+    pricing: { startingFrom: 'Discuss after scope review', quoteLabel: 'Discuss scope' },
+    image: {
+      webp: '/images/proof-dashboard.webp',
+      jpg: '/images/proof-dashboard.jpg',
+      alt: 'Illustrative analytics dashboard with colorful charts and workflow status cards',
+      caption: 'A clear view of the information your team needs.',
+      width: 1200,
+      height: 675,
+    },
+    ctaLabel: 'Discuss an analytics need',
+  },
+  {
+    slug: 'ui-ux-and-graphic-design',
+    title: 'UI/UX and Graphic Design',
+    shortSummary:
+      'User interface, user experience, and graphic design support for clearer digital products and brand communication.',
+    audience: 'Businesses and product teams improving a site, app, campaign, or customer journey.',
+    problem:
+      'When layouts, content, and visual language feel disconnected, visitors can struggle to understand what to do next.',
+    deliverables: [
+      'Review of the audience and experience goals',
+      'Page or product interface concepts',
+      'Visual assets and graphic direction within the agreed scope',
+      'Design files and handoff notes as agreed',
+    ],
+    timeline: 'Agreed after scope review',
+    pricing: { startingFrom: 'Discuss after scope review', quoteLabel: 'Discuss scope' },
+    image: {
+      webp: '/images/services/service-audit.webp',
+      jpg: '/images/services/service-audit.jpg',
+      alt: 'Colorful digital design elements arranged into a clear interface concept',
+      caption: 'Design that helps a digital experience feel clear and cohesive.',
+      width: 960,
+      height: 720,
+    },
+    ctaLabel: 'Discuss a design project',
   },
 ];
 
 export const PROCESS_STEPS = [
   {
     step: '01',
-    title: 'Free Call',
-    summary: 'A 20-minute chat about where your team loses time or leads—no sales pressure.',
+    title: 'Share your workflow',
+    summary: 'Tell us about the task, the tools involved, and the outcome you want.',
     image: '/images/process/process-audit.webp',
     fallback: '/images/process/process-audit.jpg',
     alt: 'Diagnostic scanner illuminating workflow priorities',
   },
   {
     step: '02',
-    title: 'AI Audit',
-    summary: 'We map your tools and deliver a clear roadmap showing what to automate first.',
+    title: 'Review the opportunity',
+    summary: 'We consider the current process, constraints, and where automation may fit.',
     image: '/images/process/process-audit.webp',
     fallback: '/images/process/process-audit.jpg',
     alt: 'Diagnostic blueprint grid analyzing business processes',
   },
   {
     step: '03',
-    title: 'Proposal & Advance',
-    summary: 'You get a fixed scope, timeline, and clear milestone payment before build starts.',
+    title: 'Agree on scope',
+    summary: 'If there is a fit, we document the scope, assumptions, delivery plan, and costs.',
     image: '/images/process/process-build.webp',
     fallback: '/images/process/process-build.jpg',
     alt: 'Modular system blocks snapping together cleanly',
   },
   {
     step: '04',
-    title: 'Build with Weekly Demos',
-    summary: 'We build in clean increments and show working progress on video calls every week.',
+    title: 'Build and review',
+    summary: 'The system is developed with review points agreed at the start of the engagement.',
     image: '/images/process/process-build.webp',
     fallback: '/images/process/process-build.jpg',
     alt: 'Glowing circuit traces connecting modular automation blocks',
@@ -237,7 +315,7 @@ export const PROCESS_STEPS = [
   {
     step: '05',
     title: 'Testing & Launch',
-    summary: 'We test edge cases, set up approval alerts, train your team, and go live.',
+    summary: 'The agreed workflows are reviewed, documented, and prepared for handover.',
     image: '/images/process/process-launch.webp',
     fallback: '/images/process/process-launch.jpg',
     alt: 'Activation switch and upward cyan pulse waveform representing launch',
@@ -245,7 +323,7 @@ export const PROCESS_STEPS = [
   {
     step: '06',
     title: 'Support & Ownership',
-    summary: 'You own your data and the final system—plus optional Ongoing AI Care if you want us on call.',
+    summary: 'Ownership and any ongoing support are set out in the agreed project terms.',
     image: '/images/process/process-support.webp',
     fallback: '/images/process/process-support.jpg',
     alt: 'Protective orbital ring monitoring a live automation core',

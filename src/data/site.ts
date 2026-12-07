@@ -21,15 +21,10 @@ export const SITE = {
       return `https://wa.me/${this.number}?text=${encodeURIComponent(this.prefill)}`;
     },
   },
-  // [DECIDE] Choose 'starting-from' or 'quote-only'
-  pricingMode: 'starting-from' as PricingMode,
-  // [DECIDE] Update with your Cal.com or Calendly link before launch
-  bookingUrl: 'https://cal.com/technsyntax/free-call',
-  bookingConfigured: false,
+  pricingMode: 'quote-only' as PricingMode,
   locationAndHours: {
     showPhysicalAddress: false,
     locationLabel: 'Online, serving clients worldwide',
-    hoursLabel: 'Mon–Fri, 10:00–19:00 IST (AI assistant 24/7)',
   },
   // Verified social profiles (checked live against Facebook, Instagram, X, LinkedIn, YouTube, GitHub)
   socials: [

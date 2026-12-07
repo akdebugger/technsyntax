@@ -1,5 +1,6 @@
 ---
 import { SERVICES } from '../data/services';
+import { SITE } from '../data/site';
 
 interface Props {
   formId?: string;
@@ -19,13 +20,14 @@ const fallbackKey = import.meta.env.PUBLIC_WEB3FORMS_KEY || '';
   data-n8n-webhook={n8nLeadWebhook}
   data-fallback-endpoint={fallbackEndpoint}
   data-web3forms-key={fallbackKey}
+  data-email={SITE.email}
   class="space-y-4 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8"
   novalidate
 >
   <div class="space-y-1">
     <h2 class="font-display text-xl font-bold sm:text-2xl">Tell us what you want to automate</h2>
     <p class="text-sm text-[var(--text-muted)]">
-      We reply within one business day—or faster if you also message us on WhatsApp.
+      Share enough context for us to understand your goal. We will follow up using the contact details you provide.
     </p>
   </div>
 
@@ -108,19 +110,16 @@ const fallbackKey = import.meta.env.PUBLIC_WEB3FORMS_KEY || '';
 
   <div>
     <label for={`${formId}-budget`} class="block text-sm font-medium text-[var(--text)]">
-      Estimated budget range
+      Budget or constraints (optional)
     </label>
-    <select
+    <input
       id={`${formId}-budget`}
       name="budget"
-      class="mt-1.5 w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text)]"
-    >
-      <option value="Under $1,000">Under $1,000 (Audit / starter automation)</option>
-      <option value="$1,000 - $3,000">$1,000 – $3,000</option>
-      <option value="$3,000 - $7,500">$3,000 – $7,500</option>
-      <option value="$7,500+">$7,500+</option>
-      <option value="Need help scoping">Not sure yet — need a quote</option>
-    </select>
+      type="text"
+      maxlength="160"
+      placeholder="Add a range or any important constraints"
+      class="mt-1.5 w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2.5 text-base text-[var(--text)] placeholder:text-[var(--text-muted)]/60 sm:text-sm"
+    />
   </div>
 
   <div>
@@ -137,10 +136,12 @@ const fallbackKey = import.meta.env.PUBLIC_WEB3FORMS_KEY || '';
     ></textarea>
   </div>
 
-  <p class="text-xs text-[var(--text-muted)]">
-    By submitting, you agree that TechnSyntax may process your inquiry details to respond and send project follow-ups. See our{' '}
+  <label class="flex items-start gap-2.5 text-xs text-[var(--text-muted)]">
+    <input name="consent" type="checkbox" value="yes" required class="mt-0.5 h-4 w-4 accent-[var(--primary)]" />
+    <span>By checking this box and sending the enquiry, you agree that TechnSyntax may share your contact details and message with its team to follow up. See our{' '}
     <a href="/privacy" class="underline hover:text-[var(--text)]">Privacy Policy</a>.
-  </p>
+    </span>
+  </label>
 
   <div class="flex flex-wrap items-center gap-3">
     <button type="submit" class="ts-btn-primary cursor-pointer text-sm">
@@ -189,11 +190,12 @@ const fallbackKey = import.meta.env.PUBLIC_WEB3FORMS_KEY || '';
         var email = (data.get('email') || '').toString().trim();
         var service = (data.get('service') || '').toString().trim();
         var message = (data.get('message') || '').toString().trim();
+        var consent = data.get('consent') === 'yes';
 
-        if (!name || !email || !email.includes('@') || !service || !message) {
+        if (!name || !email || !email.includes('@') || !service || !message || !consent) {
           if (statusEl) {
             statusEl.className = 'text-sm text-[#FF7B7B]';
-            statusEl.textContent = 'Please fill in your name, a valid email, a service, and a short message.';
+            statusEl.textContent = 'Please complete the required fields and agree to the inquiry notice.';
           }
           return;
         }
@@ -206,8 +208,6 @@ const fallbackKey = import.meta.env.PUBLIC_WEB3FORMS_KEY || '';
           service: service,
           budget: (data.get('budget') || '').toString().trim(),
           message: message,
-          pageUrl: window.location.href,
-          submittedAt: new Date().toISOString(),
         };
 
         var n8nUrl = form.dataset.n8nWebhook || '/api/lead';
@@ -221,7 +221,6 @@ const fallbackKey = import.meta.env.PUBLIC_WEB3FORMS_KEY || '';
         }
 
         var sent = false;
-        var previewMode = false;
         try {
           var res = await fetch(n8nUrl, {
             method: 'POST',
@@ -230,8 +229,6 @@ const fallbackKey = import.meta.env.PUBLIC_WEB3FORMS_KEY || '';
           });
           if (res.ok) {
             sent = true;
-          } else if (res.status === 503 || res.status === 404) {
-            previewMode = true;
           }
 
           if (!sent && fallbackUrl) {
@@ -242,7 +239,6 @@ const fallbackKey = import.meta.env.PUBLIC_WEB3FORMS_KEY || '';
             });
             if (fbRes.ok) {
               sent = true;
-              previewMode = false;
             }
           }
 
@@ -254,13 +250,9 @@ const fallbackKey = import.meta.env.PUBLIC_WEB3FORMS_KEY || '';
             });
             if (w3Res.ok) {
               sent = true;
-              previewMode = false;
             }
           }
         } catch (_err) {
-          if (!form.dataset.n8nWebhook && !fallbackUrl && !web3Key) {
-            previewMode = true;
-          }
           sent = false;
         }
 
@@ -270,20 +262,24 @@ const fallbackKey = import.meta.env.PUBLIC_WEB3FORMS_KEY || '';
           window.dispatchEvent(new CustomEvent('ts:track', { detail: { event: 'form_submit', service: service } }));
           if (statusEl) {
             statusEl.className = 'text-sm text-[var(--accent)]';
-            statusEl.textContent = 'Inquiry received! Check your inbox for a confirmation email.';
-          }
-          form.reset();
-        } else if (previewMode) {
-          window.dispatchEvent(new CustomEvent('ts:track', { detail: { event: 'form_submit_preview', service: service } }));
-          if (statusEl) {
-            statusEl.className = 'text-sm text-[var(--accent)]';
-            statusEl.textContent = 'Inquiry validated (preview mode: connect N8N_LEAD_WEBHOOK_URL or PUBLIC_N8N_LEAD_WEBHOOK in your host dashboard to deliver live).';
+            statusEl.textContent = 'Thanks — your inquiry was submitted.';
           }
           form.reset();
         } else {
+          var mailto = 'mailto:' + (form.dataset.email || 'info@technsyntax.site');
+          var subject = encodeURIComponent('Project enquiry: ' + service);
+          var body = encodeURIComponent(
+            'Name: ' + name + '\nEmail: ' + email + '\nCompany: ' + (data.get('company') || '') +
+            '\nService: ' + service + '\nBudget or constraints: ' + (data.get('budget') || '') + '\n\n' + message
+          );
           if (statusEl) {
-            statusEl.className = 'text-sm text-[#FF7B7B]';
-            statusEl.textContent = 'We could not reach the form endpoint. Please email info@technsyntax.site or message us on WhatsApp.';
+            statusEl.className = 'text-sm text-[var(--text-muted)]';
+            statusEl.textContent = 'The online form could not submit this enquiry. Open an email draft to send it directly: ';
+            var emailLink = document.createElement('a');
+            emailLink.href = mailto + '?subject=' + subject + '&body=' + body;
+            emailLink.className = 'font-semibold text-[var(--accent)] underline';
+            emailLink.textContent = 'email TechnSyntax';
+            statusEl.appendChild(emailLink);
           }
         }
       });

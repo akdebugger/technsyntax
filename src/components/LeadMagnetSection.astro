@@ -1,5 +1,4 @@
 ---
-const n8nLeadWebhook = import.meta.env.PUBLIC_N8N_LEAD_WEBHOOK || '';
 ---
 
 <section id="lead-magnet" class="ts-divider py-14 md:py-20">
@@ -38,108 +37,22 @@ const n8nLeadWebhook = import.meta.env.PUBLIC_N8N_LEAD_WEBHOOK || '';
             AI Automation Checklist for Small Businesses
           </h2>
           <p class="text-[var(--text-muted)]">
-            A plain-English, one-page PDF to spot which manual tasks are draining hours every week—and what to automate first without breaking existing workflows.
+            A plain-English guide to help identify repeatable tasks and think through what to review before automating a process.
           </p>
         </div>
 
-        <form
-          data-checklist-form
-          data-n8n-webhook={n8nLeadWebhook}
-          class="flex flex-col gap-3 sm:flex-row sm:items-start"
-          novalidate
-        >
-          <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <div class="flex-1">
-            <label for="checklist-email" class="sr-only">Email address to receive the checklist</label>
-            <input
-              id="checklist-email"
-              name="email"
-              type="email"
-              required
-              placeholder="Enter your work email..."
-              class="w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-4 py-3 text-base text-[var(--text)] placeholder:text-[var(--text-muted)]/60 sm:text-sm"
-            />
-          </div>
-          <button type="submit" class="ts-btn-primary shrink-0 cursor-pointer text-sm">
-            Send me the PDF
-          </button>
-        </form>
-
-        <p data-checklist-status role="status" aria-live="polite" class="text-sm text-[var(--text-muted)]">
-          We send the PDF link right away. No spam—see our{' '}
-          <a href="/privacy" class="underline hover:text-[var(--text)]">Privacy Policy</a>.
-        </p>
-
-        <div data-checklist-download class="hidden pt-1">
+        <div class="flex flex-wrap items-center gap-3">
           <a
             href="/downloads/ai-automation-checklist.pdf"
             download
-            class="ts-btn-secondary text-sm"
+            class="ts-btn-primary text-sm"
             data-track="checklist_download"
           >
-            Download AI Automation Checklist (PDF)
+            Download the checklist
           </a>
+          <p class="text-xs text-[var(--text-muted)]">No email address is required.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
-
-<script is:inline>
-  (function () {
-    var form = document.querySelector('[data-checklist-form]');
-    if (!form || form.dataset.bound === '1') return;
-    form.dataset.bound = '1';
-
-    form.addEventListener('submit', async function (event) {
-      event.preventDefault();
-      var status = document.querySelector('[data-checklist-status]');
-      var dlBox = document.querySelector('[data-checklist-download]');
-      var data = new FormData(form);
-
-      if ((data.get('_gotcha') || '').toString().trim() !== '') return;
-
-      var email = (data.get('email') || '').toString().trim();
-      if (!email || !email.includes('@')) {
-        if (status) {
-          status.className = 'text-sm text-[#FF7B7B]';
-          status.textContent = 'Please enter a valid email address.';
-        }
-        return;
-      }
-
-      var webhook = form.dataset.n8nWebhook || '/api/lead';
-      if (status) {
-        status.className = 'text-sm text-[var(--text-muted)]';
-        status.textContent = 'Preparing your checklist...';
-      }
-
-      try {
-        await fetch(webhook, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            source: 'lead_magnet_checklist',
-            name: 'Checklist Subscriber',
-            email: email,
-            service: 'AI Audit and Roadmap',
-            budget: 'Lead Magnet',
-            message: 'Requested AI Automation Checklist PDF',
-            requestedChecklist: true,
-            submittedAt: new Date().toISOString(),
-          }),
-        });
-      } catch (_e) {
-        // Still reveal direct download so user gets promised asset
-      }
-
-      window.dispatchEvent(new CustomEvent('ts:track', { detail: { event: 'checklist_signup' } }));
-      if (status) {
-        status.className = 'text-sm text-[var(--accent)]';
-        status.textContent = 'Done! Your checklist is ready below (and sent via our intake flow once n8n is connected).';
-      }
-      if (dlBox) dlBox.classList.remove('hidden');
-      form.reset();
-    });
-  })();
-</script>

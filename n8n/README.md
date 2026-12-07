@@ -1,41 +1,27 @@
-# TechnSyntax n8n Setup, Credentials & Hosting Guide
+# TechnSyntax n8n integration
 
-## 1. Deliverables Included
-- `workflow-1-chat-assistant.json` — AI chat assistant (`POST /chat`) with session memory & `save_lead` tool
-- `workflow-2-lead-intake.json` — Lead normalization, email dedupe, Hot/Warm/Cold scoring, Google Sheets upsert, founder email + WhatsApp alert, confirmation email + checklist delivery
-- `workflow-3-follow-up.json` — 24h & 72h follow-up draft generator (requires your approval before sending)
-- `workflow-4-errors-monitoring.json` — Immediate error trigger alerts + 8:00 AM daily lead summary
-- `chatbot-system-prompt.md` & `knowledge-base.md` — Editable assistant prompt and service knowledge
-- `sample-payloads.json` — Test JSON payloads for `/chat` and `/lead`
+## Website chatbot connection
 
-## 2. Required Credentials & Environment Variables
+The current website chatbot is connected through the Cloudflare Pages Function at `/api/chat`. The function forwards a validated `{ sessionId, message }` JSON body to the existing n8n production webhook:
 
-### Website Hosting Environment Variables (Vercel / Netlify / Cloudflare Pages)
-```env
-PUBLIC_N8N_CHAT_WEBHOOK=https://your-n8n-host/webhook/chat
-PUBLIC_N8N_LEAD_WEBHOOK=https://your-n8n-host/webhook/lead
-PUBLIC_FORM_FALLBACK_ENDPOINT=https://formspree.io/f/your-id
-PUBLIC_WEB3FORMS_KEY=your-optional-web3forms-key
-PUBLIC_PLAUSIBLE_DOMAIN=technsyntax.site
-PUBLIC_GA4_ID=G-XXXXXXXXXX
+```text
+https://n8n.technsyntax.site/webhook/technsyntax-chat
 ```
 
-### n8n Environment Variables & Credentials
-```env
-N8N_BASE_URL=https://your-n8n-host
-TECHNSYNTAX_WEBHOOK_SECRET=replace-with-32-char-random-secret
-TECHNSYNTAX_BOOKING_URL=https://cal.com/technsyntax/free-call
-GOOGLE_SHEET_LEADS_ID=your-google-sheet-id
-WHATSAPP_ALERT_WEBHOOK_OR_CLOUD_API=https://graph.facebook.com/v21.0/PHONE_ID/messages
-```
-Credentials to connect inside n8n UI:
-1. **OpenAI or Anthropic** API key (for Workflow 1 AI Agent)
-2. **Google Sheets OAuth2** (sheet `Leads` with columns: `leadId, name, email, whatsapp, company, service, budget, message, source, requestedChecklist, leadScore, booked, followUpStage, createdAt`)
-3. **SMTP / Gmail** for `info@technsyntax.site`
-4. **WhatsApp Business Cloud API / Twilio / Telegram** for hot-lead alerts
+The function uses that URL by default. To change it, configure the Cloudflare Pages production environment variable `TECHNSYNTAX_N8N_CHAT_URL`. The website does not send CRM fields, a page URL, or a webhook secret from the visitor's browser.
 
-> **Security note on `x-technsyntax-secret`:** Never put `TECHNSYNTAX_WEBHOOK_SECRET` in browser JavaScript. This project already includes Cloudflare Pages Functions at `functions/api/chat.js` and `functions/api/lead.js` that inject `x-technsyntax-secret` server-side. Simply set `N8N_CHAT_WEBHOOK_URL`, `N8N_LEAD_WEBHOOK_URL`, and `TECHNSYNTAX_WEBHOOK_SECRET` in your Cloudflare Pages environment variables (and leave `PUBLIC_N8N_*` empty so the browser calls `/api/chat` and `/api/lead`).
+The current n8n workflow is named **Tech'nSyntax Website Contact Chatbot**. It validates the message and session identifier, replies through its website response node, and has an error fallback. Its configured allowed origins should include `https://technsyntax.site` and `https://www.technsyntax.site`.
 
-## 3. Hosting n8n
-- **Option A (Simplest): n8n Cloud** — Create an account at n8n.io, import the 4 JSON files, connect credentials, test with `sample-payloads.json`, and toggle each workflow Active.
-- **Option B: Docker on a VPS with HTTPS (Caddy/Nginx reverse proxy)** — Run `n8nio/n8n:latest` behind Caddy with automatic TLS (`n8n.technsyntax.site`), set `N8N_HOST`, `WEBHOOK_URL`, and `EXECUTIONS_DATA_PRUNE=true`, and set workflow error handling to Workflow 4.
+## CRM and public access
+
+The assistant workflow has CRM read/create/update tools. Keep its consent rules in place: ask before sharing contact details with the team or creating/updating a CRM record, and never reveal another person's record. The webhook currently has no request authentication, so apply suitable edge rate limiting and abuse controls before enabling or exposing an inactive workflow publicly. Do not put credentials or private webhook secrets in frontend code or this repository.
+
+The website chat sends only a validated message and an opaque session ID. If the n8n service is unavailable, the widget reports that clearly and offers email and WhatsApp contact links.
+
+## Included workflow JSON files
+
+The `workflow-*.json` files and `sample-payloads.json` are repository examples from an earlier implementation. They are not the live website chatbot endpoint described above and should not be imported over the current workflow without review. The current live workflow remains managed in the n8n instance.
+
+## Deployment
+
+The Cloudflare Pages project builds from the GitHub `main` branch. Chat configuration is handled by the Pages Function; no client-side n8n URL or CRM credentials are required. The Pages environment can override the webhook using `TECHNSYNTAX_N8N_CHAT_URL` if needed.

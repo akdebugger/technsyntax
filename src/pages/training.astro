@@ -2,33 +2,31 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBand from '../components/CtaBand.astro';
 
-const n8nLeadWebhook = import.meta.env.PUBLIC_N8N_LEAD_WEBHOOK || '';
-
 const formats = [
   {
-    title: 'Executive & Owner Briefing (90 minutes)',
+    title: 'Leadership briefing',
     audience: 'Founders, agency owners, and department heads',
     summary:
-      'Cut through AI hype, see live workflow examples in your industry, and leave with a clear decision framework on what to automate vs skip.',
+      'A practical overview of AI capabilities, workflow opportunities, and questions to consider before choosing a direction.',
   },
   {
-    title: 'Team Hands-On Workshop (Half-day or 2-session sprint)',
+    title: 'Team workshop',
     audience: 'Operations, sales, marketing, and support teams',
     summary:
-      'Practical live training on your team’s real daily tasks, prompt templates, safety checks, and SOPs they can use the very next morning.',
+      'A guided session shaped around your team’s tools, tasks, and questions, with attention to safe and consistent use.',
   },
   {
-    title: 'Recorded Self-Paced Course (Coming Soon)',
-    audience: 'Small business teams and freelancers',
+    title: 'Workflow walkthrough',
+    audience: 'Teams reviewing a specific process',
     summary:
-      'Step-by-step video lessons showing how to spot, map, and manage everyday AI automations without coding.',
+      'A focused discussion of a process your team wants to improve and the options worth evaluating.',
   },
 ];
 ---
 
 <BaseLayout
-  title="AI Training & Workshops for Teams — TechnSyntax"
-  description="Practical live AI workshops for business teams and upcoming self-paced recorded courses from TechnSyntax."
+  title="AI Training and Workshops for Teams — TechnSyntax"
+  description="Practical AI training and workshops for business teams, shaped around their tools, tasks, and questions."
   ogImage="/images/og/services.jpg"
   canonicalPath="/training"
 >
@@ -37,20 +35,20 @@ const formats = [
       <div class="lg:col-span-6 space-y-5">
         <p class="font-display text-sm font-semibold text-[var(--accent)]">Training &amp; Courses</p>
         <h1 class="font-display text-3xl font-bold sm:text-5xl">
-          Turn AI tools into daily team habits—without technical jargon
+          Build confidence using AI at work
         </h1>
         <p class="text-lg text-[var(--text-muted)]">
-          Even the best automation falls flat if your staff does not feel confident using it. Our live remote workshops give teams practical playbooks they use immediately.
+          TechnSyntax Academy offers practical team training on AI tools, workflows, and thoughtful review practices, explained in plain language.
         </p>
         <div class="flex flex-wrap gap-3">
           <a
-            href="/contact?service=Training%20and%20Workshops"
+            href="/contact?service=Training%20and%20Workshops#inquiry-form"
             class="ts-btn-primary"
           >
-            Book a team workshop
+            Discuss team training
           </a>
-          <a href="#course-waitlist" class="ts-btn-secondary">
-            Join course updates
+          <a href="#formats" class="ts-btn-secondary">
+            Explore formats
           </a>
         </div>
       </div>
@@ -72,7 +70,7 @@ const formats = [
       </div>
     </div>
 
-    <div class="ts-divider mt-14 pt-12 space-y-8">
+    <div id="formats" class="ts-divider mt-14 pt-12 space-y-8">
       <h2 class="font-display text-2xl font-bold sm:text-3xl">Workshop &amp; course formats</h2>
       <div class="grid gap-6 md:grid-cols-3">
         {
@@ -87,84 +85,17 @@ const formats = [
       </div>
     </div>
 
-    <!-- Course Waitlist Signup -->
+    <!-- Training enquiry -->
     <div id="course-waitlist" class="ts-divider mt-14 pt-12">
       <div class="max-w-2xl rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8 space-y-4">
-        <h2 class="font-display text-2xl font-bold">Get notified when our recorded course opens</h2>
+        <h2 class="font-display text-2xl font-bold">Ask about a training session</h2>
         <p class="text-sm text-[var(--text-muted)]">
-          Leave your email for early-access updates on upcoming self-paced lessons and workshop dates.
+          Share your team size, tools, and learning goals. Session format, timing, and pricing are agreed after reviewing the request.
         </p>
-        <form
-          data-course-form
-          data-n8n-webhook={n8nLeadWebhook}
-          class="flex flex-col gap-3 sm:flex-row"
-          novalidate
-        >
-          <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <label for="course-email" class="sr-only">Email for course updates</label>
-          <input
-            id="course-email"
-            name="email"
-            type="email"
-            required
-            placeholder="you@company.com"
-            class="flex-1 rounded-lg border border-[var(--line)] bg-[var(--bg)] px-4 py-2.5 text-base text-[var(--text)] sm:text-sm"
-          />
-          <button type="submit" class="ts-btn-primary cursor-pointer text-sm">
-            Notify me
-          </button>
-        </form>
-        <p data-course-status role="status" aria-live="polite" class="text-sm text-[var(--text-muted)]"></p>
+        <a href="/contact?service=Training%20and%20Workshops#inquiry-form" class="ts-btn-primary text-sm">Send a training enquiry</a>
       </div>
     </div>
   </section>
 
-  <CtaBand heading="Want a private workshop tailored to your team?" body="Tell us your team size and tools, and we will put together a focused training agenda." />
+  <CtaBand heading="Need training for your team?" body="Tell us who the training is for and what your team hopes to learn. We will review the request and discuss a format." primaryLabel="Discuss team training" primaryHref="/contact?service=Training%20and%20Workshops#inquiry-form" />
 </BaseLayout>
-
-<script is:inline>
-  (function () {
-    var form = document.querySelector('[data-course-form]');
-    if (!form || form.dataset.bound === '1') return;
-    form.dataset.bound = '1';
-
-    form.addEventListener('submit', async function (event) {
-      event.preventDefault();
-      var status = document.querySelector('[data-course-status]');
-      var data = new FormData(form);
-      if ((data.get('_gotcha') || '').toString().trim() !== '') return;
-
-      var email = (data.get('email') || '').toString().trim();
-      if (!email || !email.includes('@')) {
-        if (status) {
-          status.className = 'text-sm text-[#FF7B7B]';
-          status.textContent = 'Please enter a valid email address.';
-        }
-        return;
-      }
-
-      var webhook = form.dataset.n8nWebhook || '/api/lead';
-      try {
-        await fetch(webhook, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            source: 'course_waitlist',
-            name: 'Course Waitlist Subscriber',
-            email: email,
-            service: 'Training and Workshops',
-            budget: 'Course Updates',
-            message: 'Signed up for TechnSyntax recorded course updates',
-            submittedAt: new Date().toISOString(),
-          }),
-        });
-      } catch (_e) {}
-
-      if (status) {
-        status.className = 'text-sm text-[var(--accent)]';
-        status.textContent = 'You are on the list! We will email you when the course launches.';
-      }
-      form.reset();
-    });
-  })();
-</script>

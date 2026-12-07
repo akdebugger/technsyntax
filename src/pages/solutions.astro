@@ -6,15 +6,15 @@ import { SITE } from '../data/site';
 const solutions = [
   {
     id: 'agencies',
-    priority: 'Priority 1 · White-Label Partner',
+    priority: 'Agency and freelance teams',
     title: 'Agencies and Freelancers',
-    headline: 'Sell AI automations to your clients without hiring an AI team',
+    headline: 'Add practical AI and digital delivery to your client work',
     description:
-      'Your clients are asking for AI chatbots, CRM automation, and automated reporting. We design, build, and document the systems behind the scenes—white-labeled under your brand or alongside your account team.',
+      'We can discuss AI automation and digital service support for your client projects. Delivery roles, branding, and handover are agreed as part of the scope.',
     outcomes: [
       'White-label delivery under NDA so you keep the client relationship',
-      'Fast scoping calls and clear fixed quotes you can mark up cleanly',
-      'Clean handoff docs and Loom walkthroughs for your account managers',
+      'Scope and responsibilities discussed before work begins',
+      'Handover documentation agreed for your account team',
     ],
     recommendedService: 'AI Audit and Roadmap / Workflow Automation',
     image: '/images/audiences/audience-agencies.webp',
@@ -23,15 +23,15 @@ const solutions = [
   },
   {
     id: 'startups',
-    priority: 'Priority 2 · Stay Lean',
+    priority: 'Startup teams',
     title: 'Startups and Founders',
-    headline: 'Automate ops early so a small team moves twice as fast',
+    headline: 'Make growing operations easier to manage',
     description:
-      'Early teams lose product focus to repetitive onboarding, support triage, lead qualification, and investor or KPI reporting. We wire practical AI workflows directly into your existing stack.',
+      'Growing teams may want to review onboarding, support triage, lead handling, or reporting processes. We explore practical options around your existing stack.',
     outcomes: [
-      'Sub-minute lead intake, enrichment, and calendar routing',
-      'Support triage grounded in your help docs with human escalation',
-      'Modular builds you own outright—no vendor lock-in as you scale',
+      'Review of repeatable workflows and current tools',
+      'Assistant and support options grounded in approved content',
+      'Handover and ownership discussed as part of the agreement',
     ],
     recommendedService: 'Custom AI Apps and Agents',
     image: '/images/audiences/audience-startups.webp',
@@ -40,15 +40,15 @@ const solutions = [
   },
   {
     id: 'small-businesses',
-    priority: 'Priority 3 · Practical Packages',
+    priority: 'Small businesses',
     title: 'Small Businesses',
     headline: 'Simple, reliable automations for leads, support, and weekly reports',
     description:
-      'No technical jargon and no bloated software overhauls. Pick one clear bottleneck—missed after-hours leads, slow invoicing follow-ups, or repetitive customer questions—and get it running cleanly.',
+      'Start with a process your team repeats, such as enquiry handling, invoicing follow-ups, or customer questions. Review the task before deciding whether to automate it.',
     outcomes: [
-      '24/7 website or WhatsApp lead responder connected to your sheet or CRM',
-      'Automated appointment reminders and overdue invoice follow-up drafts',
-      'Plain-English training so your staff feels comfortable using it',
+      'Website assistant and lead-routing options',
+      'Workflow ideas for recurring reminders and follow-ups',
+      'Practical training and handover for your team',
     ],
     recommendedService: 'Workflow Automation',
     image: '/images/audiences/audience-smb.webp',
@@ -113,7 +113,7 @@ const solutions = [
                   href={`/contact?service=${encodeURIComponent(item.recommendedService)}`}
                   class="ts-btn-primary text-sm"
                 >
-                  Book a free call
+                  Discuss a project
                 </a>
                 <a
                   href={SITE.whatsapp.href}
@@ -138,7 +138,7 @@ const solutions = [
           <p class="max-w-3xl text-[var(--text-muted)]">
             Need connected multi-agent workflows across sales, finance, and support with role-based approval gates and audit logs? We scope multi-system builds starting with an{' '}
             <a href="/services/ai-audit-and-roadmap" class="text-[var(--accent)] underline">AI Audit and Roadmap</a>{' '}
-            so security, approvals, and payback are clear before engineering starts.
+            so requirements, approvals, and delivery assumptions are clear before work starts.
           </p>
         </div>
       </section>

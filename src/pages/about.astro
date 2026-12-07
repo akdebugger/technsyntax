@@ -5,30 +5,31 @@ import CtaBand from '../components/CtaBand.astro';
 const skills = [
   'Workflow Automation (n8n, APIs, webhooks, CRM & billing sync)',
   'Agentic Orchestration (tool-calling assistants with guardrails)',
-  'Multi-Agent Systems (specialized agent handoffs with human approvals)',
-  'Custom AI Applications (internal tools grounded in company data)',
-  'Team Enablement & Workshops (plain-English training and SOPs)',
+  'Web Development (responsive, search-ready web experiences)',
+  'Data Analytics (ETL, dashboards, and reporting)',
+  'UI/UX and Graphic Design for digital experiences',
+  'TechSyntax Academy training and workshops',
 ];
 
 const principles = [
   {
-    title: 'Outcomes over hype',
-    body: 'We measure every project in hours saved, faster lead replies, or lower cost—never in buzzwords.',
+    title: 'Clear scope before recommendations',
+    body: 'We first understand the process, the tools involved, and the outcome the team wants.',
   },
   {
     title: 'Human checks where risk matters',
     body: 'AI drafts, sorts, and prepares; sensitive approvals stay with your team.',
   },
   {
-    title: 'No vendor lock-in',
-    body: 'You keep full ownership of your data, accounts, prompts, and workflow blueprints.',
+    title: 'Practical handover',
+    body: 'Documentation and ownership details are agreed as part of the project scope.',
   },
 ];
 ---
 
 <BaseLayout
-  title="About TechnSyntax — AI Automation Studio"
-  description="Meet TechnSyntax: our remote-first AI solutions practice, core skills in automation and multi-agent systems, and our working principles."
+  title="About TechnSyntax — AI and Digital Services"
+  description="Learn about TechnSyntax, an AI-focused digital services practice offering automation, web development, analytics, design, and training."
   ogImage="/images/og/home.jpg"
   canonicalPath="/about"
 >
@@ -37,33 +38,31 @@ const principles = [
       <div class="lg:col-span-7 space-y-5">
         <p class="font-display text-sm font-semibold text-[var(--accent)]">About TechnSyntax</p>
         <h1 class="font-display text-3xl font-bold sm:text-5xl">
-          Practical AI engineering built for busy owners and operators
+          AI-led digital work, made practical
         </h1>
         <p class="text-lg text-[var(--text-muted)]">
-          TechnSyntax builds AI automations, connected workflows, custom AI tools, and multi-agent systems for agencies, startups, and small businesses around the world.
+          TechnSyntax helps businesses explore AI automation and related digital services. Our work also includes web development, data analytics, UI/UX and graphic design, and team training.
         </p>
-        <div class="rounded-xl border border-dashed border-[var(--line)] bg-[var(--surface)] p-5 text-sm text-[var(--text-muted)] space-y-2">
-          <p class="font-display font-semibold text-[var(--text)]">Founder Story [Add founder bio]</p>
-          <p>
-            [Placeholder for founder story: share why you started TechnSyntax, your background building practical software and automations, and how you work remotely with global clients.]
-          </p>
+        <div class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 text-sm text-[var(--text-muted)] space-y-2">
+          <p class="font-display font-semibold text-[var(--text)]">Our approach</p>
+          <p>Understand the work first. Then choose tools, design, and review steps that fit the agreed scope.</p>
         </div>
       </div>
 
       <div class="lg:col-span-5">
-        <div class="flex aspect-[4/3] flex-col items-center justify-center rounded-xl border border-dashed border-[var(--line)] bg-[var(--surface)] p-6 text-center">
+        <div class="flex aspect-[4/3] flex-col items-center justify-center overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6 text-center">
           <img
             src="/brand/technsyntax-logo.png"
-            alt="TechnSyntax brand emblem placeholder for founder photo"
+            alt="TechnSyntax logo"
             width="96"
             height="96"
-            class="h-20 w-20 rounded-xl object-contain opacity-90"
+            class="h-28 w-28 rounded-xl object-contain opacity-90 sm:h-32 sm:w-32"
           />
           <p class="mt-4 font-display text-sm font-semibold text-[var(--text)]">
-            [Add founder photo]
+            AI automation at the core
           </p>
           <p class="mt-1 text-xs text-[var(--text-muted)]">
-            Replace this placeholder with your real portrait before launch.
+            Supported by practical web, data, design, and training services.
           </p>
         </div>
       </div>

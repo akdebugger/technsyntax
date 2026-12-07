@@ -8,8 +8,8 @@ const pricingFaqs = FAQ_ITEMS.filter((f) => f.category === 'Pricing & Ownership'
 ---
 
 <BaseLayout
-  title="Pricing & Ownership — TechnSyntax"
-  description="Transparent AI automation pricing options, typical build timelines, milestone payments, and full client ownership of data and systems."
+  title="Pricing and Project Scope — TechnSyntax"
+  description="Learn how TechnSyntax reviews project requirements before confirming an investment, delivery plan, and ownership details."
   ogImage="/images/og/pricing.jpg"
   canonicalPath="/pricing"
 >
@@ -17,10 +17,10 @@ const pricingFaqs = FAQ_ITEMS.filter((f) => f.category === 'Pricing & Ownership'
     <div class="max-w-3xl space-y-4">
       <p class="font-display text-sm font-semibold text-[var(--accent)]">Pricing</p>
       <h1 class="font-display text-3xl font-bold sm:text-5xl">
-        Clear scopes, milestone payments, full ownership
+        Scope and investment, agreed together
       </h1>
       <p class="text-lg text-[var(--text-muted)]">
-        Start small with an AI Audit and Roadmap, or scope a fixed-price workflow build. Every project gives you full ownership of your data, prompts, and workflows.
+        Pricing depends on the requirements, connected systems, and review needs. We discuss the project scope before confirming an investment or delivery plan.
       </p>
     </div>
 
@@ -30,7 +30,7 @@ const pricingFaqs = FAQ_ITEMS.filter((f) => f.category === 'Pricing & Ownership'
 
     <!-- Short FAQ about payments, timelines & ownership -->
     <div class="ts-divider mt-14 pt-12 space-y-6">
-      <h2 class="font-display text-2xl font-bold">Payments, timelines &amp; ownership</h2>
+      <h2 class="font-display text-2xl font-bold">Scope, payment, and ownership</h2>
       <div class="grid gap-6 md:grid-cols-3">
         {
           pricingFaqs.map((item) => (
@@ -44,5 +44,5 @@ const pricingFaqs = FAQ_ITEMS.filter((f) => f.category === 'Pricing & Ownership'
     </div>
   </section>
 
-  <CtaBand heading="Want a fixed quote for your workflow?" body="Share what you want automated on a free 20-minute call or send a brief through our Contact page." />
+  <CtaBand heading="Want to discuss project scope?" body="Share the workflow, tools, and outcome you have in mind. The team can review the details and discuss pricing." primaryLabel="Share your project" primaryHref="/contact#inquiry-form" />
 </BaseLayout>

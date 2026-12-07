@@ -29,6 +29,6 @@ A **multi-agent system** splits the work across smaller specialists. One agent g
 
 ## Do you always need an AI agent?
 
-No. If a task follows strict "if X happens, do Y" rules—like copying a form submission into a spreadsheet—a standard **workflow automation** is faster, cheaper, and 100% predictable. We only recommend agents when judgment, messy text, or multi-step decisions are involved.
+No. If a task follows strict "if X happens, do Y" rules—like copying a form submission into a spreadsheet—a standard **workflow automation** may be simpler to build and maintain. Agents are most useful when a process involves unstructured information, context, or decisions that need clear review steps.
 
 Explore our [Custom AI Apps and Agents](/services/custom-ai-apps-and-agents) service to see how we connect agents safely to tools you already use.

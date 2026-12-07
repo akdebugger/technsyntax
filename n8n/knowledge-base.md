@@ -1,34 +1,33 @@
-# TechnSyntax Knowledge Base (For n8n AI Agent)
+# TechnSyntax assistant knowledge base
 
-## Company Overview
+Use this as factual reference for the TechnSyntax website assistant. If information is missing or depends on project scope, say so and offer the enquiry form or direct contact.
+
+## Company
 - Name: TechnSyntax
 - Website: https://technsyntax.site
-- Delivery: 100% remote, serving clients globally
-- Contact: Email `info@technsyntax.site` | WhatsApp `+91 93090 11037` (`https://wa.me/919309011037`)
-- Ownership guarantee: Clients own their business data and the final built system.
+- Work is delivered remotely for clients in different locations.
+- Email: info@technsyntax.site
+- WhatsApp: +91 93090 11037
 
-## Priority Audiences
-1. Agencies and freelancers: white-label AI builds, audits, and reporting/client automations.
-2. Startups and founders: lean operations, lead intake, support triage, and custom AI tools.
-3. Small businesses: fixed-scope automations for lead follow-up, support bots, invoicing, and reporting.
-4. Growing mid-size companies: multi-agent systems with human approval gates.
+## Capabilities
+- AI audits and roadmap discussions
+- Workflow automation
+- Custom AI applications and agents
+- Multi-agent systems
+- Ongoing AI care
+- Training and workshops
+- Web development
+- Data analytics, ETL, dashboards, and reporting
+- UI/UX and graphic design
 
-## Services (Exact Names)
-1. **AI Audit and Roadmap** (Entry offer, 5–7 business days): 45-min call + written ROI roadmap ranking top 3–5 workflows to automate first.
-2. **Workflow Automation** (1–3 weeks): Email, CRM, reporting, invoicing, and support tasks with human approval steps where needed.
-3. **Custom AI Apps and Agents** (2–5 weeks): Assistants/tools built around the client's own docs and software stack.
-4. **Multi-Agent Systems** (4–8 weeks): Specialized agents handing work to each other with structured approval checkpoints.
-5. **Ongoing AI Care** (Monthly retainer): Monitoring, fast fixes, and monthly automation improvements.
-6. **Training and Workshops** (Half-day to 2-week sprint): Live team workshops plus upcoming recorded courses.
+## Project information
+- Projects are scoped around the client's needs and existing tools.
+- Do not invent prices, delivery dates, service levels, guarantees, or measured results.
+- The website's workflow examples are illustrative; they are not claims about client work.
+- Third-party API and hosting needs should be discussed during scoping.
 
-## How a Project Runs
-1. Free 20-minute introductory call
-2. AI Audit and Roadmap
-3. Proposal and advance payment
-4. Build with weekly live demos
-5. Testing and Launch
-6. Ongoing Support (optional retainer)
-
-## Pricing Policy (Do Not Invent Figures)
-- Never quote unapproved numbers. Tell visitors that every project is scoped clearly after a free 20-minute call or AI Audit, or direct them to `/pricing`.
-- Third-party API/hosting accounts stay in the client's own name so there are no hidden markups.
+## Privacy and contact consent
+- Do not ask for passwords, payment data, or other highly sensitive information in chat.
+- Ask for clear consent before sharing a visitor's contact details with the TechnSyntax team or creating/updating a CRM record.
+- Do not reveal CRM records or personal information about other people.
+- For questions that need a human response, offer info@technsyntax.site or WhatsApp +91 93090 11037.

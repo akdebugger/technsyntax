@@ -1,18 +1,36 @@
 # TechnSyntax
 
-> TechnSyntax designs and builds practical AI automations, workflow pipelines, custom AI apps, and multi-agent systems for agencies, startups, and small businesses worldwide.
+> TechnSyntax helps businesses explore and build practical AI automations, custom AI apps, data workflows, and digital experiences.
 
-## Primary Pages
-- [Home](https://technsyntax.site/): Overview of AI outcomes, workflow loop, audiences, process, and sample demos.
-- [Services](https://technsyntax.site/services): All 6 core services.
-- [AI Audit and Roadmap](https://technsyntax.site/services/ai-audit-and-roadmap): Entry offer — call plus written automation ROI roadmap.
-- [Workflow Automation](https://technsyntax.site/services/workflow-automation): Automated email, CRM, reporting, invoicing, and support flows.
-- [Custom AI Apps and Agents](https://technsyntax.site/services/custom-ai-apps-and-agents): Assistants built around company data and connected tools.
-- [Multi-Agent Systems](https://technsyntax.site/services/multi-agent-systems): Specialized agents handing off work with human approval gates.
-- [Ongoing AI Care](https://technsyntax.site/services/ongoing-ai-care): Monthly monitoring, fixes, and ongoing builds.
-- [Training and Workshops](https://technsyntax.site/services/training-and-workshops): Live team workshops and upcoming courses.
-- [Solutions](https://technsyntax.site/solutions): White-label agency delivery, startups, and small business packages.
-- [Case Studies & Demos](https://technsyntax.site/case-studies): Labeled sample demo blueprints.
-- [Pricing](https://technsyntax.site/pricing): Investment options, timelines, and client ownership rules.
-- [Blog](https://technsyntax.site/blog): Guides on picking and building AI automations.
-- [Contact](https://technsyntax.site/contact): Inquiry form, call booking, email (`info@technsyntax.site`), and WhatsApp (`+91 93090 11037`).
+## Main pages
+- [Home](https://technsyntax.site/): Overview of the company and its capabilities.
+- [Services](https://technsyntax.site/services): AI automation, custom AI apps and agents, multi-agent systems, ongoing AI care, training, web development, data analytics and reporting, and UI/UX and graphic design.
+- [Solutions](https://technsyntax.site/solutions): Ways to approach common needs for agencies, startups, and small businesses.
+- [Illustrative workflows](https://technsyntax.site/case-studies): Example workflow blueprints. These are illustrative and do not represent client results.
+- [Pricing](https://technsyntax.site/pricing): Scope-first pricing information. Contact TechnSyntax for a project-specific discussion.
+- [Training](https://technsyntax.site/training): Team learning and workshop options.
+- [About](https://technsyntax.site/about): Company overview and working principles.
+- [Blog](https://technsyntax.site/blog): Articles about AI, automation, and digital systems.
+- [Frequently asked questions](https://technsyntax.site/faq): Answers about services, scoping, pricing, privacy, and ownership.
+- [Contact](https://technsyntax.site/contact): Project enquiry form and contact options.
+- [Privacy policy](https://technsyntax.site/privacy): Website and enquiry privacy information.
+
+## Service detail pages
+- [AI Audit and Roadmap](https://technsyntax.site/services/ai-audit-and-roadmap)
+- [Workflow Automation](https://technsyntax.site/services/workflow-automation)
+- [Custom AI Apps and Agents](https://technsyntax.site/services/custom-ai-apps-and-agents)
+- [Multi-Agent Systems](https://technsyntax.site/services/multi-agent-systems)
+- [Ongoing AI Care](https://technsyntax.site/services/ongoing-ai-care)
+- [Training and Workshops](https://technsyntax.site/services/training-and-workshops)
+- [Web Development](https://technsyntax.site/services/web-development)
+- [Data Analytics and Reporting](https://technsyntax.site/services/data-analytics-and-reporting)
+- [UI/UX and Graphic Design](https://technsyntax.site/services/ui-ux-and-graphic-design)
+
+## Contact
+- Email: info@technsyntax.site
+- WhatsApp: +91 93090 11037
+
+## Accuracy notes
+- Pricing, delivery dates, performance outcomes, and service levels depend on scope and should not be invented.
+- Workflow examples are illustrative, not client case studies or measured results.
+- The website chat assistant can answer about TechnSyntax. It may ask for consent before sharing contact details with the team or creating/updating a CRM record.

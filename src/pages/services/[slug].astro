@@ -106,14 +106,14 @@ const serviceSchema = {
         </section>
 
         <section class="border-t border-[var(--line)] pt-6 space-y-2">
-          <h2 class="font-display text-xl font-semibold">The problem it solves</h2>
+          <h2 class="font-display text-xl font-semibold">A common challenge</h2>
           <p class="text-[var(--text-muted)]">{service.problem}</p>
         </section>
 
         <section class="border-t border-[var(--line)] pt-6 space-y-2">
-          <h2 class="font-display text-xl font-semibold">How long it usually takes &amp; investment</h2>
+          <h2 class="font-display text-xl font-semibold">Engagement details</h2>
           <p class="text-[var(--text)]">
-            <strong>Timeline:</strong> {service.timeline}
+            <strong>Delivery plan:</strong> {service.timeline}
           </p>
           <p class="text-[var(--accent)] font-medium">
             <strong>Pricing:</strong>{' '}
@@ -122,7 +122,7 @@ const serviceSchema = {
               : service.pricing.quoteLabel}
           </p>
           <p class="text-xs text-[var(--text-muted)]">
-            You own your business data and the final system we build.
+            Scope, ownership, and any ongoing support are agreed before work begins.
           </p>
         </section>
       </div>
@@ -161,7 +161,7 @@ const serviceSchema = {
               class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4 no-underline transition-colors hover:border-[var(--primary)]"
             >
               <p class="font-display text-base font-semibold text-[var(--text)]">{other.title}</p>
-              <p class="mt-1 text-xs text-[var(--text-muted)]">{other.timeline}</p>
+              <p class="mt-1 text-xs text-[var(--text-muted)]">{other.shortSummary}</p>
             </a>
           ))
         }
@@ -171,6 +171,8 @@ const serviceSchema = {
 
   <CtaBand
     heading={`Want to scope ${service.title}?`}
-    body="Book a free 20-minute call or send a quick message on WhatsApp to confirm fit and timeline."
+    body="Tell us about your goals and the systems involved. We will review the requirements before confirming scope, cost, or delivery details."
+    primaryLabel="Discuss this service"
+    primaryHref={`/contact?service=${encodeURIComponent(service.title)}#inquiry-form`}
   />
 </BaseLayout>

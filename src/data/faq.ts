@@ -7,56 +7,56 @@ export interface FaqItem {
 export const FAQ_ITEMS: FaqItem[] = [
   {
     category: 'Services & Process',
-    question: 'What happens on the free introductory call?',
+    question: 'How do we start a project conversation?',
     answer:
-      'We spend 20 minutes walking through your current workflow bottlenecks—where leads slip, where staff copy-paste data, or where support slows down. You leave with honest advice on whether automation makes sense right now, with zero pressure to buy.',
+      'Share the process you want to improve, the tools involved, and the outcome you have in mind. The team can review the details and discuss a possible next step.',
   },
   {
     category: 'Services & Process',
-    question: 'Do we need an internal tech team to run what you build?',
+    question: 'Do we need an internal technology team?',
     answer:
-      'No. We build around tools your team already understands, include plain-English documentation and walkthrough videos, and add simple alerts so you always know what ran and when human approval is needed.',
+      'That depends on the project and the systems involved. Support, documentation, and handover needs can be discussed as part of the scope.',
   },
   {
     category: 'Services & Process',
-    question: 'Do you work white-label for agencies and freelancers?',
+    question: 'Can agencies and freelancers work with TechnSyntax?',
     answer:
-      'Yes. Agencies and freelancers regularly partner with us to deliver AI audits, workflow automations, and custom AI agents for their own clients—either behind the scenes under NDA or as a joint delivery partner.',
+      'TechnSyntax can discuss AI and digital delivery support for agency or freelancer projects. Roles, branding, and handover arrangements are agreed for each engagement.',
   },
   {
     category: 'Services & Process',
-    question: 'How long does a typical build take?',
+    question: 'How long does a project take?',
     answer:
-      'An AI Audit and Roadmap takes 5–7 business days. Most single Workflow Automations launch in 1–3 weeks. Custom AI Apps and Multi-Agent Systems typically take 2–8 weeks with weekly live demos.',
+      'Delivery timing depends on the requirements, connected systems, and review needs. A plan is discussed after the scope has been reviewed.',
   },
   {
     category: 'Pricing & Ownership',
-    question: 'Who owns the workflows, prompts, and data after launch?',
+    question: 'How are ownership and access handled?',
     answer:
-      'You do. Once final payment is complete, you own your business data, custom prompts, workflow blueprints, and code. Nothing is locked behind a proprietary TechnSyntax platform.',
+      'Ownership, access, and handover details are documented in the project terms before work begins.',
   },
   {
     category: 'Pricing & Ownership',
-    question: 'How do payments work?',
+    question: 'How is project pricing agreed?',
     answer:
-      'Projects start with a clearly scoped proposal and an advance payment to reserve build capacity, followed by milestone or completion payment tied to working demos. Ongoing AI Care runs as a simple monthly retainer with no long-term lock-in.',
+      'Pricing depends on the requirements and systems involved. Investment and payment details are shared after scope review and agreed before work begins.',
   },
   {
     category: 'Pricing & Ownership',
-    question: 'Are AI model or hosting costs included?',
+    question: 'Are third-party tool costs included?',
     answer:
-      'You pay third-party providers (such as OpenAI, Anthropic, or n8n Cloud) directly on your own accounts so you keep full control and pay wholesale API rates without markups. During the Audit, we estimate these monthly costs upfront.',
+      'Third-party costs depend on the tools and services selected. Any relevant costs are discussed during project scoping.',
   },
   {
     category: 'Security & Data',
-    question: 'How do you stop AI agents from sending wrong replies or making mistakes?',
+    question: 'How are AI workflow risks reviewed?',
     answer:
-      'We ground responses in your approved documents, enforce strict instructions never to invent prices or promises, and place human approval gates before sensitive actions such as sending client invoices, issuing refunds, or publishing content.',
+      'The design can use approved information, defined boundaries, human review, and escalation for sensitive or uncertain actions. AI systems can still make mistakes, so safeguards are considered for each use case.',
   },
   {
     category: 'Security & Data',
-    question: 'Where is our data stored when using the website chatbot or automations?',
+    question: 'What happens to messages sent through the website chatbot?',
     answer:
-      'Only the details you submit are stored in your designated CRM/sheet and n8n execution logs for lead follow-up, protected by webhook authentication, HTTPS, and minimal retention rules. See our Privacy Policy for details.',
+      'Chat messages are processed through the n8n website assistant. It asks for clear permission before sharing contact details and an enquiry with the TechnSyntax team. The browser stores a session ID for chat continuity. See our Privacy Policy for more information.',
   },
 ];
