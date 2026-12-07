@@ -18,7 +18,7 @@ export const UI_COPY = {
     menuOpenLabel: 'Open navigation menu',
     menuCloseLabel: 'Close navigation menu',
     footerTagline:
-      'We design and build practical AI automations, agents, and workflows that save time, capture more leads, and lower operating costs.',
+      'We design and build AI automations, data workflows, and digital experiences shaped around your business.',
     footerColumns: {
       explore: 'Explore',
       services: 'Services',
@@ -32,6 +32,9 @@ export const UI_COPY = {
       { label: 'Multi-Agent Systems', href: '/services/multi-agent-systems' },
       { label: 'Ongoing AI Care', href: '/services/ongoing-ai-care' },
       { label: 'Training and Workshops', href: '/services/training-and-workshops' },
+      { label: 'Web Development', href: '/services/web-development' },
+      { label: 'Data Analytics and Reporting', href: '/services/data-analytics-and-reporting' },
+      { label: 'UI/UX and Graphic Design', href: '/services/ui-ux-and-graphic-design' },
     ],
     footerLegal: [
       { label: 'FAQ', href: '/faq' },
@@ -39,7 +42,7 @@ export const UI_COPY = {
       { label: 'Terms of Service', href: '/terms' },
       { label: 'Cookie Notice', href: '/cookies' },
     ],
-    ownershipNote: 'You own your data and the final system we build for you.',
+    ownershipNote: 'Scope and next steps are discussed before a project begins.',
   },
 } as const;
 
